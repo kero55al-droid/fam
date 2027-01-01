@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF5EC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>FAM 551 · Topic 17 · Health education for chronic disease</title>
+<style>
+:root{
+  --paper:#FAF5EC; --card:#FFFFFF; --line:#EADFCB; --ink:#23252C; --muted:#6D6A63;
+  --navy:#2C3E6B; --navy-2:#E9ECF5; --amber:#B0601B; --amber-2:#FBEEDC;
+  --ok:#2E6B4C; --ok-2:#EAF4EE; --bad:#A5311F; --bad-2:#FBEAE6;
+  --ar-bg:#F4EDE1; --ar-ink:#3E3C36;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font:17px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 116px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,245,236,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:10px 16px 8px}
+.hin{max-width:720px;margin:0 auto}
+.topline{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ttl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.score{font-size:13.5px;font-weight:800;color:var(--amber);background:var(--amber-2);
+  border-radius:99px;padding:3px 11px;white-space:nowrap}
+.bar{height:6px;background:#E7DCC8;border-radius:99px;margin:9px 0 6px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--navy);border-radius:99px;transition:width .35s ease}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:.02em}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px 22px;
+  margin:16px 0;box-shadow:0 1px 2px rgba(35,37,44,.045)}
+.kicker{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);font-weight:800;margin:0 0 6px}
+h1{font-size:25px;line-height:1.24;margin:2px 0 10px;color:var(--navy);letter-spacing:-.01em}
+h2{font-size:20px;line-height:1.3;margin:2px 0 14px;color:var(--navy);letter-spacing:-.005em}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:#3B3D45}
+ul.pt{list-style:none;padding:0;margin:0}
+ul.pt li{position:relative;padding-left:22px;margin:0 0 13px;font-size:17.5px;line-height:1.55}
+ul.pt li:before{content:"•";position:absolute;left:3px;top:-1px;color:var(--navy);font-weight:800}
+ul.pt li:last-child{margin-bottom:0}
+.ar{direction:rtl;text-align:right;background:var(--ar-bg);border-radius:14px;padding:13px 15px;
+  margin-top:16px;font-size:16.5px;line-height:1.8;color:var(--ar-ink)}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+
+/* stop divider */
+.card.stop{background:var(--navy);border-color:var(--navy);color:#fff;min-height:44vh;
+  display:flex;flex-direction:column;justify-content:center}
+.card.stop .kicker{color:#F2C79B}
+.card.stop h1{color:#fff;font-size:27px}
+.card.stop .sub{color:#D7DEEC;font-size:17px;margin:0}
+.card.stop .num{font-size:44px;font-weight:800;color:#4E649B;line-height:1;margin-bottom:2px}
+
+/* table */
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:100%}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 11px;font-size:13px;
+  letter-spacing:.04em;text-transform:uppercase;font-weight:700;vertical-align:top}
+td{padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#FBF7F0}
+td:first-child{font-weight:700;color:var(--navy);white-space:normal}
+
+/* mnemonic */
+.card.mn{background:var(--amber-2);border-color:#EFD6B2}
+.card.mn .kicker{color:var(--amber)}
+.mrow{display:flex;align-items:flex-start;gap:13px;margin-bottom:12px}
+.mrow:last-of-type{margin-bottom:0}
+.chip{flex:0 0 auto;min-width:40px;height:40px;padding:0 8px;display:flex;align-items:center;justify-content:center;
+  background:var(--amber);color:#fff;border-radius:11px;font-weight:800;font-size:17px;letter-spacing:.02em}
+.mtxt{font-size:17px;line-height:1.45;padding-top:6px}
+.card.mn .ar{background:#F6E4CB}
+
+/* mind map */
+.mm{position:relative;margin-top:4px}
+.mm svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.mmc{background:var(--navy);color:#fff;border-radius:16px;padding:13px 16px;text-align:left;
+  margin:0 0 18px;position:relative;z-index:2}
+.mmc b{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#A9B8D8;margin-bottom:3px}
+.mmc span{font-size:16px;font-weight:800;line-height:1.3}
+.br{position:relative;background:#fff;border:1px solid var(--line);border-left:3px solid var(--navy);
+  border-radius:12px;padding:11px 13px;margin:0 0 12px 44px}
+.br.hot{border-left-color:var(--amber);background:#FDF6EC}
+.br h4{margin:0 0 6px;font-size:15.5px;color:var(--navy);line-height:1.3}
+.br.hot h4{color:var(--amber)}
+.br ul{list-style:none;padding:0;margin:0}
+.br li{font-size:14.5px;line-height:1.42;color:#3C3E46;padding-left:13px;position:relative;margin-bottom:5px}
+.br li:last-child{margin-bottom:0}
+.br li:before{content:"·";position:absolute;left:2px;color:var(--amber);font-weight:800}
+.br .one{font-size:14.5px;color:#3C3E46;margin:0}
+
+/* question */
+.opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;background:#fff;
+  border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;font:inherit;font-size:16.5px;
+  color:var(--ink);margin-bottom:10px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:last-of-type{margin-bottom:0}
+.opt .ltr{font-weight:800;color:var(--navy);flex:0 0 auto}
+.opt.right{border-color:var(--ok);background:var(--ok-2)}
+.opt.right .ltr{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-2)}
+.opt.wrong .ltr{color:var(--bad)}
+.opt.dim{opacity:.55}
+.fb{margin-top:14px;border-radius:14px;padding:13px 15px;font-size:16px;line-height:1.6}
+.fb.good{background:var(--ok-2);border:1px solid #C8E2D3}
+.fb.bad{background:var(--bad-2);border:1px solid #EFC9C0}
+.fb .tag{display:block;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.fb.good .tag{color:var(--ok)} .fb.bad .tag{color:var(--bad)}
+.fb .why{direction:rtl;text-align:right;margin-top:9px;color:var(--ar-ink);line-height:1.75}
+.hint{font-size:14px;color:var(--muted);margin:14px 0 0}
+
+/* referral block */
+.card.ref{background:var(--navy-2);border-color:#D3DAEA}
+.card.ref .kicker{color:var(--navy)}
+.card.ref ul.pt li:before{content:"→";color:var(--navy)}
+.card.ref .ar{background:#DFE5F1}
+
+/* high-yield */
+.card.hy{background:#FDF3E3;border-color:#F0DBB6}
+.card.hy .kicker{color:var(--amber)}
+.card.hy ul.pt li:before{content:"★";color:var(--amber);font-size:14px}
+
+/* case */
+.card.case{background:#fff;border-left:3px solid var(--amber)}
+
+/* end screen */
+.card.end{text-align:center;padding:26px 18px 28px}
+.big-score{font-size:52px;font-weight:800;color:var(--navy);line-height:1;letter-spacing:-.02em}
+.big-score small{font-size:20px;color:var(--muted);font-weight:700}
+.end .msg{margin:14px 0 4px;font-size:17px;color:#3B3D45}
+.cando{margin-top:20px;border-top:1px solid #E7DCC8;padding-top:16px;direction:rtl;text-align:right}
+.cando .kicker{text-align:right}
+.cando-lead{font-size:15px;color:var(--muted);margin:0 0 12px;line-height:1.5}
+.cando ul{list-style:none;margin:0;padding:0}
+.cando li{position:relative;padding:0 20px 0 0;margin:0 0 10px;font-size:16px;line-height:1.62;color:#3B3D45}
+.cando li:before{content:"\2713";position:absolute;right:0;top:0;color:var(--amber);font-weight:800}
+.restart{margin-top:18px;width:100%;background:var(--navy);color:#fff;border:none;border-radius:14px;
+  padding:15px;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(250,245,236,.96);
+  backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.nin{max-width:720px;margin:0 auto;display:flex;gap:10px}
+nav button{font:inherit;font-weight:800;border-radius:14px;padding:14px;cursor:pointer;border:1.5px solid transparent}
+#prev{flex:0 0 32%;background:#fff;border-color:var(--line);color:var(--navy)}
+#next{flex:1;background:var(--navy);color:#fff}
+#prev:disabled{opacity:.4}
+nav button:active{transform:translateY(1px)}
+
+@media print{
+  header,nav{display:none}
+  body{background:#fff}
+  .wrap{padding:0}
+  .card{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <div class="topline"><span class="ttl" id="htitle">FAM 551 · Topic 17</span><span class="score" id="score">0 / 220</span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="meta"><span id="pos">1 / 1</span><span id="part">Health education</span></div>
+  </div>
+</header>
+<div class="wrap"><main id="app"></main></div>
+<nav><div class="nin">
+  <button id="prev" type="button">السابق</button>
+  <button id="next" type="button">التالي</button>
+</div></nav>
+
+<script>
+const DATA = {"cards": [{"type": "intro", "kicker": "Family medicine · topic 17", "title": "Topic 17: Health Education for Chronic Disease", "sub": "Hypertension, diabetes and asthma: the numbers you teach, the devices you demonstrate, and the plan you write down", "ar": "التعليم الصحي في الأمراض المزمنة: الضغط والسكري والربو — الأرقام اللي بتعلمها، والأجهزة اللي بتدرب عليها، والخطة اللي بتكتبها", "meta": "Book pages 102 to 112. 22 questions, 220 points. Paper: 10 January.", "stops": ["Stop 1 · Hypertension: the lifestyle numbers, the follow-up, and what failure means", "Stop 2 · Diabetes: targets, exercise rules, the plate in grams, and hypoglycaemia", "Stop 3 · The diabetic foot, insulin storage, and metformin", "Stop 4 · Asthma: triggers, devices, adherence, and the written plan", "Then the exam lines, one case, and twenty-two questions you score yourself"], "hint": "The first question comes before any teaching on purpose: answer it, and if you get it wrong the Arabic why will tell you what this whole topic is for. Every question after it is the same shape. Your place and your score are kept on this device.", "stopsTitle": "Four stops, then the exam", "stopsAr": "أربع محطات: الضغط، والسكري، والقدم السكرية والأنسولين، والربو. وبعدهم السطور الامتحانية، وكيس، واتنين وعشرين سؤال بدرجات."}, {"type": "q", "id": 1, "kind": "check", "kicker": "BEFORE WE START", "title": "One number that decides the visit", "q": "A patient with diabetes has an HbA1c of 9% and says he feels fine. What does the book say the goal is, and what do you do?", "options": ["Under 9% is acceptable if he feels well", "The goal is 7.0% or less, so he is not at goal and treatment is reviewed quarterly rather than twice a year", "Repeat the test in a year", "Stop treatment because he feels fine"], "answer": 1, "explain": "الهدف HbA1c ٧٪ أو أقل، و ٩٪ يعني مش في الهدف. والـ HbA1c بيتعمل مرتين في السنة لو الحالة مستقرة، وكل تلات شهور لو مش في الهدف أو العلاج اتغير حديثًا. والشعور بالراحة مش معيار ضبط.", "answerText": "The goal is 7.0% or less, so he is not at goal and treatment is reviewed quarterly rather than twice a year"}, {"type": "stop", "n": 1, "of": 4, "title": "Hypertension", "sub": "Lifestyle worth a drug, and a follow-up schedule that has a clock in it", "ar": "المحطة الأولى: الضغط — نمط حياة بيساوي دوا، ومتابعة ليها مواعيد محددة"}, {"type": "teach", "kicker": "THE LIFESTYLE DOSE", "title": "Three months, ten millimetres", "bullets": ["Once hypertension is diagnosed, advise specific lifestyle modifications that lower blood pressure and lower overall cardiac risk", "For 3 months these can lower systolic pressure by 10 mmHg, and they should be offered periodically after that", "Lose weight if overweight or obese, increase physical activity, and reduce alcohol", "Alcohol: no more than two drinks a day for men, and one for women", "The DASH diet, rich in potassium, calcium, magnesium, fibre and protein, low in saturated and trans fats and lower in sodium, lowers BP comparably to single-agent drug therapy", "Combining the modifications gives additive benefit, and they continue even after medication starts"], "ar": "نمط الحياة: في ٣ شهور ممكن ينزل الضغط الانقباضي ١٠ مم زئبق، ويفضل يتعرض له دوريًا بعد كده. وإنقاص وزن لو زايد، وزيادة نشاط، وتقليل كحول (لا يزيد عن مشروبين للرجل وواحد للمرأة يوميًا). و DASH غني بالبوتاسيوم والكالسيوم والماغنيسيوم والألياف والبروتين، وقليل الدهون المشبعة والترانس والصوديوم، بينزل الضغط بمقدار يقارن بدوا واحد. والجمع بين التعديلات بيدي فايدة تراكمية، وبتستمر حتى بعد بدء الدوا."}, {"type": "table", "kicker": "THE REST", "title": "What else, and what not to offer", "cols": ["Item", "Detail"], "rows": [["Aerobic exercise", "Average reduction of about 5 to 8 mmHg with 120 to 150 minutes a week at 65% to 75% of maximum heart rate"], ["Strength training", "Dynamic or isometric resistance also helps"], ["Smoking", "Every smoker is counselled to quit, with advice and help"], ["Caffeine", "Discourage excessive coffee and other caffeine-rich products"], ["Sodium", "Keep dietary sodium low, by reducing or substituting sodium salt"], ["Supplements", "Do not offer calcium, magnesium or potassium supplements as a method of lowering blood pressure"]], "ar": "الباقي: الأيروبيك بينزل ٥-٨ مم زئبق في المتوسط بـ ١٢٠-١٥٠ دقيقة أسبوعيًا على ٦٥-٧٥٪ من أقصى معدل قلب، وتدريب القوة الديناميكي أو الثابت مفيد كمان. والمدخن بيتنصح وياخد مساعدة. والكافيين الزيادة تتقلل. والصوديوم يفضل قليل بتقليل أو بديل ملح الطعام. والمكملات (كالسيوم وماغنيسيوم وبوتاسيوم) مش طريقة لخفض الضغط."}, {"type": "teach", "kicker": "THE DRUGS", "title": "First line, and the one exception", "bullets": ["First-line drugs are ACE inhibitors, thiazides and calcium channel blockers", "They have equal efficacy, except in patients with proteinuria", "With proteinuria, an ACE inhibitor or ARB is strongly recommended to slow the progression of chronic kidney disease"], "ar": "خط أول: مثبطات الإنزيم المحول للأنجيوتنسين، والمدرات الثيازيدية، وحاصرات قنوات الكالسيوم، وفعاليتهم متساوية. الاستثناء الوحيد: وجود بروتين في البول، وساعتها ACEI أو ARB بتوصية قوية لإبطاء تقدم مرض الكلى المزمن."}, {"type": "teach", "kicker": "FOLLOW-UP", "title": "The annual review, item by item", "bullets": ["Follow up the blood pressure measurement itself, and ensure compliance with treatment", "An annual review of care for adults with hypertension: monitor BP, give support, and discuss lifestyle, symptoms and medication", "Urine protein by albumin to creatinine ratio", "HbA1c, electrolytes, creatinine, estimated GFR, total cholesterol and HDL", "Examine the fundi for hypertensive retinopathy", "Arrange a 12-lead ECG", "Timing: every 1 to 4 weeks until BP is controlled, then every 3 to 6 months if controlled, and monthly if uncontrolled"], "ar": "المتابعة: قياس الضغط نفسه والتأكد من الالتزام، ومراجعة سنوية للبالغين بمراقبة الضغط والدعم ومناقشة نمط الحياة والأعراض والدوا، وبروتين البول بنسبة الألبومين للكرياتينين، و HbA1c والأملاح والكرياتينين و eGFR والكوليسترول الكلي و HDL، وفحص قاع العين للاعتلال الضغطي، ورسم قلب ١٢ اتجاه. والمواعيد: كل ١-٤ أسابيع لحد ما الضغط يتضبط، وبعدها كل ٣-٦ شهور لو مضبوط، وشهريًا لو مش مضبوط."}, {"type": "teach", "kicker": "TREATMENT FAILURE", "title": "Two numbers that change your next move", "bullets": ["About 50% to 60% of patients reach control with a single agent", "Of those who fail a first agent, 50% to 80% reach control by switching to a different class", "So a sequential single-agent approach may be preferable to initial combination therapy", "And it may be worth switching to a stronger drug of a different class"], "ar": "حوالي ٥٠-٦٠٪ بيوصلوا للتحكم بدوا واحد، ومن اللي بيفشلوا مع الأول ٥٠-٨٠٪ بيتحكموا بتغيير المجموعة. فالمقاربة المتسلسلة بدوا واحد ممكن تكون أفضل من البدء بالتركيب، وممكن تفكر في دوا أقوى من مجموعة مختلفة. يعني فشل دوا واحد مش فشل علاج."}, {"type": "q", "id": 2, "kind": "check", "kicker": "QUICK CHECK", "title": "Follow-up interval", "q": "A patient whose blood pressure is now controlled should be reviewed:", "options": ["Every week for a year", "Every 3 to 6 months", "Once a year only", "Only when symptomatic"], "answer": 1, "explain": "كل ٣-٦ شهور لو مضبوط، وشهريًا لو مش مضبوط، وكل ١-٤ أسابيع لحد ما يتضبط. والمراجعة السنوية حاجة تانية: تحاليل وقاع عين ورسم قلب.", "answerText": "Every 3 to 6 months"}, {"type": "stop", "n": 2, "of": 4, "title": "Diabetes", "sub": "Three targets, four glucose bands for exercise, and a plate measured in grams", "ar": "المحطة التانية: السكري — تلات أهداف، وأربع نطاقات سكر للرياضة، وطبق بالجرامات"}, {"type": "teach", "kicker": "THE THREE TARGETS", "title": "What controlled means", "bullets": ["Strict glycaemic control with an HbA1c of 7.0% or less", "LDL cholesterol of 100 mg/dL or less", "Blood pressure under 130/80 by ACC/AHA, or under 140/90 by the ADA", "All three together are what \"controlled\" means, not the sugar alone"], "ar": "التلات أهداف: HbA1c ٧٪ أو أقل، و LDL ١٠٠ مجم/دل أو أقل، والضغط أقل من ١٣٠/٨٠ حسب ACC/AHA أو أقل من ١٤٠/٩٠ حسب ADA. والتلاتة مع بعض هم معنى \"مضبوط\"، مش السكر لوحده."}, {"type": "teach", "kicker": "EXERCISE", "title": "The weekly prescription", "bullets": ["Aerobic, resistance and stretching exercise all belong in the plan", "150 minutes or more a week of moderate to vigorous aerobic activity, divided into 30 minutes on three days, with no more than two consecutive days without activity", "Resistance exercise 2 to 3 sessions a week on non-consecutive days", "Flexibility and balance training 2 to 3 times a week for older adults with diabetes"], "ar": "الرياضة: هوائي ومقاومة وتمدد كلهم في الخطة. و١٥٠ دقيقة أو أكتر أسبوعيًا نشاط هوائي متوسط لشديد، مقسمة ٣٠ دقيقة على تلات أيام، ومن غير أكتر من يومين متتاليين بدون نشاط. وتدريب مقاومة ٢-٣ مرات أسبوعيًا في أيام غير متتالية. وتمدد وتوازن ٢-٣ مرات أسبوعيًا لكبار السن."}, {"type": "table", "kicker": "BEFORE EXERCISE", "title": "Four glucose bands, four decisions", "cols": ["Blood glucose", "What to do"], "rows": [["Over 250 to 300 with moderate to high ketones", "Postpone exercise"], ["Over 250 to 300 without ketones", "Exercise with caution"], ["100 to 240", "Exercise is recommended"], ["Under 100", "Consider eating a snack"]], "ar": "أربع نطاقات: أكتر من ٢٥٠-٣٠٠ مع كيتونات متوسطة أو عالية يأجل الرياضة. وأكتر من ٢٥٠-٣٠٠ بدون كيتونات يمارس بحذر. ومن ١٠٠ لـ ٢٤٠ الرياضة موصى بيها. وأقل من ١٠٠ يفكر ياكل سناك. الكيتونات هي اللي بتفرق بين التأجيل والحذر."}, {"type": "teach", "kicker": "WEIGHT", "title": "The five to ten percent", "bullets": ["Weight reduction is essential in both prediabetes and diabetes", "A 5% to 10% weight loss can give significant glycaemic improvement, and helps prevent diabetes in prediabetes", "A structured lifestyle plan combining dietary change and exercise is vital", "Reduce daily calories by 250 to 500, keeping total intake above 1,200 calories", "Portion control and meal replacements are effective, under the supervision of a registered dietitian"], "ar": "إنقاص الوزن أساسي في اللي قبل السكري وفي السكري. و٥-١٠٪ فقد وزن ممكن يعمل تحسن سكري معنوي ويمنع السكري في مرحلة ما قبل السكري. والخطة المنظمة اللي بتجمع أكل ورياضة أساسية. وقلل السعرات ٢٥٠-٥٠٠ يوميًا مع عدم النزول عن ١٢٠٠ سعر. والتحكم في الحصص وبدائل الوجبات فعالين تحت إشراف أخصائي تغذية."}, {"type": "table", "kicker": "THE PLATE", "title": "Macronutrients in numbers", "cols": ["Nutrient", "The number"], "rows": [["Fat overall", "Under 35% of total calories, and quality matters more than quantity"], ["Saturated fat", "Under 7% of total calories, with mono- and polyunsaturated making up the rest"], ["Protein", "Not less than 1.2 g/kg, which is 20% to 30% of calories; it helps fullness and appetite"], ["Carbohydrate", "At least 130 g a day, ideally 40% to 45% of calories, from nutrient-dense, fibre-rich, minimally processed sources"], ["Fibre", "About 14 g per 1,000 calories a day"], ["Sodium", "Under 2,300 mg a day, about one teaspoon of salt"], ["Potassium", "At least 4,700 mg a day, from bananas, mushrooms, spinach and almonds"]], "ar": "الطبق: الدهون أقل من ٣٥٪ من السعرات والجودة أهم من الكمية، والمشبعة أقل من ٧٪ والباقي أحادية ومتعددة غير مشبعة. والبروتين مش أقل من ١٫٢ جم/كجم يعني ٢٠-٣٠٪ من السعرات، وبيساعد الشبع. والكاربوهيدرات ١٣٠ جم يوميًا على الأقل، والأفضل ٤٠-٤٥٪ من السعرات، من مصادر غنية بالألياف وقليلة التصنيع. والألياف ١٤ جم لكل ١٠٠٠ سعر. والصوديوم أقل من ٢٣٠٠ مجم يعني ملعقة صغيرة ملح. والبوتاسيوم ٤٧٠٠ مجم على الأقل من الموز والمشروم والسبانخ واللوز."}, {"type": "teach", "kicker": "MEASURING CONTROL", "title": "HbA1c and SMBG", "bullets": ["HbA1c is the primary tool for assessing glycaemic control, at initial assessment and through follow-up", "At least twice a year when control is stable, and quarterly when goals are not met or therapy has recently changed", "Fasting is not required, and it is stable during acute illness", "Self-monitoring of blood glucose guides treatment decisions and self-management", "Patients are educated to have their technique and results reviewed regularly, and to use the data to adjust therapy"], "ar": "الهيموجلوبين السكري هو الأداة الأساسية لتقييم الضبط، في التقييم الأولي وفي المتابعة. مرتين سنويًا على الأقل لو الضبط مستقر، وكل تلات شهور لو الأهداف مش متحققة أو العلاج اتغير حديثًا. مش محتاج صيام، ومستقر أثناء الأمراض الحادة. والقياس الذاتي للسكر بيوجه قرارات العلاج والإدارة الذاتية، والمريض بيتعلم إن تقنيته ونتايجه تتراجع بانتظام وإنه يستخدم البيانات لتعديل العلاج."}, {"type": "teach", "kicker": "HYPOGLYCAEMIA", "title": "The symptoms you teach, and the four things to teach", "bullets": ["Symptoms: sweating, trembling, difficulty concentrating, weakness, visual changes, hunger, palpitations, dizziness, difficulty speaking, periorbital tingling, headache", "Teach how to recognise it, how to treat it effectively, and how to prevent further attacks", "Keep rapidly absorbed sugar with them, and know how much to give", "Educate family and friends about hypoglycaemia and its treatment"], "ar": "الأعراض: عرق، ورجفة، وصعوبة تركيز، وضعف، وتغيرات في الرؤية، وجوع، وخفقان، ودوخة، وصعوبة كلام، وتنميل حول العين، وصداع. والتعليم أربع حاجات: يعرفها، ويعالجها صح، ويمنع تكرارها، ويحمل سكر سريع الامتصاص ويعرف مقداره. وتعليم الأهل والأصدقاء جزء من الخطة."}, {"type": "q", "id": 3, "kind": "check", "kicker": "QUICK CHECK", "title": "Exercise and glucose", "q": "A patient wants to exercise and his glucose is 280 with moderate ketones. What do you advise?", "options": ["Exercise as usual", "Postpone exercise", "Exercise with caution", "Eat a snack and exercise"], "answer": 1, "explain": "٢٨٠ مع كيتونات متوسطة = تأجيل الرياضة. وبدون كيتونات يبقى بحذر. ومن ١٠٠ لـ ٢٤٠ الرياضة موصى بيها، وأقل من ١٠٠ يفكر في سناك. الكيتونات هي الفيصل.", "answerText": "Postpone exercise"}, {"type": "stop", "n": 3, "of": 4, "title": "The Foot, the Insulin, the Tablet", "sub": "An annual examination that prevents an amputation, and storage rules that keep insulin working", "ar": "المحطة التالتة: القدم والأنسولين والحبة — فحص سنوي بيمنع بتر، وقواعد تخزين بتخلي الأنسولين يشتغل"}, {"type": "teach", "kicker": "THE FOOT", "title": "Who gets examined, and how often", "bullets": ["A comprehensive foot evaluation annually, to identify the risk of ulcers and amputations", "Patients with sensory loss, or a prior ulcer or amputation, have their feet inspected at every visit", "Ask for a prior history of ulceration, amputation, Charcot foot, angioplasty or vascular surgery, smoking, retinopathy and renal disease", "Ask about current neuropathy symptoms: pain, burning, numbness", "And vascular symptoms: leg fatigue, claudication"], "ar": "فحص شامل للقدم سنويًا لتحديد خطر القرح والبتر. واللي عنده فقد إحساس أو قرحة أو بتر سابق يتفحص في كل زيارة. واسأل عن تاريخ قرحة أو بتر أو قدم شاركو أو قسطرة أو جراحة أوعية أو تدخين أو اعتلال شبكية أو مرض كلوي، وعن أعراض الاعتلال العصبي الحالية: وجع، حرقان، تنميل، وعن أعراض الأوعية: إجهاد الرجل والعرج المتقطع."}, {"type": "table", "kicker": "THE EXAMINATION", "title": "Four parts, and one referral", "cols": ["Part", "What to do"], "rows": [["Inspection", "Inspect the skin, and assess foot deformities"], ["Neurological", "10-g monofilament testing plus at least one other: pinprick, temperature, or vibration"], ["Vascular", "Pulses in the legs and feet"], ["Referral", "Symptoms of claudication, or decreased or absent pedal pulses: refer for ankle-brachial index and further vascular assessment"], ["Multidisciplinary", "For foot ulcers and high-risk feet, such as dialysis patients, Charcot foot, prior ulcer or amputation"]], "ar": "الفحص: نظرة على الجلد وتقييم التشوهات، وعصبي بالخيط ١٠ جرام مع اختبار تاني على الأقل (وخز أو حرارة أو اهتزاز)، ووعائي بنبضات الساقين والقدمين. والعرج المتقطع أو ضعف أو غياب نبض القدم = تحويل لقياس ضغط الكاحل-العضد وتقييم أوعية أوسع. والقرح والقدم عالية الخطر (غسيل كلوي، قدم شاركو، قرحة أو بتر سابق) بتحتاج فريق متعدد التخصصات."}, {"type": "teach", "kicker": "INSULIN", "title": "Storage, and why it stops working", "bullets": ["Insulin loses effectiveness with extreme temperatures, and the longer the exposure the less effective it becomes", "Keep it as cool as possible; if using ice, do not freeze it, and never use insulin that has been frozen", "Keep it away from direct heat and out of direct sunlight", "Store it in a refrigerator at about 2 to 8 degrees Celsius", "When travelling, keep it in a cool place, in an insulated bag or thermos flask", "Rotate the injection site among the subcutaneous sites: abdomen, thigh, buttocks, and the deltoid region of the arm"], "ar": "الأنسولين بيفقد فعاليته مع الحرارة أو البرودة الشديدة، وكل ما التعرض يطول الفعالية تقل. خليه أبرد ما يمكن، ولو بتستخدم تلج متجمدش الأنسولين ومتستخدمش اللي اتجمد. وابعده عن الحرارة المباشرة والشمس. وخزنه في تلاجة على ٢-٨ درجة مئوية. وفي السفر في مكان بارد في شنطة معزولة أو ترمس. وبدّل موضع الحقن بين مواضع تحت الجلد: البطن والفخذ والأرداف والعضلة الدالية في الذراع."}, {"type": "teach", "kicker": "THE TABLET", "title": "Metformin first, and when insulin comes early", "bullets": ["Metformin is the preferred initial agent in type 2 diabetes, continued as long as tolerated and not contraindicated", "Other agents, including insulin, are added to metformin", "Early combination therapy can be considered in some patients at initiation, to extend the time to treatment failure", "Consider insulin early with ongoing catabolism such as weight loss, with hyperglycaemic symptoms, or when HbA1c is above 10% or blood glucose is 300 mg/dL or more", "A patient-centred approach guides the choice: cardiovascular and renal comorbidity and efficacy, hypoglycaemia risk, weight and cost, side effects, and patient preference"], "ar": "الميتفورمين هو الدوا الأول المفضل في النوع التاني، ويستمر طول ما بيتحمل ومفيش مانع. وغيره، بما فيه الأنسولين، بيضاف عليه. والعلاج المركب المبكر ممكن يفكر فيه في بعض المرضى من البداية لإطالة وقت الفشل العلاجي. والأنسولين بدري لو فيه هدم مستمر زي فقد وزن، أو أعراض ارتفاع سكر، أو HbA1c فوق ١٠٪ أو سكر ٣٠٠ أو أكتر. والاختيار متمركز حول المريض: أمراض القلب والكلى والفعالية، وخطر نقص السكر، والوزن والتكلفة، والأعراض الجانبية، وتفضيل المريض."}, {"type": "q", "id": 4, "kind": "check", "kicker": "QUICK CHECK", "title": "Insulin storage", "q": "A patient stores his insulin in the freezer to keep it cool. What do you tell him?", "options": ["That is correct", "Never freeze it and never use insulin that has been frozen; keep it at 2 to 8 degrees, and away from heat and sunlight", "Freeze it only in summer", "Keep it in the sun so it is warm before injection"], "answer": 1, "explain": "التجميد بيفسد الأنسولين، والكتاب بيقول متستخدمش الأنسولين اللي اتجمد. التخزين في تلاجة ٢-٨ درجات، وابعده عن الحرارة المباشرة والشمس، وفي السفر في شنطة معزولة أو ترمس.", "answerText": "Never freeze it and never use insulin that has been frozen; keep it at 2 to 8 degrees, and away from heat and sunlight"}, {"type": "q", "id": 5, "kind": "check", "kicker": "QUICK CHECK", "title": "The foot", "q": "Which test is required in the diabetic foot examination?", "options": ["A plain X-ray of the foot annually", "10-g monofilament testing plus at least one of pinprick, temperature or vibration", "Ankle-brachial index for everyone", "MRI of the foot"], "answer": 1, "explain": "الخيط ١٠ جرام مع اختبار تاني على الأقل: وخز أو حرارة أو اهتزاز. والـ ABI للتحويل مش للكل، وهو للعرج المتقطع أو ضعف النبض. والأشعة والرنين مش فحص روتيني.", "answerText": "10-g monofilament testing plus at least one of pinprick, temperature or vibration"}, {"type": "stop", "n": 4, "of": 4, "title": "Asthma", "sub": "Triggers, the inhaler in ten steps, the spacer, and the plan on paper", "ar": "المحطة الرابعة: الربو — المحفزات، والبخاخة في عشر خطوات، والسبيسر، والخطة على ورق"}, {"type": "teach", "kicker": "WHAT IT IS", "title": "Inflammation and narrowing, and what education has to do", "bullets": ["Asthma affects children and adults, and symptoms are any combination of cough, wheeze, shortness of breath and chest tightness", "Asthma cannot be cured, but good management with inhaled medications controls it and allows a normal, active life", "People with asthma and their families need education to understand their asthma, their treatment, the triggers to avoid, how to manage symptoms at home, and when to seek medical care"], "ar": "الربو بيصيب الأطفال والبالغين، وأعراضه أي تركيبة من كحة وصفير وضيق نفس وشد في الصدر. ومش بيتشفي، لكن الإدارة الكويسة بالبخاخات بتتحكم فيه وبتسمح بحياة طبيعية نشطة. والمريض وأهله محتاجين تعليم يفهموا بيه الربو والعلاج والمحفزات اللي يتجنبوها وإزاي يديروا الأعراض في البيت وإمتى يطلبوا رعاية."}, {"type": "table", "kicker": "TRIGGERS", "title": "What to avoid, and the one exception", "cols": ["Trigger", "The advice"], "rows": [["Smoking", "At every visit, strongly encourage quitting, and avoid environmental smoke"], ["Occupational exposure", "Ask every adult-onset asthmatic about work history and exposures; identify and eliminate the sensitiser and remove the patient from exposure"], ["Indoor allergens", "Dust mites and the like"], ["Outdoor allergens", "Pollen"], ["Air pollution and weather", "In very cold weather or high pollution, stay indoors in a climate-controlled environment, avoid strenuous outdoor activity, and avoid polluted environments during viral infections if feasible"], ["Foods", "Do not recommend food avoidance unless an allergy or food chemical sensitivity is clearly demonstrated"], ["Medications", "Always ask about asthma before prescribing NSAIDs; aspirin and NSAIDs are not generally contraindicated without a history of reaction"], ["Emotional stress", "Manage stress properly"]], "ar": "المحفزات: التدخين (نصيحة قوية في كل زيارة وتجنب الدخان البيئي)، والتعرض المهني (اسأل كل ربو بدأ في الكبر عن شغله وتعرضاته، وشيل المسبب وشيل المريض من التعرض)، ومثيرات الحساسية الداخلية زي عث الغبار، والخارجية زي اللقاح، وتلوث الهواء والجو (في البرد الشديد أو التلوث العالي اقعد جوه في بيئة مكيفة وابعد عن المجهود الخارجي)، والأكل (متوصيش بتجنبه إلا لو حساسية ثبتت)، والأدوية (اسأل عن الربو قبل ما تكتب NSAIDs)، والتوتر النفسي."}, {"type": "teach", "kicker": "LIFESTYLE", "title": "Exercise, weight, diet, vaccine", "bullets": ["Encourage regular physical activity", "Prevent exercise-induced bronchoconstriction with regular inhaled steroids", "For breakthrough exercise-induced bronchoconstriction: warm up before exercise, and a short-acting beta agonist inhaler or low-dose inhaled steroid before exercise", "Weight reduction for obese asthmatics; twice-weekly aerobic and strength exercise is more effective for symptom control than weight reduction alone", "A diet high in fruit and vegetables", "Annual influenza vaccine", "Manage comorbidities that affect control: obesity, reflux, anxiety and depression, rhinitis, sinusitis and nasal polyps, food allergy and anaphylaxis"], "ar": "نمط الحياة: رياضة منتظمة، والوقاية من تضيق الشعب بالمجهود بالستيرويد المستنشق المنتظم، وللنوبات العابرة تسخين قبل التمرين وموسع قصير المفعول أو ستيرويد مستنشق بجرعة صغيرة قبل التمرين. وإنقاص الوزن للسمناء، والتمرين الهوائي والتقوية مرتين أسبوعيًا أنجع من إنقاص الوزن لوحده. وأكل غني بالفاكهة والخضار. وتطعيم الإنفلونزا سنويًا. وعلاج الأمراض المصاحبة اللي بتأثر على الضبط: السمنة والارتجاع والقلق والاكتئاب والتهاب الأنف والجيوب واللحميات وحساسية الطعام."}, {"type": "teach", "kicker": "THE INHALER", "title": "Checking technique, and the first-use priming", "bullets": ["Checking and correcting inhaler technique with a standardised checklist takes only 2 to 3 minutes, and physical demonstration is essential", "Technique falls off with time, so checking and re-training must be repeated regularly", "First use needs priming: take the cap off, shake for 5 seconds, press the canister to spray into the air away from your face, and repeat three more times", "Sit upright or stand up for better delivery", "Shake for 5 seconds, breathe out slowly, seal the mouthpiece tightly, tilt the head back slightly with the chin up", "Breathe in slowly while pressing the canister firmly, continue for 3 to 5 seconds", "Take the inhaler out, hold the breath for 10 seconds, then breathe out gently", "Repeat after 15 to 30 seconds if more than one puff, re-cap, and wash the mouth after a steroid inhaler", "Let the patient do it and observe to correct; wash the cap twice a week and always carry the reliever"], "ar": "التقنية بتتفحص وتتصحح بقائمة معيارية في ٢-٣ دقايق، والشرح العملي أساسي، والتقنية بتهبط مع الوقت فلازم مراجعة وتدريب متكرر. وأول استخدام محتاج priming: شيل الغطاء ورج ٥ ثواني وضغط البخاخة في الهوا بعيد عن وشك وكرر تلات مرات. واقعد أو اقف منتصب، ورج ٥ ثواني، واخرج النفس براحة، وحط الفوهة في بقك واقفل عليها بشفتيك، ومل راسك لورا والذقن لفوق، وابدأ شهيق بطيء مع الضغط ثم أكمل ٣-٥ ثواني، وبعدها شيل البخاخة واحبس النفس ١٠ ثواني ثم اخرج بهدوء، وكرر بعد ١٥-٣٠ ثانية لو أكتر من نفخة، ورجّع الغطاء واغسل بقك لو ستيرويد، وسيب المريض يعملها وانت تراقب، واغسل الغطاء مرتين أسبوعيًا وخلي الموسع معاك دايمًا."}, {"type": "teach", "kicker": "THE SPACER", "title": "Who needs it, and how it is used", "bullets": ["A spacer makes an aerosol inhaler easier to use and gets more medicine into the lungs; a homemade spacer from a 500 mL plastic bottle can be used", "Indications: children under 5, the elderly, or anyone who has difficulty coordinating", "Parts: inhaler entry port, body, valve mouthpiece mask and cap", "Use: press the canister once to deliver one puff into the spacer, then take 4 normal breaths in and out from the mouthpiece, and repeat for each puff needed", "Prime it with one puff before first use; rinse with water only once a week, no soap, and let it dry overnight; replace every 6 months"], "ar": "السبيسر بيسهل البخاخة وبيوصل دوا أكتر للرئة، وممكن يتعمل من زجاجة بلاستيك ٥٠٠ مل. ودواعيه: أطفال تحت ٥ سنين، والمسنين، وأي حد عنده صعوبة تنسيق. وأجزاؤه: فتحة دخول البخاخة، والجسم، والصمام، والقطعة الفموية والقناع والغطاء. والاستخدام: ضغطة واحدة تعمل نفخة في السبيسر، وبعدها ٤ أنفاس عادية من القطعة الفموية، وتتكرر لكل نفخة. وpriming بنفخة قبل أول استخدام، وغسيل بمية بس مرة أسبوعيًا من غير صابون وتجفيف بالليل، وتغيير كل ٦ شهور."}, {"type": "table", "kicker": "ADHERENCE", "title": "Three groups of reasons", "cols": ["Group", "Examples"], "rows": [["Medication and regimen", "Difficulty using the device, such as arthritis; multiple different inhalers"], ["Unintentional", "Misunderstanding the instructions, forgetfulness, cost"], ["Intentional", "Believing treatment is not necessary, denial or anger about asthma, concerns about side effects real or perceived, stigmatisation"]], "ar": "تلات مجموعات: دواء ونظام (صعوبة استخدام الجهاز زي التهاب المفاصل، وتعدد البخاخات)، وغير مقصود (سوء فهم التعليمات، والنسيان، والتكلفة)، ومقصود (اعتقاد إن العلاج مش لازم، وإنكار أو غضب من الربو، والقلق من الأعراض الجانبية حقيقية أو متصورة، والوصمة). والتفرقة مهمة لأن الحل مختلف لكل مجموعة."}, {"type": "teach", "kicker": "THE METER", "title": "How to use a peak flow meter, and how to find the best", "bullets": ["A peak flow meter is a portable, inexpensive, hand-held device that measures airway obstruction through the amount of expiratory air", "Ensure the pointer is at zero, stand up, do not bend the neck down, and have no food or gum in the mouth", "Hold it so the fingers are clear of the scale, breathe in as deeply as possible and hold, place the mouthpiece well into the mouth and seal the lips", "Blow hard and as fast as possible, write down the level and reset the marker", "Repeat three times and record the highest reading on the chart as the peak expiratory flow", "Finding the personal best: after the acute attack, measure daily between 12 and 2 pm, between 7 and 9 am, and 6 and 8 pm, for 2 to 3 weeks"], "ar": "مقياس ذروة التدفق جهاز محمول رخيص بيقيس انسداد المسالك بمقدار هواء الزفير. تأكد إن المؤشر على صفر، وقف منتصب، ومتنيش رقبتك، ومفيش أكل أو لبان في بقك. امسكه بحيث صوابعك مش على التدريج، خد شهيق عميق واحبسه، وحط القطعة الفموية جوه بقك واقفل شفتيك. انفخ بقوة وبأقصى سرعة، واكتب الرقم ورجع المؤشر لصفر. كرر ٣ مرات وسجل أعلى قراءة على الشارت. وللـ personal best بعد النوبة: قيس يوميًا بين ١٢ و٢ ظهرًا، وبين ٧ و٩ صباحًا، وبين ٦ و٨ مساءً لمدة ٢-٣ أسابيع."}, {"type": "teach", "kicker": "ON PAPER", "title": "The written asthma action plan", "bullets": ["An integral part of asthma management, developed by the person with asthma together with their doctor", "It helps the person recognise worsening asthma and gives clear instructions on what to do in response", "Templates are available online, such as the asthma action plan library"], "ar": "خطة الربو المكتوبة جزء أساسي من الإدارة، بتتعمل بين المريض وطبيبه مع بعض. وبتساعده يعرف إن الربو بيسوء، وبتدي تعليمات واضحة يعمل إيه. والقوالب موجودة على النت. الخطة مش ورقة في الدرج، هي اللي بتحوله من مريض بيستنى الطوارئ لمريض بيعرف يتصرف."}, {"type": "q", "id": 6, "kind": "check", "kicker": "QUICK CHECK", "title": "Spacer care", "q": "How is a spacer cleaned and replaced?", "options": ["Soap and water daily, replaced yearly", "Rinse with water only once a week, no soap, dry overnight, replace every 6 months", "Boiled weekly", "Never cleaned"], "answer": 1, "explain": "الغسيل بمية بس مرة أسبوعيًا من غير صابون، وتجفيف بالليل، والتغيير كل ٦ شهور. والصابون بيسيب طبقة بتخلي الدوا يلزق على الجدار. والـ priming بنفخة قبل أول استخدام.", "answerText": "Rinse with water only once a week, no soap, dry overnight, replace every 6 months"}, {"type": "q", "id": 7, "kind": "check", "kicker": "QUICK CHECK", "title": "Inhaler steps", "q": "After pressing the canister while breathing in, how long is the breath held?", "options": ["2 seconds", "5 seconds", "10 seconds", "30 seconds"], "answer": 2, "explain": "احبس النفس ١٠ ثواني بعد ما تشيل البخاخة من بقك، وبعدها اخرج بهدوء. والشهيق نفسه ٣-٥ ثواني. ولو أكتر من نفخة كرر بعد ١٥-٣٠ ثانية.", "answerText": "10 seconds"}, {"type": "q", "id": 8, "kind": "check", "kicker": "QUICK CHECK", "title": "Exercise-induced bronchoconstriction", "q": "A patient gets wheeze only when he plays football. What do you advise?", "options": ["Stop exercise", "Warm up before exercise, and a short-acting beta agonist or low-dose inhaled steroid before exercise, with regular inhaled steroids", "Only a long-acting beta agonist", "Nothing: exercise wheeze is normal"], "answer": 1, "explain": "الوقاية من نوبات المجهود: تسخين قبل التمرين وموسع قصير المفعول أو ستيرويد مستنشق بجرعة صغيرة قبل التمرين، مع الستيرويد المستنشق المنتظم. والرياضة المنتظمة موصى بيها، مش ممنوعة.", "answerText": "Warm up before exercise, and a short-acting beta agonist or low-dose inhaled steroid before exercise, with regular inhaled steroids"}, {"type": "ref", "kicker": "THE PITFALLS", "title": "Ten ways this topic gets answered wrong", "bullets": ["Offering potassium supplements to lower blood pressure", "Repeating HbA1c twice a year in a patient who is not at goal", "Exercising at 280 mg/dL with ketones", "Telling a patient to freeze insulin, or to use frozen insulin", "Inspecting the foot only when the patient complains", "Using monofilament testing alone without a second modality", "Telling an asthmatic to avoid all food without a proven allergy", "Prescribing NSAIDs without asking about asthma", "Rinsing the spacer with soap, or replacing it once a year", "Giving an asthma action plan without a personal best peak flow"], "ar": "عشر غلطات: تعرض مكملات بوتاسيوم لخفض الضغط. أو تعيد HbA1c مرتين في السنة لمريض مش في الهدف. أو تمارس رياضة عند ٢٨٠ مع كيتونات. أو تقول للأنسولين يتجمد أو تستخدم المجمد. أو تفحص القدم بس لما يشتكي. أو تستخدم الخيط لوحده من غير اختبار تاني. أو تمنع مريض الربو من كل الأكل من غير حساسية مثبتة. أو تكتب NSAIDs من غير سؤال عن الربو. أو تغسل السبيسر بصابون أو تغيره مرة في السنة. أو تدي خطة ربو من غير personal best."}, {"type": "hy", "kicker": "HIGH-YIELD", "title": "The lines that get asked", "bullets": ["Lifestyle in hypertension: 3 months, 10 mmHg; aerobic 5 to 8 mmHg, 120 to 150 minutes a week", "First-line hypertension: ACE inhibitor, thiazide, calcium channel blocker; ACE inhibitor or ARB with proteinuria", "Follow-up: every 1 to 4 weeks until controlled, then 3 to 6 months, monthly if uncontrolled", "Failure: 50% to 60% respond to one agent, 50% to 80% of the failures respond to another class", "Diabetes targets: HbA1c 7.0% or less, LDL 100 or less, BP under 130/80 or 140/90", "Exercise in diabetes: 150 minutes a week, 30 minutes on three days, resistance 2 to 3 times a week", "Glucose bands: over 250 to 300 with ketones postpone; without ketones caution; 100 to 240 recommended; under 100 snack", "Weight: 5% to 10% loss; 250 to 500 kcal less a day, never under 1,200", "Plate: fat under 35%, saturated under 7%, protein not under 1.2 g/kg, carbs 130 g or more, fibre 14 g per 1,000 kcal, sodium under 2,300 mg, potassium 4,700 mg", "HbA1c twice a year or quarterly; foot: monofilament plus one; insulin 2 to 8 degrees; metformin first", "Asthma: spacer for under 5 and coordination problems, 4 breaths per puff, replace at 6 months; breath hold 10 seconds"], "ar": "السطور اللي بتتسأل: نمط الحياة في الضغط ٣ شهور و١٠ مم، والأيروبيك ٥-٨ مم في ١٢٠-١٥٠ دقيقة أسبوعيًا. وخط أول الضغط ACEI وثيازيد و CCB، و ACEI أو ARB مع البروتين في البول. والمتابعة كل ١-٤ أسابيع لحد الضبط ثم ٣-٦ شهور وشهريًا لو مش مضبوط. والفشل ٥٠-٦٠٪ يستجيبوا لدوا واحد و٥٠-٨٠٪ من الفاشلين يستجيبوا لمجموعة تانية. وأهداف السكري HbA1c ٧٪ و LDL ١٠٠ والضغط أقل من ١٣٠/٨٠ أو ١٤٠/٩٠. والرياضة ١٥٠ دقيقة و٣٠ دقيقة تلات أيام ومقاومة ٢-٣ مرات. ونطاقات السكر: فوق ٢٥٠-٣٠٠ بكيتونات تأجيل، وبدونها حذر، و١٠٠-٢٤٠ موصى بيها، وأقل من ١٠٠ سناك. والوزن ٥-١٠٪ و٢٥٠-٥٠٠ سعر أقل ومش أقل من ١٢٠٠. والطبق: دهون أقل من ٣٥٪ ومشبعة أقل من ٧٪ وبروتين مش أقل من ١٫٢ جم/كجم وكارب ١٣٠ جم وألياف ١٤ جم لكل ١٠٠٠ سعر وصوديوم أقل من ٢٣٠٠ وبوتاسيوم ٤٧٠٠. والـ HbA1c مرتين أو كل تلات شهور، والقدم خيط مع اختبار تاني، والأنسولين ٢-٨ درجات، والميتفورمين أول. والربو: سبيسر تحت ٥ سنين وصعوبة التنسيق، ٤ أنفاس لكل نفخة، وتغيير كل ٦ شهور، وحبس النفس ١٠ ثواني."}, {"type": "case", "kicker": "ONE CASE", "title": "Three chronic patients in one clinic", "bullets": ["A 52-year-old with hypertension, on one agent, BP 150/92, drinks three cups of coffee and walks little", "A 60-year-old with type 2 diabetes, HbA1c 8.6%, on metformin, wants to start exercising and has lost 3 kg unintentionally", "A 24-year-old with asthma, uses his inhaler daily, no spacer, and does not know his personal best"], "ar": "تلات مرضى مزمنين في عيادة واحدة: ٥٢ سنة بضغط على دوا واحد و ١٥٠/٩٢ وبيشرب ٣ فناجين قهوة وبيتمشى قليل. و٦٠ سنة بسكري نوع تاني و HbA1c ٨.٦٪ على ميتفورمين وعايز يبدأ رياضة ونزل ٣ كيلو من غير ما يقصد. و٢٤ سنة بربو بيستخدم البخاخة يوميًا ومن غير سبيسر ومش عارف الـ personal best بتاعه."}, {"type": "q", "id": 9, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "For the 52-year-old, the first move is:", "options": ["Add a second drug now", "Lifestyle for 3 months: less coffee, less sodium, weight and activity, with the DASH diet", "Stop treatment", "Refer for renal denervation"], "answer": 1, "explain": "التوصية إن التعديلات في نمط الحياة لمدة ٣ شهور ممكن تنزل الضغط الانكابي ١٠ مم، وتستمر بعد بدء الدوا. والكافيين الزيادة يتقلل، والصوديوم يقل، والنشاط يزيد، و DASH. والمتابعة كل ١-٤ أسابيع لحد الضبط.", "answerText": "Lifestyle for 3 months: less coffee, less sodium, weight and activity, with the DASH diet"}, {"type": "q", "id": 10, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "His treatment failure with one agent means:", "options": ["He needs triple therapy immediately", "50% to 80% of failures respond to a different class, so switching is a reasonable next step", "He is resistant by definition", "Nothing can be done"], "answer": 1, "explain": "٥٠-٦٠٪ بيستجيبوا لدوا واحد، ومن الفاشلين ٥٠-٨٠٪ بيستجيبوا لتغيير المجموعة. فالمقاربة المتسلسلة بدوا واحد ممكن تكون أفضل من البدء بالتركيب.", "answerText": "50% to 80% of failures respond to a different class, so switching is a reasonable next step"}, {"type": "q", "id": 11, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "For the 60-year-old with unintentional weight loss and HbA1c 8.6%:", "options": ["Continue metformin only", "Consider early insulin: ongoing catabolism with weight loss is one of the indications", "Stop metformin", "Start a sulfonylurea and ignore the weight loss"], "answer": 1, "explain": "فقد الوزن غير المقصود = هدم مستمر، وده من أسباب البدء المبكر بالأنسولين مع أعراض ارتفاع السكر أو HbA1c فوق ١٠٪ أو سكر ٣٠٠ أو أكتر. والرياضة تبدأ بحذر مع قياس السكر.", "answerText": "Consider early insulin: ongoing catabolism with weight loss is one of the indications"}, {"type": "q", "id": 12, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "For the 24-year-old with asthma:", "options": ["Reassure and continue", "Check and correct inhaler technique, add a spacer if coordination is poor, find his personal best peak flow, and write an action plan", "Start oral steroids", "Stop the inhaler"], "answer": 1, "explain": "التقنية بتتفحص بقائمة معيارية وبتتدرب عمليًا وبتتراجع بانتظام لأنها بتهبط مع الوقت. والسبيسر لو فيه صعوبة تنسيق، والـ personal best بيتقاس ٣ مرات يوميًا ٢-٣ أسابيع، وخطة مكتوبة جزء أساسي.", "answerText": "Check and correct inhaler technique, add a spacer if coordination is poor, find his personal best peak flow, and write an action plan"}, {"type": "q", "id": 13, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "The DASH diet lowers blood pressure by an amount comparable to:", "options": ["Nothing measurable", "Single-agent drug therapy", "Triple therapy", "A diuretic only"], "answer": 1, "explain": "الكتاب بيقول إن DASH بينزل الضغط بمقدار يقارن بالعلاج الدوائي بدوا واحد. وهو غني بالبوتاسيوم والكالسيوم والماغنيسيوم والألياف والبروتين وقليل الدهون المشبعة والصوديوم.", "answerText": "Single-agent drug therapy"}, {"type": "q", "id": 14, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Which supplement is NOT offered to lower blood pressure?", "options": ["Potassium", "Calcium", "Magnesium", "All three are not offered"], "answer": 3, "explain": "الكتاب بيقول بالحرف: متعرضش مكملات كالسيوم أو ماغنيسيوم أو بوتاسيوم كطريقة لخفض الضغط. التلاتة ممنوعين كطريقة علاج.", "answerText": "All three are not offered"}, {"type": "q", "id": 15, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "In type 2 diabetes, the preferred initial drug is:", "options": ["Insulin", "Metformin", "A sulfonylurea", "A DPP-4 inhibitor"], "answer": 1, "explain": "الميتفورمين هو الدوا الأول المفضل، ويستمر طول ما بيتحمل ومفيش مانع، وغيره بيضاف عليه. والأنسولين بدري في حالات محددة زي الهدم المستمر.", "answerText": "Metformin"}, {"type": "q", "id": 16, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Hypoglycaemia symptoms listed in the book include all EXCEPT:", "options": ["Sweating and trembling", "Difficulty concentrating", "Polyuria and polydipsia", "Hunger and palpitations"], "answer": 2, "explain": "كثرة البول والعطش أعراض ارتفاع سكر مش نقصه. والنقص: عرق ورجفة وصعوبة تركيز وضعف وتغيرات رؤية وجوع وخفقان ودوخة وصعوبة كلام وتنميل حول العين وصدقاع.", "answerText": "Polyuria and polydipsia"}, {"type": "q", "id": 17, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Which asthma trigger advice is correct?", "options": ["Avoid all foods as a rule", "Avoid food only when allergy or food chemical sensitivity is clearly demonstrated", "Avoid all NSAIDs for every asthmatic", "Avoid exercise completely"], "answer": 1, "explain": "تجنب الأكل مش موصى بيه إلا لو حساسية أو حساسية كيميائية غذائية ثبتت. والـ NSAIDs مش ممنوعة عمومًا من غير تاريخ تفاعل، لكن اسأل عن الربو قبل ما تكتبها. والرياضة موصى بيها.", "answerText": "Avoid food only when allergy or food chemical sensitivity is clearly demonstrated"}, {"type": "q", "id": 18, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "In the metered dose inhaler, after pressing the canister you breathe in for:", "options": ["1 second", "3 to 5 seconds", "10 seconds", "Until empty"], "answer": 1, "explain": "الشهيق البطيء مع الضغط يستمر ٣-٥ ثواني، وبعدها حبس النفس ١٠ ثواني. والفرق بين الرقمين بيتسأل.", "answerText": "3 to 5 seconds"}, {"type": "q", "id": 19, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "The spacer indications include:", "options": ["Everyone with asthma", "Children under 5, the elderly, and those with coordination difficulty", "Only children under 12", "Only severe asthma"], "answer": 1, "explain": "أطفال تحت ٥ سنين والمسنين واللي عندهم صعوبة تنسيق. وممكن يتعمل من زجاجة بلاستيك ٥٠٠ مل، والاستخدام ٤ أنفاس عادية لكل نفخة.", "answerText": "Children under 5, the elderly, and those with coordination difficulty"}, {"type": "q", "id": 20, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Unintentional poor adherence includes:", "options": ["Denial about asthma", "Forgetfulness and cost", "Concerns about side effects", "Believing treatment is unnecessary"], "answer": 1, "explain": "غير المقصود: سوء فهم التعليمات والنسيان والتكلفة. أما الإنكار والقلق من الأعراض الجانبية والاعتقاد إن العلاج مش لازم والوصمة فهي المجموعة المقصودة.", "answerText": "Forgetfulness and cost"}, {"type": "q", "id": 21, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Finding the personal best peak flow requires measuring:", "options": ["Once, in clinic", "Daily at three time windows for 2 to 3 weeks", "Every hour for a day", "Only during an attack"], "answer": 1, "explain": "بعد النوبة: يوميًا بين ١٢ و٢ ظهرًا، وبين ٧ و٩ صباحًا، وبين ٦ و٨ مساءً، لمدة ٢-٣ أسابيع، وتسجل أعلى قراءة. ومن غير الرقم ده الخطة المكتوبة مش كاملة.", "answerText": "Daily at three time windows for 2 to 3 weeks"}, {"type": "q", "id": 22, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Which is part of the annual hypertension review?", "options": ["Fundoscopy for hypertensive retinopathy and a 12-lead ECG", "A chest X-ray", "An exercise stress test", "A brain MRI"], "answer": 0, "explain": "المراجعة السنوية: الضغط والالتزام، والألبومين/كرياتينين، و HbA1c والأملاح والكرياتينين و eGFR والكوليسترول و HDL، وقاع العين للاعتلال الضغطي، ورسم قلب ١٢ اتجاه. الأشعة المقطعية والرنين ومجهود القلب مش جزء منها.", "answerText": "Fundoscopy for hypertensive retinopathy and a 12-lead ECG"}, {"type": "mindmap", "kicker": "One page  ·  the whole topic", "title": "Topic 17 as a single picture", "center": "TOPIC 17\nHealth education", "branches": [{"label": "BP", "leaves": ["lifestyle 3 months, 10 mmHg", "DASH = one drug", "aerobic 5-8 mmHg", "no K/Mg/Ca supplements"]}, {"label": "BP follow-up", "leaves": ["1-4 weeks till controlled", "3-6 months if controlled", "annual: ACR, HbA1c, lipids, fundi, ECG"]}, {"label": "Diabetes", "leaves": ["A1C 7%, LDL 100", "BP 130/80 or 140/90", "150 min/week exercise", "5-10% weight loss"], "color": "coral"}, {"label": "Plate", "leaves": ["fat <35%, sat <7%", "protein 1.2 g/kg", "carbs 130 g", "Na <2300, K 4700"], "color": "coral"}, {"label": "Foot", "leaves": ["annual exam", "monofilament + 1", "ABI if pulses weak", "team for high risk"]}, {"label": "Insulin", "leaves": ["2-8 degrees", "never frozen", "insulated bag", "rotate sites"]}, {"label": "Asthma", "leaves": ["no food avoidance", "MDI: 3-5 s in, 10 s hold", "spacer: 4 breaths", "PEF personal best"]}, {"label": "Adherence", "leaves": ["device/regimen", "unintentional", "intentional", "written action plan"], "color": "coral"}], "foot": "(+) marks an addition not in the book: the pitfalls list. Redraw this from memory the night before."}], "total": 220, "questions": 22, "label": "Health education", "canDo": ["تدي نصيحة الضغط بالأرقام وتشرح إنها بتنقص الضغط زي دوا واحد", "تعدّ متابعة مريض الضغط السنوية بالتحاليل والفحوصات ومواعيد المتابعة", "تشرح إن فشل دواء أول مش معناه مقاومة، وإن تغيير المجموعة بينجح في ٥٠-٨٠٪", "تحسب أهداف السكري التلاتة وتشرح توزيع الماكروز والمايكروز بالأرقام", "تدي قواعد الرياضة في السكري وإمتى تتأجل بالقياسات", "تشرح تعليمات الأنسولين والتخزين ومواضع الحقن", "تشتغل فحص القدم السكرية بالخطوات والتحويل الصح", "تفرّق حساسية الغذاء من غيرها في الربو وتعدّ العوامل اللي بتتجنب", "تدرّب المريض على MDI والـ spacer وتصحح التقنية", "تشرح خطة الربو المكتوبة وتحدد الـ personal best بالطريقة الصح"]};
+
+var KEY = 'fam551-topic17-v1';
+var state = {pos:0, ans:{}};
+var N = DATA.cards.length;
+var END = N; // the end screen is one past the last card
+
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){ var s = JSON.parse(raw); if(s && typeof s.pos === 'number'){ state.pos = Math.min(s.pos, END); state.ans = s.ans || {}; } }
+  }catch(e){}
+  var h = (location.hash || '').replace('#','');
+  var m = h.match(/c=(\d+)/);
+  if(m){ state.pos = Math.max(0, Math.min(END, parseInt(m[1],10)-1)); }
+  var p = h.match(/pick=(\d+)/);
+  if(p && state.pos < N){ var c = DATA.cards[state.pos]; if(c.type==='q'){ state.ans[c.id] = parseInt(p[1],10); } }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+function score(){
+  var n = 0;
+  DATA.cards.forEach(function(c){ if(c.type==='q' && state.ans[c.id] === c.answer) n++; });
+  return n*10;
+}
+function answered(){
+  var n = 0;
+  DATA.cards.forEach(function(c){ if(c.type==='q' && typeof state.ans[c.id] === 'number') n++; });
+  return n;
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function arBlock(t){ return t ? '<div class="ar">'+esc(t)+'</div>' : ''; }
+
+function list(items, cls){
+  return '<ul class="'+(cls||'pt')+'">'+items.map(function(b){ return '<li>'+esc(b)+'</li>'; }).join('')+'</ul>';
+}
+
+function cardHTML(c){
+  var k = c.kicker ? '<p class="kicker">'+esc(c.kicker)+'</p>' : '';
+  switch(c.type){
+    case 'intro':
+      return '<div class="card">'+
+        '<p class="kicker">'+esc(c.kicker)+'</p>'+
+        '<h1>'+esc(c.title)+'</h1>'+
+        '<p class="lead">'+esc(c.sub)+'</p>'+
+        arBlock(c.ar)+
+        '<p class="note">'+esc(c.meta)+'</p>'+
+        '</div>'+
+        '<div class="card">'+
+        '<p class="kicker">How it runs</p>'+
+        '<h2>'+esc(c.stopsTitle)+'</h2>'+
+        list(c.stops)+
+        '<div class="ar">'+esc(c.stopsAr)+'</div>'+
+        '<p class="hint">'+esc(c.hint)+'</p>'+
+        '</div>';
+
+    case 'stop':
+      return '<div class="card stop">'+
+        '<div class="num">'+c.n+'</div>'+
+        '<p class="kicker">Stop '+c.n+' of '+c.of+'</p>'+
+        '<h1>'+esc(c.title)+'</h1>'+
+        '<p class="sub">'+esc(c.sub)+'</p>'+
+        (c.ar ? '<div class="ar" style="background:rgba(255,255,255,.09);color:#E4E9F4">'+esc(c.ar)+'</div>' : '')+
+        '</div>';
+    case 'teach':
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'case':
+      return '<div class="card case">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'ref':
+      return '<div class="card ref">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'hy':
+      return '<div class="card hy">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'table':
+      var head = '<tr>'+c.cols.map(function(h){ return '<th>'+esc(h)+'</th>'; }).join('')+'</tr>';
+      var body = c.rows.map(function(r){ return '<tr>'+r.map(function(x){ return '<td>'+esc(x)+'</td>'; }).join('')+'</tr>'; }).join('');
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2><div class="tbl"><table><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'+arBlock(c.ar)+'</div>';
+    case 'mnemonic':
+      var rows = c.items.map(function(it){
+        return '<div class="mrow"><span class="chip">'+esc(it.chip)+'</span><span class="mtxt">'+esc(it.text)+'</span></div>';
+      }).join('');
+      return '<div class="card mn">'+k+'<h2>'+esc(c.title)+'</h2>'+rows+arBlock(c.ar)+'</div>';
+    case 'mindmap':
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2><div class="mm" id="mm"></div>'+
+             (c.foot ? '<p class="note">'+esc(c.foot)+'</p>' : '')+'</div>';
+    case 'q':
+      return questionHTML(c);
+    case 'end':
+      return endHTML();
+  }
+  return '';
+}
+
+function questionHTML(c){
+  var picked = state.ans[c.id];
+  var has = typeof picked === 'number';
+  var opts = c.options.map(function(o,i){
+    var cls = 'opt';
+    if(has){
+      if(i === c.answer) cls += ' right';
+      else if(i === picked) cls += ' wrong';
+      else cls += ' dim';
+    }
+    return '<button type="button" class="'+cls+'" data-i="'+i+'"'+(has?' disabled':'')+'>'+
+      '<span class="ltr">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span></button>';
+  }).join('');
+  var fb = '';
+  if(has){
+    var ok = picked === c.answer;
+    fb = '<div class="fb '+(ok?'good':'bad')+'">'+
+      '<span class="tag">'+(ok?'Right · +10 points':'Not this one · the answer is '+'ABCD'[c.answer])+'</span>'+
+      (ok ? esc(c.answerText) : '<b>'+esc(c.answerText)+'</b>')+
+      '<div class="why">'+esc(c.explain)+'</div></div>';
+  }
+  return '<div class="card">'+
+    '<p class="kicker">'+esc(c.kicker)+'</p>'+
+    '<h2>'+esc(c.title)+'</h2>'+
+    '<p style="font-size:18.5px;line-height:1.5;margin-bottom:16px">'+esc(c.q)+'</p>'+
+    opts+fb+
+    (has?'':'<p class="hint">Tap one answer. You cannot change it after, so decide first.</p>')+
+    '</div>';
+}
+
+function endHTML(){
+  var pts = score();
+  var q = answered();
+  var msg;
+  if(pts === DATA.total) msg = 'كل الأسئلة صح. الموضوع ده خلص فعلاً، مش شبه خلص.';
+  else if(pts >= DATA.total*0.8) msg = 'قوي جدًا. راجع الأسئلة اللي غلطت فيها مرة واحدة وكفاية.';
+  else if(pts >= DATA.total*0.5) msg = 'نص الطريق. أعِد الجزء اللي جبت فيه الغلط، وبعدها ارجع للأسئلة.';
+  else msg = 'لسه محتاج لفة تانية على الموضوع. ابدأ من الأول، وهتلاقي الأسئلة سهلة بعدها.';
+  var can = '';
+  if(DATA.canDo && DATA.canDo.length){
+    can = '<div class="cando">'+
+      '<p class="kicker">قبل ما تقفل</p>'+
+      '<p class="cando-lead">لو الموضوع قعد في دماغك، تقدر تعمل دول من غير ما تبص:</p>'+
+      '<ul>'+DATA.canDo.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
+      '</div>';
+  }
+  return '<div class="card end">'+
+    '<p class="kicker">'+esc(DATA.label)+' done</p>'+
+    '<div class="big-score">'+pts+'<small> / '+DATA.total+'</small></div>'+
+    '<p class="msg">'+esc(msg)+'</p>'+
+    '<p class="note">جاوبت '+q+' من '+DATA.questions+' · '+pts/10+' صح · '+(DATA.questions-q)+' لسه</p>'+
+    can+
+    '<button class="restart" type="button" id="restart">أعد الموضوع من الأول</button>'+
+    '</div>';
+}
+
+function render(){
+  var app = document.getElementById('app');
+  var c = state.pos < N ? DATA.cards[state.pos] : {type:'end'};
+  app.innerHTML = cardHTML(c);
+  // header
+  var total = END + 1;
+  document.getElementById('bar').style.width = Math.round(((state.pos+1)/total)*100) + '%';
+  document.getElementById('pos').textContent = (state.pos+1) + ' / ' + total;
+  var part = DATA.label;
+  for(var j=0;j<=Math.min(state.pos,N-1);j++){
+    var cc = DATA.cards[j];
+    if(cc.type === 'stop') part = 'Stop ' + cc.n + ' of ' + cc.of;
+  }
+  document.getElementById('part').textContent = part;
+  document.getElementById('score').textContent = score() + ' / ' + DATA.total;
+  document.getElementById('prev').disabled = state.pos === 0;
+  var nx = document.getElementById('next');
+  nx.textContent = state.pos === END-1 ? 'النتيجة' : 'التالي';
+  nx.style.display = state.pos >= END ? 'none' : 'block';
+  document.getElementById('prev').style.flex = state.pos >= END ? '1' : '0 0 32%';
+  window.scrollTo(0,0);
+  if(c.type === 'mindmap') drawMindmap(c);
+}
+
+/* ---- mind map: centre node, spine, curved branches ---- */
+function drawMindmap(c){
+  var host = document.getElementById('mm');
+  if(!host) return;
+  var lines = String(c.center).split('\n');
+  var tag = lines.length > 1 ? lines[0] : '';
+  var name = lines.length > 1 ? lines.slice(1).join(' ') : lines[0];
+  var html = '<div class="mmc"><b>'+esc(tag)+'</b><span>'+esc(name)+'</span></div>';
+  html += '<div class="mml">' + c.branches.map(function(b){
+    var hot = b.color === 'coral' ? ' hot' : '';
+    var inner = b.leaves.length > 1
+      ? '<ul>' + b.leaves.map(function(l){ return '<li>'+esc(l)+'</li>'; }).join('') + '</ul>'
+      : '<p class="one">'+esc(b.leaves[0])+'</p>';
+    return '<div class="br'+hot+'"><h4>'+esc(b.label)+'</h4>'+inner+'</div>';
+  }).join('') + '</div>';
+  html += '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>';
+  host.innerHTML = html;
+  requestAnimationFrame(function(){ paint(host); });
+}
+function paint(host){
+  var svg = host.querySelector('svg');
+  if(!svg) return;
+  var box = host.getBoundingClientRect();
+  var node = host.querySelector('.mmc');
+  var brs = [].slice.call(host.querySelectorAll('.br'));
+  if(!node || !brs.length) return;
+  var nb = node.getBoundingClientRect();
+  var sx = 18; // spine x
+  var top = nb.bottom - box.top - 6;
+  var last = brs[brs.length-1].getBoundingClientRect();
+  var bottom = last.top - box.top + 22;
+  svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+  svg.setAttribute('width', box.width); svg.setAttribute('height', box.height);
+  var d = 'M ' + sx + ' ' + top + ' L ' + sx + ' ' + bottom;
+  brs.forEach(function(b){
+    var r = b.getBoundingClientRect();
+    var y = r.top - box.top + 20;
+    var x = r.left - box.left;
+    d += ' M ' + sx + ' ' + y + ' L ' + (x - 10) + ' ' + y + ' Q ' + x + ' ' + y + ' ' + x + ' ' + y;
+  });
+  svg.innerHTML = '<path d="'+d+'" fill="none" stroke="#2C3E6B" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>';
+}
+
+/* ---- navigation ---- */
+function go(n){
+  state.pos = Math.max(0, Math.min(END, n));
+  save();
+  if(history.replaceState){ history.replaceState(null,'','#c='+(state.pos+1)); }
+  render();
+}
+document.getElementById('next').addEventListener('click', function(){ go(state.pos+1); });
+document.getElementById('prev').addEventListener('click', function(){ go(state.pos-1); });
+
+document.getElementById('app').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.opt') : null;
+  if(b && !b.disabled){
+    var c = DATA.cards[state.pos];
+    if(c && c.type === 'q' && typeof state.ans[c.id] !== 'number'){
+      state.ans[c.id] = parseInt(b.getAttribute('data-i'),10);
+      save(); render();
+      var fb = document.querySelector('.fb');
+      if(fb && fb.scrollIntoView){ fb.scrollIntoView({behavior:'smooth', block:'center'}); }
+      return;
+    }
+  }
+  if(e.target && e.target.id === 'restart'){
+    state = {pos:0, ans:{}};
+    save(); go(0);
+  }
+});
+
+/* swipe */
+var tx=0, ty=0, tracking=false;
+document.addEventListener('touchstart', function(e){
+  if(e.touches.length!==1) return;
+  tx = e.touches[0].clientX; ty = e.touches[0].clientY; tracking = true;
+}, {passive:true});
+document.addEventListener('touchend', function(e){
+  if(!tracking) return; tracking = false;
+  var t = e.changedTouches[0];
+  var dx = t.clientX - tx, dy = t.clientY - ty;
+  if(Math.abs(dx) > 70 && Math.abs(dy) < 50){ go(state.pos + (dx < 0 ? 1 : -1)); }
+}, {passive:true});
+
+window.addEventListener('resize', function(){
+  var c = state.pos < N ? DATA.cards[state.pos] : null;
+  if(c && c.type === 'mindmap'){ var h = document.getElementById('mm'); if(h) paint(h); }
+});
+
+load();
+render();
+</script>
+</body>
+</html>
