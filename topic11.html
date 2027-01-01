@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF5EC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>FAM 551 · Topic 11 · Geriatric health maintenance</title>
+<style>
+:root{
+  --paper:#FAF5EC; --card:#FFFFFF; --line:#EADFCB; --ink:#23252C; --muted:#6D6A63;
+  --navy:#2C3E6B; --navy-2:#E9ECF5; --amber:#B0601B; --amber-2:#FBEEDC;
+  --ok:#2E6B4C; --ok-2:#EAF4EE; --bad:#A5311F; --bad-2:#FBEAE6;
+  --ar-bg:#F4EDE1; --ar-ink:#3E3C36;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font:17px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 116px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,245,236,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:10px 16px 8px}
+.hin{max-width:720px;margin:0 auto}
+.topline{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ttl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.score{font-size:13.5px;font-weight:800;color:var(--amber);background:var(--amber-2);
+  border-radius:99px;padding:3px 11px;white-space:nowrap}
+.bar{height:6px;background:#E7DCC8;border-radius:99px;margin:9px 0 6px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--navy);border-radius:99px;transition:width .35s ease}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:.02em}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px 22px;
+  margin:16px 0;box-shadow:0 1px 2px rgba(35,37,44,.045)}
+.kicker{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);font-weight:800;margin:0 0 6px}
+h1{font-size:25px;line-height:1.24;margin:2px 0 10px;color:var(--navy);letter-spacing:-.01em}
+h2{font-size:20px;line-height:1.3;margin:2px 0 14px;color:var(--navy);letter-spacing:-.005em}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:#3B3D45}
+ul.pt{list-style:none;padding:0;margin:0}
+ul.pt li{position:relative;padding-left:22px;margin:0 0 13px;font-size:17.5px;line-height:1.55}
+ul.pt li:before{content:"•";position:absolute;left:3px;top:-1px;color:var(--navy);font-weight:800}
+ul.pt li:last-child{margin-bottom:0}
+.ar{direction:rtl;text-align:right;background:var(--ar-bg);border-radius:14px;padding:13px 15px;
+  margin-top:16px;font-size:16.5px;line-height:1.8;color:var(--ar-ink)}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+
+/* stop divider */
+.card.stop{background:var(--navy);border-color:var(--navy);color:#fff;min-height:44vh;
+  display:flex;flex-direction:column;justify-content:center}
+.card.stop .kicker{color:#F2C79B}
+.card.stop h1{color:#fff;font-size:27px}
+.card.stop .sub{color:#D7DEEC;font-size:17px;margin:0}
+.card.stop .num{font-size:44px;font-weight:800;color:#4E649B;line-height:1;margin-bottom:2px}
+
+/* table */
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:100%}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 11px;font-size:13px;
+  letter-spacing:.04em;text-transform:uppercase;font-weight:700;vertical-align:top}
+td{padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#FBF7F0}
+td:first-child{font-weight:700;color:var(--navy);white-space:normal}
+
+/* mnemonic */
+.card.mn{background:var(--amber-2);border-color:#EFD6B2}
+.card.mn .kicker{color:var(--amber)}
+.mrow{display:flex;align-items:flex-start;gap:13px;margin-bottom:12px}
+.mrow:last-of-type{margin-bottom:0}
+.chip{flex:0 0 auto;min-width:40px;height:40px;padding:0 8px;display:flex;align-items:center;justify-content:center;
+  background:var(--amber);color:#fff;border-radius:11px;font-weight:800;font-size:17px;letter-spacing:.02em}
+.mtxt{font-size:17px;line-height:1.45;padding-top:6px}
+.card.mn .ar{background:#F6E4CB}
+
+/* mind map */
+.mm{position:relative;margin-top:4px}
+.mm svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.mmc{background:var(--navy);color:#fff;border-radius:16px;padding:13px 16px;text-align:left;
+  margin:0 0 18px;position:relative;z-index:2}
+.mmc b{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#A9B8D8;margin-bottom:3px}
+.mmc span{font-size:16px;font-weight:800;line-height:1.3}
+.br{position:relative;background:#fff;border:1px solid var(--line);border-left:3px solid var(--navy);
+  border-radius:12px;padding:11px 13px;margin:0 0 12px 44px}
+.br.hot{border-left-color:var(--amber);background:#FDF6EC}
+.br h4{margin:0 0 6px;font-size:15.5px;color:var(--navy);line-height:1.3}
+.br.hot h4{color:var(--amber)}
+.br ul{list-style:none;padding:0;margin:0}
+.br li{font-size:14.5px;line-height:1.42;color:#3C3E46;padding-left:13px;position:relative;margin-bottom:5px}
+.br li:last-child{margin-bottom:0}
+.br li:before{content:"·";position:absolute;left:2px;color:var(--amber);font-weight:800}
+.br .one{font-size:14.5px;color:#3C3E46;margin:0}
+
+/* question */
+.opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;background:#fff;
+  border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;font:inherit;font-size:16.5px;
+  color:var(--ink);margin-bottom:10px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:last-of-type{margin-bottom:0}
+.opt .ltr{font-weight:800;color:var(--navy);flex:0 0 auto}
+.opt.right{border-color:var(--ok);background:var(--ok-2)}
+.opt.right .ltr{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-2)}
+.opt.wrong .ltr{color:var(--bad)}
+.opt.dim{opacity:.55}
+.fb{margin-top:14px;border-radius:14px;padding:13px 15px;font-size:16px;line-height:1.6}
+.fb.good{background:var(--ok-2);border:1px solid #C8E2D3}
+.fb.bad{background:var(--bad-2);border:1px solid #EFC9C0}
+.fb .tag{display:block;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.fb.good .tag{color:var(--ok)} .fb.bad .tag{color:var(--bad)}
+.fb .why{direction:rtl;text-align:right;margin-top:9px;color:var(--ar-ink);line-height:1.75}
+.hint{font-size:14px;color:var(--muted);margin:14px 0 0}
+
+/* referral block */
+.card.ref{background:var(--navy-2);border-color:#D3DAEA}
+.card.ref .kicker{color:var(--navy)}
+.card.ref ul.pt li:before{content:"→";color:var(--navy)}
+.card.ref .ar{background:#DFE5F1}
+
+/* high-yield */
+.card.hy{background:#FDF3E3;border-color:#F0DBB6}
+.card.hy .kicker{color:var(--amber)}
+.card.hy ul.pt li:before{content:"★";color:var(--amber);font-size:14px}
+
+/* case */
+.card.case{background:#fff;border-left:3px solid var(--amber)}
+
+/* end screen */
+.card.end{text-align:center;padding:26px 18px 28px}
+.big-score{font-size:52px;font-weight:800;color:var(--navy);line-height:1;letter-spacing:-.02em}
+.big-score small{font-size:20px;color:var(--muted);font-weight:700}
+.end .msg{margin:14px 0 4px;font-size:17px;color:#3B3D45}
+.cando{margin-top:20px;border-top:1px solid #E7DCC8;padding-top:16px;direction:rtl;text-align:right}
+.cando .kicker{text-align:right}
+.cando-lead{font-size:15px;color:var(--muted);margin:0 0 12px;line-height:1.5}
+.cando ul{list-style:none;margin:0;padding:0}
+.cando li{position:relative;padding:0 20px 0 0;margin:0 0 10px;font-size:16px;line-height:1.62;color:#3B3D45}
+.cando li:before{content:"\2713";position:absolute;right:0;top:0;color:var(--amber);font-weight:800}
+.restart{margin-top:18px;width:100%;background:var(--navy);color:#fff;border:none;border-radius:14px;
+  padding:15px;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(250,245,236,.96);
+  backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.nin{max-width:720px;margin:0 auto;display:flex;gap:10px}
+nav button{font:inherit;font-weight:800;border-radius:14px;padding:14px;cursor:pointer;border:1.5px solid transparent}
+#prev{flex:0 0 32%;background:#fff;border-color:var(--line);color:var(--navy)}
+#next{flex:1;background:var(--navy);color:#fff}
+#prev:disabled{opacity:.4}
+nav button:active{transform:translateY(1px)}
+
+@media print{
+  header,nav{display:none}
+  body{background:#fff}
+  .wrap{padding:0}
+  .card{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <div class="topline"><span class="ttl" id="htitle">FAM 551 · Topic 11</span><span class="score" id="score">0 / 140</span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="meta"><span id="pos">1 / 1</span><span id="part">Geriatric health</span></div>
+  </div>
+</header>
+<div class="wrap"><main id="app"></main></div>
+<nav><div class="nin">
+  <button id="prev" type="button">السابق</button>
+  <button id="next" type="button">التالي</button>
+</div></nav>
+
+<script>
+const DATA = {"cards": [{"type": "intro", "kicker": "Family medicine · topic 11", "title": "Topic 11: Geriatric Health Maintenance", "sub": "Four domains, five senses of decline, the numbers that predict a fall, and the prevention that still pays at 80", "ar": "صحة المسن: أربع دومينات، وخمس حاجات بتقع، وأرقام بتتوقع السقوط، ووقاية لسه بتستحق عند ٨٠ سنة", "meta": "Book pages 57 to 61. 14 questions, 140 points. Paper: 10 January.", "stops": ["Stop 1 · The geriatric assessment: four domains, and function before diagnosis", "Stop 2 · Vision, hearing, falls, cognition and mood: the screens and their cut-offs", "Stop 3 · Incontinence, malnutrition, polypharmacy, and the social domain", "Stop 4 · Prevention in old age: what still gets done, and what gets stopped", "Then the exam lines, one case, and fourteen questions you score yourself"], "hint": "The first question comes before any teaching on purpose: answer it, and if you get it wrong the Arabic why will tell you what this whole topic is for. Every question after it is the same shape. Your place and your score are kept on this device.", "stopsTitle": "Four stops, then the exam", "stopsAr": "أربع محطات: التقييم الجيري، والنظر والسمع والسقوط والإدراك والمزاج، والسلس والتغذية والأدوية والجانب الاجتماعي، والوقاية. وبعدهم السطور الامتحانية، وكيس، وأربعتاشر سؤال بدرجات."}, {"type": "q", "id": 1, "kind": "check", "kicker": "BEFORE WE START", "title": "What is the goal", "q": "An 82-year-old has three chronic diseases and lives alone. What is the goal of geriatric health maintenance, as the book defines it?", "options": ["Adding years to life, measured by disease control", "Enhancing function and preserving health, with independence and quality of life as the aim", "Reducing the number of medications to zero", "Admitting him to a nursing home early"], "answer": 1, "explain": "الهدف في الطب الجيري هو تحسين الوظيفة والحفاظ على الصحة، والخدمات الوقائية بتستهدف الحفاظ على الاستقلال والإنتاجية وجودة الحياة والرضا. التدخلات البسيطة بتفرق كتير في الوظيفة وجودة الحياة. مش غايتها ضبط الأمراض بس ولا تصفير الأدوية.", "answerText": "Enhancing function and preserving health, with independence and quality of life as the aim"}, {"type": "stop", "n": 1, "of": 4, "title": "The Geriatric Assessment", "sub": "Four domains, and why function tells you more than the diagnosis does", "ar": "المحطة الأولى: التقييم الجيري — أربع دومينات، والوظيفة بتقولك أكتر من التشخيص"}, {"type": "teach", "kicker": "THE FOUR DOMAINS", "title": "What the assessment covers", "bullets": ["An interdisciplinary approach to the physical and psychosocial impairments of older persons, and to their functional disabilities", "Functional domain", "Medical domain", "Mental and cognitive domain", "Social domain", "Interdisciplinary is the word to keep: the assessment is not one doctor's list"], "ar": "التقييم الجيري مقاربة بين تخصصات لتقييم الإعاقات الجسدية والنفسية-الاجتماعية والعجز الوظيفي في المسن. وأربع دومينات: الوظيفي، والطبي، والعقلي-الإدراكي، والاجتماعي. كلمة interdisciplinary هي اللي بتتسأل: التقييم مش قائمة دكتور واحد."}, {"type": "teach", "kicker": "FUNCTION", "title": "ADL and IADL, and what each one predicts", "bullets": ["Functional assessment measures the ability to manage self-care, household management, and mobility", "Impairment in activities of daily living increases the risk of falls, hip fracture, depression and institutionalisation", "Persons unable to perform instrumental activities of daily living independently are more likely to have dementia", "So ADL predicts the body's consequences, and IADL predicts the brain"], "ar": "التقييم الوظيفي بيقيس القدرة على العناية الذاتية وإدارة البيت والحركة. وضعف ADL بيرفع خطر السقوط وكسر الفخذ والاكتئاب والإيداع في مؤسسة. واللي مش قادر يعمل IADL لوحده أكتر عرضة للخرف. يعني ADL بتوقع عواقب الجسم، و IADL بتوقع الدماغ."}, {"type": "q", "id": 2, "kind": "check", "kicker": "QUICK CHECK", "title": "ADL against IADL", "q": "An 80-year-old dresses and bathes himself but cannot manage his money or his medicines. What does this pattern suggest?", "options": ["Normal ageing", "He needs help with ADL first", "Loss of IADL independence, which makes dementia more likely than if ADL alone were affected", "He should be admitted today"], "answer": 2, "explain": "اللبس والاستحمام ADL، وإدارة الفلوس والدوا IADL. واللي مش قادر يعمل IADL لوحده أكتر عرضة للخرف. وضعف ADL بيرفع خطر السقوط والكسر والاكتئاب والإيداع. فالفرق بين الاتنين مش تفصيلة، هو اللي بيوجهك.", "answerText": "Loss of IADL independence, which makes dementia more likely than if ADL alone were affected"}, {"type": "stop", "n": 2, "of": 4, "title": "Senses, Falls, Mind", "sub": "Vision and hearing, the twelve-second walk, the clock, and the mood scale", "ar": "المحطة التانية: الحواس والسقوط والعقل — النظر والسمع، ومشية الـ ١٢ ثانية، والساعة، ومقياس المزاج"}, {"type": "teach", "kicker": "VISION", "title": "Visual impairment: the risk, the causes, the test", "bullets": ["Visual impairment is an independent risk factor for falls, with a significant impact on quality of life", "Common causes of vision loss: presbyopia, macular degeneration, glaucoma, cataract, diabetic retinopathy", "Snellen visual acuity identifies impairment and is a reasonable initial test in primary care", "Visual acuity does not accurately identify ocular disease such as cataract and glaucoma", "So routine referral for ophthalmological examination should be considered"], "ar": "ضعف النظر عامل خطر مستقل للسقوط وبيفرق كتير في جودة الحياة. والأسباب الشائعة: طول النظر الشيخوخي، والتنكس البقعي، والجلوكوما، والكتاراكت، واعتلال الشبكية السكري. واختبار Snellen بيحدد الضعف وهو اختبار أولي معقول في الرعاية الأولية، لكنه مش بيكشف أمراض العين زي الكتاراكت والجلوكوما، فلازم تفكر في تحويل دوري لطبيب عيون."}, {"type": "teach", "kicker": "HEARING", "title": "Presbycusis and the two tests", "bullets": ["More than one-third of people over 65 have some hearing loss", "Hearing loss correlates with social isolation and depression", "Causes: presbycusis, noise-induced hearing loss, cerumen impaction, otosclerosis", "Presbycusis is age-related sensorineural loss, with selective high-frequency loss and difficulty with speech discrimination", "It is the most common form of hearing loss in the elderly", "Whispered voice test: the patient occludes the opposite ear, stands with their back to the examiner, and the examiner whispers at 12 or 24 inches, avoiding yes-or-no questions", "Audiometer: inability to hear a 40 decibel tone at 1000 or 2000 Hz in one or both ears is a failed screen"], "ar": "أكتر من تلت الناس فوق ٦٥ عندهم نقص سمع، وده مرتبط بالعزلة الاجتماعية والاكتئاب. والأسباب: presbycusis، ونقص السمع من الضوضاء، وانحشار الصملاخ، وتصلب العظيمات. والـ presbycusis نقص سمع حسي عصبي من السن، بفقد انتقائي للترددات العالية وصعوبة في تمييز الكلام، وهو أشهر شكل في المسنين. واختبار الهمس: المريض يسد الودن التانية وظهره للممتحن، والهمس على ١٢ أو ٢٤ بوصة، وبأسئلة مش بنعم/لا. والسماعة: العجز عن سماع ٤٠ ديسيبل على ١٠٠٠ أو ٢٠٠٠ هرتز في ودن أو الاتنين يعني فشل الفحص."}, {"type": "teach", "kicker": "FALLS", "title": "Why falls matter, and what causes them", "bullets": ["Falls are the leading cause of injuries in the elderly, and their complications are the leading cause of death from injury in old age", "Hip fractures are common precursors to functional impairment and nursing home placement", "Contributing factors: age-related postural changes, altered vision, certain medications, diseases affecting muscle strength and coordination, and environmental factors", "USPSTF recommends exercise and physical therapy, including aerobic and strength training, plus vitamin D supplementation to prevent falls"], "ar": "السقوط أشهر سبب للإصابات في المسنين، ومضاعفاته أشهر سبب للوفاة من الإصابة في الكبر. وكسر الفخذ مقدمة شائعة للعجز الوظيفي والإيداع في دار رعاية. والعوامل: تغيرات وضعية مع السن، وتغير النظر، وأدوية معينة، وأمراض بتأثر على قوة العضلات والتوافق، وعوامل بيئية. والتوصية: تمرين وعلاج طبيعي بما فيه هوائي وتقوية، مع فيتامين د، لمنع السقوط."}, {"type": "table", "kicker": "THE TIMED UP AND GO", "title": "Twelve seconds, and thirty", "cols": ["Time", "What it means"], "rows": [["Under 12 seconds", "Independent in mobility"], ["12 seconds or more", "At risk of falling"], ["More than 30 seconds", "Higher dependence and higher risk of falls"]], "ar": "الاختبار: يقوم من كرسي بمسندين، يمشي ٣ متر، يلف، يرجع، يقعد. أقل من ١٢ ثانية يعني مستقل في الحركة. ١٢ أو أكتر يعني في خطر سقوط. وأكتر من ٣٠ ثانية يعني اعتمادية أعلى وخطر سقوط أعلى. ولاحظ إن الطبيب بيشوف ثبات الوضع ومشية وخطوة وترنح أثناء الاختبار."}, {"type": "q", "id": 3, "kind": "check", "kicker": "QUICK CHECK", "title": "Timed up and go", "q": "An 78-year-old takes 14 seconds on the timed up and go. What does that tell you?", "options": ["He is independent in mobility", "He is at risk of falling", "He needs a walking frame immediately", "The test is invalid above 12 seconds"], "answer": 1, "explain": "١٤ ثانية فوق ١٢، يعني في خطر سقوط. أقل من ١٢ مستقبل، وأكتر من ٣٠ اعتمادية وخطر أعلى. الاختبار نفسه مش بيحدد إنه محتاج مشاية، لكنه بيدخلك في تقييم السقوط متعدد العوامل.", "answerText": "He is at risk of falling"}, {"type": "teach", "kicker": "THE BRAIN", "title": "Mini-Cog: the clock and the three words", "bullets": ["About 30% to 50% of people by age 85 have some degree of cognitive impairment", "Mild or early dementia frequently stays undiagnosed", "Mini-Cog combines the clock draw with three-item recall, and is a rapid, fairly reliable office screen", "Three-item recall: the patient repeats three unrelated words, such as ball, dog, television", "Clock drawing: a clock face showing 11:10, correct when there is a circle with two hands, one on the 11 and the other on the 2", "One point for each word recalled correctly"], "ar": "من ٣٠ لـ ٥٠٪ من الناس بسن ٨٥ عندهم درجة من ضعف الإدراك، والخرف المبكر كتير بيفضل غير مشخص. والـ Mini-Cog بيجمع رسم الساعة مع تذكر تلات كلمات، وهو فحص سريع ومعقول في العيادة. الكلمات تلات غير مرتبطة زي ball و dog و television. والساعة ١١:١٠ صح لو فيه دايرة وعقربين، واحد على ١١ والتاني على ٢. ودرجة لكل كلمة صح."}, {"type": "ref", "kicker": "THE RULE", "title": "When Mini-Cog is positive", "bullets": ["Positive if the delayed word recall is 0 out of 3", "Positive also if delayed recall is 1 or 2 and the clock drawing is abnormal", "Negative if delayed recall is 3, or if recall is 1 to 2 with a normal clock drawing", "Anyone who fails either screen goes on to the Mini-Mental State Examination"], "ar": "القاعدة: إيجابي لو التذكر المتأخر صفر من ٣، أو لو التذكر ١ أو ٢ ورسم الساعة غير طبيعي. وسالِب لو التذكر ٣، أو ١-٢ مع ساعة طبيعية. واللي بيفشل في أي فحص منهم بيكمل بـ Mini-Mental State Examination. القاعدة دي هي السؤال نفسه في الامتحان."}, {"type": "q", "id": 4, "kind": "check", "kicker": "QUICK CHECK", "title": "Mini-Cog", "q": "A patient recalls 1 of 3 words and draws a normal clock. Is the Mini-Cog positive?", "options": ["Yes: any recall below 3 is positive", "No: recall of 1 or 2 with a normal clock is negative", "Yes: recall of 1 is always positive", "It cannot be scored"], "answer": 1, "explain": "تذكر ١ أو ٢ مع ساعة طبيعية = سالب. الإيجابي هو صفر من ٣، أو ١-٢ مع ساعة غير طبيعية. الغلط الشائع إن أي تذكر أقل من ٣ يبقى إيجابي، والقاعدة بتقول غير كده.", "answerText": "No: recall of 1 or 2 with a normal clock is negative"}, {"type": "teach", "kicker": "MOOD", "title": "Depression in the elderly, and how it differs from dementia", "bullets": ["Depressive symptoms are more common in the elderly", "Unlike dementia, depression is usually treatable, and that is the sentence to remember", "Screen with PHQ-2, and a positive response is followed by the Geriatric Depression Scale", "The Geriatric Depression Scale is reliable for diagnosis in the elderly, and a score of 5 or more suggests depression"], "ar": "الأعراض الاكتئابية أكتر في المسنين، وبخلاف الخرف الاكتئاب عادة قابل للعلاج، والجملة دي هي اللي بتتسأل. الفحص بـ PHQ-2، ولو إيجابي بتكمل بـ Geriatric Depression Scale، والدرجة ٥ أو أكتر بتوحي بالاكتئاب."}, {"type": "stop", "n": 3, "of": 4, "title": "The Hidden Problems", "sub": "Incontinence, malnutrition, polypharmacy, and the social questions nobody asks", "ar": "المحطة التالتة: المشاكل المستخبية — السلس، وسوء التغذية، وتعدد الأدوية، والأسئلة الاجتماعية اللي محدش بيسألها"}, {"type": "teach", "kicker": "INCONTINENCE", "title": "Two questions, four types", "bullets": ["Incontinence is common, frequently treatable, has major social and emotional consequences, and is often not raised by patients", "Question one: in the past year, have you ever lost your urine and got wet?", "Question two: have you lost your urine on at least 6 separate days?", "Urge: overactive bladder with a strong urge to pass urine", "Stress: involuntary loss with increased intra-abdominal pressure", "Functional: inability to reach toileting facilities", "Overflow: trickling of urine"], "ar": "السلس شائع وقابل للعلاج في كتير من الحالات، وله عواقب اجتماعية ونفسية كبيرة، والمريض غالبًا مش بيشتكي منه. سؤالين: هل فقدت البول واتبللت في السنة اللي فاتت؟ وهل فقدته في ٦ أيام منفصلة على الأقل؟ والأنواع أربعة: الإلحاحي (مثانة مفرطة النشاط مع رغبة قوية)، والإجهادي (فقد لا إرادي مع زيادة الضغط داخل البطن)، والوظيفي (مش قادر يوصل للحمام)، والفيض (تنقيط)."}, {"type": "table", "kicker": "MALNUTRITION", "title": "The numbers, and the two useful tools", "cols": ["Item", "Detail"], "rows": [["Older outpatients", "About 15% are malnourished"], ["Hospitalised elderly", "About half are malnourished"], ["Nursing homes", "Protein undernutrition prevalence of 17% to 56%"], ["What protein undernutrition brings", "More infections, anaemia, orthostatic hypotension, decubitus ulcers"], ["Best simple method", "Serial weight measurements in the office plus asking about changing appetite"], ["Validated tool", "The Mini Nutritional Assessment, MNA"]], "ar": "الأرقام: ١٥٪ من مرضى العيادات الخارجية المسنين سوء تغذية، ونص المنومين في المستشفى، وفي دور الرعاية نسبة نقص بروتين ١٧-٥٦٪. ونقص البروتين بيجيب عدوى أكتر وأنيميا وهبوط ضغط انتصابي وقرح فراش. وأفضل طريقة بسيطة: أوزان متسلسلة في العيادة مع السؤال عن تغير الشهية. والأداة المعتمدة هي Mini Nutritional Assessment."}, {"type": "teach", "kicker": "AGEING ITSELF", "title": "Four changes that explain the malnutrition", "bullets": ["Reduced calorie requirements, from reduced activity and a lower resting metabolic rate with less muscle mass", "Reductions in appetite, the anorexia of ageing", "Lower reserves of macro- and micronutrients, vitamins and minerals", "So the malnourished elderly patient is not simply not eating: the requirements and the reserves have both moved"], "ar": "أربع تغيرات مع السن: احتياج أقل للسعرات بسبب نشاط أقل ومعدل استقلابي أهدأ وكتلة عضلية أقل، ونقص الشهية (anorexia of ageing)، ومخزون أقل من العناصر الكبرى والصغرى والفيتامينات والمعادن. يعني المسن اللي بيقل أكله مش بس مش بياكل، احتياجاته ومخزونه الاتنين اتغيروا."}, {"type": "teach", "kicker": "POLYPHARMACY", "title": "The annual review, in four steps", "bullets": ["Polypharmacy means too many medications, or the use of unnecessary drugs, and it leads to more adverse drug events and interactions", "At least annually, ask the patient to bring in all medications, including over the counter and herbal preparations", "Ask how each medication is actually being taken", "Look for medications with duplicate therapeutic profiles, and eliminate unnecessary ones", "Simplify the regimen: the fewest possible number of medications and doses per day"], "ar": "تعدد الأدوية يعني أدوية كتير أو أدوية مش لازمة، وبيزود الأحداث الدوائية الضارة والتفاعلات. ومراجعة سنوية على الأقل: اطلب منه يجيب كل الأدوية بما فيها اللي بدون وصفة والأعشاب، واسأله بياخد كل دواء إزاي فعلًا، ودوّر على أدوية بنفس التأثير العلاجي وشيل اللي مش لزم، وبسّط الجدول: أقل عدد أدوية وجرعات في اليوم."}, {"type": "teach", "kicker": "THE SOCIAL DOMAIN", "title": "Four things to ask about", "bullets": ["Older adults suffer social isolation from functional limitations, and from a lack of relatives, friends or organisations that can give physical or emotional support", "Social isolation and poverty are associated with high rates of depression, anxiety, disability and self-rated poor health", "Screen for problems with financial and social resources", "Screen for the need for a caregiver, and for elder mistreatment", "These have direct implications for health status and well-being, which is why they sit inside the assessment"], "ar": "المسن بيعاني عزلة اجتماعية من محدودية الوظيفة ومن قلة الأقارب والأصدقاء أو المؤسسات اللي بتقدم دعم جسدي أو نفسي. والعزلة والفقر مرتبطين بمعدلات عالية من الاكتئاب والقلق والعجز وتقييم صحي ذاتي سيئ. فالفحص يشمل الموارد المالية والاجتماعية، والحاجة لمقدم رعاية، وإساءة معاملة المسنين. وكل ده ليه أثر مباشر على الصحة، وعشان كده جوه التقييم."}, {"type": "q", "id": 5, "kind": "check", "kicker": "QUICK CHECK", "title": "Polypharmacy review", "q": "Which is the correct first move in the annual polypharmacy review?", "options": ["Stop the most expensive drug", "Ask him to bring in all medications, including over-the-counter and herbal, and how he takes each", "Order drug levels for everything", "Switch everything to once-daily brands"], "answer": 1, "explain": "أول خطوة هي إنه يجيب كل الأدوية بما فيها بدون وصفة والأعشاب، وتسأله بياخد كل واحد إزاي فعلًا. بعدها تدور على تكرار نفس التأثير وتشيل غير اللازم وتبسّط الجدول. مش بتبدأ بالأسعار ولا بتحاليل لكل حاجة.", "answerText": "Ask him to bring in all medications, including over-the-counter and herbal, and how he takes each"}, {"type": "stop", "n": 4, "of": 4, "title": "Prevention at the End of Life", "sub": "What still gets done, and the vaccines that are specific to this age", "ar": "المحطة الرابعة: الوقاية في آخر العمر — اللي لسه بيتعمل، والتطعيمات الخاصة بالسن ده"}, {"type": "table", "kicker": "PRIMARY", "title": "Primary prevention in the elderly", "cols": ["Item", "Detail"], "rows": [["Lifestyle", "Promoting a healthy lifestyle"], ["Tobacco", "Counselling for cessation"], ["Cardiovascular", "Risk assessment, and discussion of prophylactic statin and aspirin"], ["Influenza", "Annually"], ["Tetanus and diphtheria", "Every 10 years"], ["Also", "Pneumococcal vaccine, and herpes zoster vaccine"]], "ar": "الوقاية الأولية: نمط حياة صحي، ونصيحة وقف التدخين، وتقييم خطر القلب ومناقشة ستاتين وأسبرين وقائيين، وتطعيم الإنفلونزا سنويًا، والتيتانوس والدفتيريا كل ١٠ سنين، وكمان المكورات الرئوية والهربس زوستر. الأربع تطعيمات دول بيتسألوا مع بعض."}, {"type": "table", "kicker": "SECONDARY", "title": "Secondary prevention: two lists", "cols": ["List", "What is in it"], "rows": [["Cancer screening", "Breast, colorectal, lung, cervical"], ["Disease screening", "Blood pressure, lipids, cardiovascular risk assessment, abdominal aortic aneurysm, osteoporosis"]], "ar": "الوقاية الثانوية قائمتين: فحص السرطانات (الثدي والقولون والرئة وعنق الرحم)، وفحص الأمراض (الضغط والدهون وتقييم خطر القلب وتمدد الشريان الأورطي البطني وهشاشة العظام). الأميوريزم والهشاشة هما اللي بيتنسوا في القائمة."}, {"type": "q", "id": 6, "kind": "check", "kicker": "QUICK CHECK", "title": "Which vaccine and how often", "q": "Which statement about vaccination in the elderly is right?", "options": ["Influenza every 5 years", "Influenza annually, and tetanus and diphtheria every 10 years", "Tetanus every year", "No vaccination after 80"], "answer": 1, "explain": "الإنفلونزا سنويًا، والتيتانوس والدفتيريا كل ١٠ سنين، وكمان المكورات الرئوية والهربس زوستر. مفيش حد بيسقّط التطعيم بسبب السن، والقائمة دي بتتسأل كوحدة.", "answerText": "Influenza annually, and tetanus and diphtheria every 10 years"}, {"type": "ref", "kicker": "THE PITFALLS", "title": "Seven ways this topic gets answered wrong", "bullets": ["Treating the four domains as four separate clinics instead of one interdisciplinary assessment", "Reading the timed up and go as normal at 15 seconds", "Calling a Mini-Cog positive when recall is 1 of 3 with a normal clock", "Using visual acuity alone to exclude cataract and glaucoma", "Waiting for the patient to complain of incontinence", "Reviewing medications by reading a list instead of asking him to bring the boxes", "Forgetting abdominal aortic aneurysm and osteoporosis in secondary prevention"], "ar": "سبع غلطات: تفصل الأربع دومينات كأنهم أربع عيادات بدل تقييم واحد بين تخصصات. أو تقرا ١٥ ثانية في Timed Up and Go على إنها طبيعية. أو تحسب Mini-Cog إيجابي مع تذكر ١ من ٣ وساعة طبيعية. أو تستخدم حدة الإبصار لوحدها لاستبعاد الكتاراكت والجلوكوما. أو تستنى المريض يشتكي من السلس. أو تراجع الأدوية من ورقة بدل ما تطلب علب الدوا. أو تنسى الأميوريزم والهشاشة في الوقاية الثانوية."}, {"type": "hy", "kicker": "HIGH-YIELD", "title": "The lines that get asked", "bullets": ["Four domains: functional, medical, mental and cognitive, social", "ADL impairment predicts falls, fracture, depression, institutionalisation; IADL impairment suggests dementia", "Timed up and go: under 12 independent, 12 or more at risk, over 30 high dependence", "Mini-Cog: positive if recall 0, or recall 1 to 2 with an abnormal clock; then MMSE", "Geriatric Depression Scale: 5 or more suggests depression", "Whispered voice at 12 or 24 inches; audiometer 40 dB at 1000 or 2000 Hz", "Incontinence: four types, and two screening questions", "Malnutrition: MNA, serial weights, and appetite", "Vaccines: influenza annually, tetanus and diphtheria every 10 years, pneumococcal, zoster"], "ar": "السطور اللي بتتسأل: أربع دومينات (وظيفي وطبي وعقلي-إدراكي واجتماعي). وضعف ADL بيتوقع السقوط والكسر والاكتئاب والإيداع، وضعف IADL بيوحي بالخرف. و Timed Up and Go: أقل من ١٢ مستقل، و١٢ أو أكتر في خطر، وأكتر من ٣٠ اعتمادية عالية. والـ Mini-Cog إيجابي لو التذكر صفر أو ١-٢ مع ساعة غير طبيعية، وبعدها MMSE. و GDS ٥ أو أكتر توحي باكتئاب. والهمس على ١٢ أو ٢٤ بوصة، والسماعة ٤٠ ديسيبل على ١٠٠٠ أو ٢٠٠٠ هرتز. والسلس أربع أنواع وسؤالين. والتغذية MNA وأوزان متسلسلة وشهية. والتطعيمات: إنفلونزا سنويًا، وتيتانوس ودفتيريا كل ١٠ سنين، ومكورات رئوية، وهربس زوستر."}, {"type": "case", "kicker": "ONE CASE", "title": "An 84-year-old who came for a repeat prescription", "bullets": ["Lives alone since his wife died a year ago; comes for a repeat prescription, says he is fine", "Takes seven medications, brought in a bag including two herbal preparations and an old antibiotic", "Had a fall in the bathroom last month; timed up and go is 16 seconds", "Recalls 1 of 3 words and draws a normal clock; says he does not sleep and has no appetite"], "ar": "مسن ٨٤ سنة عايش لوحده بعد وفاة مراته من سنة، جاي يجدد روشتة وبيقول إنه كويس. بياخد ٧ أدوية وجاب شنطة فيها حاجتين أعشاب ومضاد حيوي قديم. وقع في الحمام الشهر اللي فات، والـ timed up and go ١٦ ثانية. افتكر كلمة من ٣ ورسم ساعة طبيعية، وبيقول مش بينام ومش بياكل."}, {"type": "q", "id": 7, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "His timed up and go of 16 seconds means:", "options": ["Independent mobility", "At risk of falling, which fits his fall last month", "High dependence", "Test not interpretable"], "answer": 1, "explain": "١٦ ثانية فوق ١٢، يعني في خطر سقوط، والوقعة اللي حصلت بتأكد الصورة. والكتاب بيقول إن السؤال عن السقوط ومشاكل التوازن لازم يتعمل، ولو فيه أي حاجة يبقى تقييم سقوط متعدد العوامل.", "answerText": "At risk of falling, which fits his fall last month"}, {"type": "q", "id": 8, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "His Mini-Cog result (1 of 3, normal clock) means:", "options": ["Positive, refer for MMSE today", "Negative, no dementia indicated by this screen", "Inconclusive", "He needs an MRI before any comment"], "answer": 1, "explain": "تذكر ١ مع ساعة طبيعية = سالب حسب القاعدة. لو كان صفر، أو ١-٢ مع ساعة غير طبيعية، يبقى إيجابي ويكمل بـ MMSE.", "answerText": "Negative, no dementia indicated by this screen"}, {"type": "q", "id": 9, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "The most useful next step about his medications is:", "options": ["Stop the two herbal preparations only", "Review what he actually takes, look for duplicates, remove what is unnecessary and simplify the regimen", "Add a sleeping tablet", "Refer to a pharmacist and stop there"], "answer": 1, "explain": "المراجعة السنوية: كل الأدوية بما فيها الأعشاب وبدون وصفة، وإزاي بياخدها فعلًا، وتكرار التأثير العلاجي، وشيل غير اللازم، وتبسيط الجدول. مضاد حيوي قديم و٧ أدوية = polypharmacy كامل.", "answerText": "Review what he actually takes, look for duplicates, remove what is unnecessary and simplify the regimen"}, {"type": "q", "id": 10, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "His \"I do not sleep and have no appetite\" should make you:", "options": ["Prescribe a hypnotic and move on", "Screen for depression, because depressive symptoms are common and treatable in the elderly", "Assume it is dementia", "Order a sleep study first"], "answer": 1, "explain": "أعراض اكتئابية شائعة في المسن، وبتتغطى بجملة \"أنا كويس\". والاكتئاب عادة قابل للعلاج، بخلاف الخرف. ابدأ بـ PHQ-2 وبعده Geriatric Depression Scale، والدرجة ٥ أو أكتر توحي باكتئاب.", "answerText": "Screen for depression, because depressive symptoms are common and treatable in the elderly"}, {"type": "q", "id": 11, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Which screen is recommended to prevent falls in the elderly?", "options": ["Bed rest", "Exercise and physical therapy including aerobic and strength training, plus vitamin D", "Sedatives at night", "Routine walking aids for everyone"], "answer": 1, "explain": "USPSTF بتوصي بالتمرين والعلاج الطبيعي بما فيه الهوائي والتقوية، مع مكمل فيتامين د، لمنع السقوط. المهدئات نفسها من الأدوية اللي بتزود خطر السقوط.", "answerText": "Exercise and physical therapy including aerobic and strength training, plus vitamin D"}, {"type": "q", "id": 12, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Presbycusis is:", "options": ["Conductive loss from cerumen", "Age-related sensorineural loss with high-frequency loss and poor speech discrimination", "A middle ear infection", "Otosclerosis"], "answer": 1, "explain": "الـ presbycusis نقص سمع حسي عصبي من السن، بفقد انتقائي للترددات العالية وصعوبة في تمييز الكلام، وهو أشهر شكل نقص سمع في المسن. الصملاخ والتصلب أسباب تانية مختلفة.", "answerText": "Age-related sensorineural loss with high-frequency loss and poor speech discrimination"}, {"type": "q", "id": 13, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Functional incontinence means:", "options": ["Loss with increased intra-abdominal pressure", "Inability to reach toileting facilities", "Trickling of urine", "Strong urge to pass urine"], "answer": 1, "explain": "الوظيفي هو عدم القدرة على الوصول للحمام. الإجهادي مع زيادة الضغط داخل البطن، والفيض تنقيط، والإلحاحي رغبة قوية من مثانة مفرطة النشاط.", "answerText": "Inability to reach toileting facilities"}, {"type": "q", "id": 14, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Nutritional assessment in the elderly is best done with:", "options": ["A single albumin level", "Serial weight measurements plus asking about changing appetite, with the MNA as a validated tool", "BMI alone", "A food diary for one day"], "answer": 1, "explain": "الكتاب بيقول إن أوزان متسلسلة في العيادة مع السؤال عن تغير الشهية هو أنفع طريقة، والـ MNA أداة معتمدة لقياس الخطر الغذائي. الألبومين لوحده مش كافي.", "answerText": "Serial weight measurements plus asking about changing appetite, with the MNA as a validated tool"}, {"type": "mindmap", "kicker": "One page  ·  the whole topic", "title": "Topic 11 as a single picture", "center": "TOPIC 11\nGeriatric health", "branches": [{"label": "Domains", "leaves": ["functional", "medical", "cognitive", "social", "ADL vs IADL"]}, {"label": "Senses", "leaves": ["Snellen then refer", "whisper 12-24 in", "40 dB at 1000/2000", "presbycusis"]}, {"label": "Falls", "leaves": ["leading injury cause", "TUG 12 / 30", "exercise + vitamin D"]}, {"label": "Mind", "leaves": ["Mini-Cog rule", "MMSE next", "GDS 5 or more"]}, {"label": "Hidden", "leaves": ["4 incontinence types", "MNA, weights", "polypharmacy yearly", "isolation, mistreatment"], "color": "coral"}, {"label": "Prevention", "leaves": ["flu yearly, Td 10 years", "pneumococcal, zoster", "AAA, osteoporosis"], "color": "coral"}], "foot": "(+) marks an addition not in the book: the pitfalls list. Redraw this from memory the night before."}], "total": 140, "questions": 14, "label": "Geriatric health", "canDo": ["تعدد الأربع دومينات في التقييم الجيري وتشرح ليه ADL و IADL بيفرقوا", "تفحص النظر والسمع بالأدوات الصح وتقول امتى تحوّل لطبيب عيون أو سمع", "تقرأ Timed Up and Go بالأرقام التلاتة وتعرف مين في خطر سقوط", "تطبق Mini-Cog بالقاعدة بتاعتها وتفرّق نتيجتها الإيجابية من السالبة", "تفرّق اكتئاب المسن من خرف، وتستخدم PHQ-2 و GDS بالحد بتاعهم", "تصنّف السلس البولي بأربع أنواع وتفرّقهم من بعض", "تشتغل malnutrition و polypharmacy بخطوات سنوية واضحة", "تعدّ الوقاية الأولية والثانوية في المسن بالتطعيمات والفحوصات"]};
+
+var KEY = 'fam551-topic11-v1';
+var state = {pos:0, ans:{}};
+var N = DATA.cards.length;
+var END = N; // the end screen is one past the last card
+
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){ var s = JSON.parse(raw); if(s && typeof s.pos === 'number'){ state.pos = Math.min(s.pos, END); state.ans = s.ans || {}; } }
+  }catch(e){}
+  var h = (location.hash || '').replace('#','');
+  var m = h.match(/c=(\d+)/);
+  if(m){ state.pos = Math.max(0, Math.min(END, parseInt(m[1],10)-1)); }
+  var p = h.match(/pick=(\d+)/);
+  if(p && state.pos < N){ var c = DATA.cards[state.pos]; if(c.type==='q'){ state.ans[c.id] = parseInt(p[1],10); } }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+function score(){
+  var n = 0;
+  DATA.cards.forEach(function(c){ if(c.type==='q' && state.ans[c.id] === c.answer) n++; });
+  return n*10;
+}
+function answered(){
+  var n = 0;
+  DATA.cards.forEach(function(c){ if(c.type==='q' && typeof state.ans[c.id] === 'number') n++; });
+  return n;
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function arBlock(t){ return t ? '<div class="ar">'+esc(t)+'</div>' : ''; }
+
+function list(items, cls){
+  return '<ul class="'+(cls||'pt')+'">'+items.map(function(b){ return '<li>'+esc(b)+'</li>'; }).join('')+'</ul>';
+}
+
+function cardHTML(c){
+  var k = c.kicker ? '<p class="kicker">'+esc(c.kicker)+'</p>' : '';
+  switch(c.type){
+    case 'intro':
+      return '<div class="card">'+
+        '<p class="kicker">'+esc(c.kicker)+'</p>'+
+        '<h1>'+esc(c.title)+'</h1>'+
+        '<p class="lead">'+esc(c.sub)+'</p>'+
+        arBlock(c.ar)+
+        '<p class="note">'+esc(c.meta)+'</p>'+
+        '</div>'+
+        '<div class="card">'+
+        '<p class="kicker">How it runs</p>'+
+        '<h2>'+esc(c.stopsTitle)+'</h2>'+
+        list(c.stops)+
+        '<div class="ar">'+esc(c.stopsAr)+'</div>'+
+        '<p class="hint">'+esc(c.hint)+'</p>'+
+        '</div>';
+
+    case 'stop':
+      return '<div class="card stop">'+
+        '<div class="num">'+c.n+'</div>'+
+        '<p class="kicker">Stop '+c.n+' of '+c.of+'</p>'+
+        '<h1>'+esc(c.title)+'</h1>'+
+        '<p class="sub">'+esc(c.sub)+'</p>'+
+        (c.ar ? '<div class="ar" style="background:rgba(255,255,255,.09);color:#E4E9F4">'+esc(c.ar)+'</div>' : '')+
+        '</div>';
+    case 'teach':
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'case':
+      return '<div class="card case">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'ref':
+      return '<div class="card ref">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'hy':
+      return '<div class="card hy">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'table':
+      var head = '<tr>'+c.cols.map(function(h){ return '<th>'+esc(h)+'</th>'; }).join('')+'</tr>';
+      var body = c.rows.map(function(r){ return '<tr>'+r.map(function(x){ return '<td>'+esc(x)+'</td>'; }).join('')+'</tr>'; }).join('');
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2><div class="tbl"><table><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'+arBlock(c.ar)+'</div>';
+    case 'mnemonic':
+      var rows = c.items.map(function(it){
+        return '<div class="mrow"><span class="chip">'+esc(it.chip)+'</span><span class="mtxt">'+esc(it.text)+'</span></div>';
+      }).join('');
+      return '<div class="card mn">'+k+'<h2>'+esc(c.title)+'</h2>'+rows+arBlock(c.ar)+'</div>';
+    case 'mindmap':
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2><div class="mm" id="mm"></div>'+
+             (c.foot ? '<p class="note">'+esc(c.foot)+'</p>' : '')+'</div>';
+    case 'q':
+      return questionHTML(c);
+    case 'end':
+      return endHTML();
+  }
+  return '';
+}
+
+function questionHTML(c){
+  var picked = state.ans[c.id];
+  var has = typeof picked === 'number';
+  var opts = c.options.map(function(o,i){
+    var cls = 'opt';
+    if(has){
+      if(i === c.answer) cls += ' right';
+      else if(i === picked) cls += ' wrong';
+      else cls += ' dim';
+    }
+    return '<button type="button" class="'+cls+'" data-i="'+i+'"'+(has?' disabled':'')+'>'+
+      '<span class="ltr">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span></button>';
+  }).join('');
+  var fb = '';
+  if(has){
+    var ok = picked === c.answer;
+    fb = '<div class="fb '+(ok?'good':'bad')+'">'+
+      '<span class="tag">'+(ok?'Right · +10 points':'Not this one · the answer is '+'ABCD'[c.answer])+'</span>'+
+      (ok ? esc(c.answerText) : '<b>'+esc(c.answerText)+'</b>')+
+      '<div class="why">'+esc(c.explain)+'</div></div>';
+  }
+  return '<div class="card">'+
+    '<p class="kicker">'+esc(c.kicker)+'</p>'+
+    '<h2>'+esc(c.title)+'</h2>'+
+    '<p style="font-size:18.5px;line-height:1.5;margin-bottom:16px">'+esc(c.q)+'</p>'+
+    opts+fb+
+    (has?'':'<p class="hint">Tap one answer. You cannot change it after, so decide first.</p>')+
+    '</div>';
+}
+
+function endHTML(){
+  var pts = score();
+  var q = answered();
+  var msg;
+  if(pts === DATA.total) msg = 'كل الأسئلة صح. الموضوع ده خلص فعلاً، مش شبه خلص.';
+  else if(pts >= DATA.total*0.8) msg = 'قوي جدًا. راجع الأسئلة اللي غلطت فيها مرة واحدة وكفاية.';
+  else if(pts >= DATA.total*0.5) msg = 'نص الطريق. أعِد الجزء اللي جبت فيه الغلط، وبعدها ارجع للأسئلة.';
+  else msg = 'لسه محتاج لفة تانية على الموضوع. ابدأ من الأول، وهتلاقي الأسئلة سهلة بعدها.';
+  var can = '';
+  if(DATA.canDo && DATA.canDo.length){
+    can = '<div class="cando">'+
+      '<p class="kicker">قبل ما تقفل</p>'+
+      '<p class="cando-lead">لو الموضوع قعد في دماغك، تقدر تعمل دول من غير ما تبص:</p>'+
+      '<ul>'+DATA.canDo.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
+      '</div>';
+  }
+  return '<div class="card end">'+
+    '<p class="kicker">'+esc(DATA.label)+' done</p>'+
+    '<div class="big-score">'+pts+'<small> / '+DATA.total+'</small></div>'+
+    '<p class="msg">'+esc(msg)+'</p>'+
+    '<p class="note">جاوبت '+q+' من '+DATA.questions+' · '+pts/10+' صح · '+(DATA.questions-q)+' لسه</p>'+
+    can+
+    '<button class="restart" type="button" id="restart">أعد الموضوع من الأول</button>'+
+    '</div>';
+}
+
+function render(){
+  var app = document.getElementById('app');
+  var c = state.pos < N ? DATA.cards[state.pos] : {type:'end'};
+  app.innerHTML = cardHTML(c);
+  // header
+  var total = END + 1;
+  document.getElementById('bar').style.width = Math.round(((state.pos+1)/total)*100) + '%';
+  document.getElementById('pos').textContent = (state.pos+1) + ' / ' + total;
+  var part = DATA.label;
+  for(var j=0;j<=Math.min(state.pos,N-1);j++){
+    var cc = DATA.cards[j];
+    if(cc.type === 'stop') part = 'Stop ' + cc.n + ' of ' + cc.of;
+  }
+  document.getElementById('part').textContent = part;
+  document.getElementById('score').textContent = score() + ' / ' + DATA.total;
+  document.getElementById('prev').disabled = state.pos === 0;
+  var nx = document.getElementById('next');
+  nx.textContent = state.pos === END-1 ? 'النتيجة' : 'التالي';
+  nx.style.display = state.pos >= END ? 'none' : 'block';
+  document.getElementById('prev').style.flex = state.pos >= END ? '1' : '0 0 32%';
+  window.scrollTo(0,0);
+  if(c.type === 'mindmap') drawMindmap(c);
+}
+
+/* ---- mind map: centre node, spine, curved branches ---- */
+function drawMindmap(c){
+  var host = document.getElementById('mm');
+  if(!host) return;
+  var lines = String(c.center).split('\n');
+  var tag = lines.length > 1 ? lines[0] : '';
+  var name = lines.length > 1 ? lines.slice(1).join(' ') : lines[0];
+  var html = '<div class="mmc"><b>'+esc(tag)+'</b><span>'+esc(name)+'</span></div>';
+  html += '<div class="mml">' + c.branches.map(function(b){
+    var hot = b.color === 'coral' ? ' hot' : '';
+    var inner = b.leaves.length > 1
+      ? '<ul>' + b.leaves.map(function(l){ return '<li>'+esc(l)+'</li>'; }).join('') + '</ul>'
+      : '<p class="one">'+esc(b.leaves[0])+'</p>';
+    return '<div class="br'+hot+'"><h4>'+esc(b.label)+'</h4>'+inner+'</div>';
+  }).join('') + '</div>';
+  html += '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>';
+  host.innerHTML = html;
+  requestAnimationFrame(function(){ paint(host); });
+}
+function paint(host){
+  var svg = host.querySelector('svg');
+  if(!svg) return;
+  var box = host.getBoundingClientRect();
+  var node = host.querySelector('.mmc');
+  var brs = [].slice.call(host.querySelectorAll('.br'));
+  if(!node || !brs.length) return;
+  var nb = node.getBoundingClientRect();
+  var sx = 18; // spine x
+  var top = nb.bottom - box.top - 6;
+  var last = brs[brs.length-1].getBoundingClientRect();
+  var bottom = last.top - box.top + 22;
+  svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+  svg.setAttribute('width', box.width); svg.setAttribute('height', box.height);
+  var d = 'M ' + sx + ' ' + top + ' L ' + sx + ' ' + bottom;
+  brs.forEach(function(b){
+    var r = b.getBoundingClientRect();
+    var y = r.top - box.top + 20;
+    var x = r.left - box.left;
+    d += ' M ' + sx + ' ' + y + ' L ' + (x - 10) + ' ' + y + ' Q ' + x + ' ' + y + ' ' + x + ' ' + y;
+  });
+  svg.innerHTML = '<path d="'+d+'" fill="none" stroke="#2C3E6B" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>';
+}
+
+/* ---- navigation ---- */
+function go(n){
+  state.pos = Math.max(0, Math.min(END, n));
+  save();
+  if(history.replaceState){ history.replaceState(null,'','#c='+(state.pos+1)); }
+  render();
+}
+document.getElementById('next').addEventListener('click', function(){ go(state.pos+1); });
+document.getElementById('prev').addEventListener('click', function(){ go(state.pos-1); });
+
+document.getElementById('app').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.opt') : null;
+  if(b && !b.disabled){
+    var c = DATA.cards[state.pos];
+    if(c && c.type === 'q' && typeof state.ans[c.id] !== 'number'){
+      state.ans[c.id] = parseInt(b.getAttribute('data-i'),10);
+      save(); render();
+      var fb = document.querySelector('.fb');
+      if(fb && fb.scrollIntoView){ fb.scrollIntoView({behavior:'smooth', block:'center'}); }
+      return;
+    }
+  }
+  if(e.target && e.target.id === 'restart'){
+    state = {pos:0, ans:{}};
+    save(); go(0);
+  }
+});
+
+/* swipe */
+var tx=0, ty=0, tracking=false;
+document.addEventListener('touchstart', function(e){
+  if(e.touches.length!==1) return;
+  tx = e.touches[0].clientX; ty = e.touches[0].clientY; tracking = true;
+}, {passive:true});
+document.addEventListener('touchend', function(e){
+  if(!tracking) return; tracking = false;
+  var t = e.changedTouches[0];
+  var dx = t.clientX - tx, dy = t.clientY - ty;
+  if(Math.abs(dx) > 70 && Math.abs(dy) < 50){ go(state.pos + (dx < 0 ? 1 : -1)); }
+}, {passive:true});
+
+window.addEventListener('resize', function(){
+  var c = state.pos < N ? DATA.cards[state.pos] : null;
+  if(c && c.type === 'mindmap'){ var h = document.getElementById('mm'); if(h) paint(h); }
+});
+
+load();
+render();
+</script>
+</body>
+</html>
