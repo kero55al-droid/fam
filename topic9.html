@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF5EC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>FAM 551 · Topic 9 · Common adolescent health problems</title>
+<style>
+:root{
+  --paper:#FAF5EC; --card:#FFFFFF; --line:#EADFCB; --ink:#23252C; --muted:#6D6A63;
+  --navy:#2C3E6B; --navy-2:#E9ECF5; --amber:#B0601B; --amber-2:#FBEEDC;
+  --ok:#2E6B4C; --ok-2:#EAF4EE; --bad:#A5311F; --bad-2:#FBEAE6;
+  --ar-bg:#F4EDE1; --ar-ink:#3E3C36;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font:17px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 116px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,245,236,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:10px 16px 8px}
+.hin{max-width:720px;margin:0 auto}
+.topline{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ttl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.score{font-size:13.5px;font-weight:800;color:var(--amber);background:var(--amber-2);
+  border-radius:99px;padding:3px 11px;white-space:nowrap}
+.bar{height:6px;background:#E7DCC8;border-radius:99px;margin:9px 0 6px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--navy);border-radius:99px;transition:width .35s ease}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:.02em}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px 22px;
+  margin:16px 0;box-shadow:0 1px 2px rgba(35,37,44,.045)}
+.kicker{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);font-weight:800;margin:0 0 6px}
+h1{font-size:25px;line-height:1.24;margin:2px 0 10px;color:var(--navy);letter-spacing:-.01em}
+h2{font-size:20px;line-height:1.3;margin:2px 0 14px;color:var(--navy);letter-spacing:-.005em}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:#3B3D45}
+ul.pt{list-style:none;padding:0;margin:0}
+ul.pt li{position:relative;padding-left:22px;margin:0 0 13px;font-size:17.5px;line-height:1.55}
+ul.pt li:before{content:"•";position:absolute;left:3px;top:-1px;color:var(--navy);font-weight:800}
+ul.pt li:last-child{margin-bottom:0}
+.ar{direction:rtl;text-align:right;background:var(--ar-bg);border-radius:14px;padding:13px 15px;
+  margin-top:16px;font-size:16.5px;line-height:1.8;color:var(--ar-ink)}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+
+/* stop divider */
+.card.stop{background:var(--navy);border-color:var(--navy);color:#fff;min-height:44vh;
+  display:flex;flex-direction:column;justify-content:center}
+.card.stop .kicker{color:#F2C79B}
+.card.stop h1{color:#fff;font-size:27px}
+.card.stop .sub{color:#D7DEEC;font-size:17px;margin:0}
+.card.stop .num{font-size:44px;font-weight:800;color:#4E649B;line-height:1;margin-bottom:2px}
+
+/* table */
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:100%}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 11px;font-size:13px;
+  letter-spacing:.04em;text-transform:uppercase;font-weight:700;vertical-align:top}
+td{padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#FBF7F0}
+td:first-child{font-weight:700;color:var(--navy);white-space:normal}
+
+/* mnemonic */
+.card.mn{background:var(--amber-2);border-color:#EFD6B2}
+.card.mn .kicker{color:var(--amber)}
+.mrow{display:flex;align-items:flex-start;gap:13px;margin-bottom:12px}
+.mrow:last-of-type{margin-bottom:0}
+.chip{flex:0 0 auto;min-width:40px;height:40px;padding:0 8px;display:flex;align-items:center;justify-content:center;
+  background:var(--amber);color:#fff;border-radius:11px;font-weight:800;font-size:17px;letter-spacing:.02em}
+.mtxt{font-size:17px;line-height:1.45;padding-top:6px}
+.card.mn .ar{background:#F6E4CB}
+
+/* mind map */
+.mm{position:relative;margin-top:4px}
+.mm svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.mmc{background:var(--navy);color:#fff;border-radius:16px;padding:13px 16px;text-align:left;
+  margin:0 0 18px;position:relative;z-index:2}
+.mmc b{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#A9B8D8;margin-bottom:3px}
+.mmc span{font-size:16px;font-weight:800;line-height:1.3}
+.br{position:relative;background:#fff;border:1px solid var(--line);border-left:3px solid var(--navy);
+  border-radius:12px;padding:11px 13px;margin:0 0 12px 44px}
+.br.hot{border-left-color:var(--amber);background:#FDF6EC}
+.br h4{margin:0 0 6px;font-size:15.5px;color:var(--navy);line-height:1.3}
+.br.hot h4{color:var(--amber)}
+.br ul{list-style:none;padding:0;margin:0}
+.br li{font-size:14.5px;line-height:1.42;color:#3C3E46;padding-left:13px;position:relative;margin-bottom:5px}
+.br li:last-child{margin-bottom:0}
+.br li:before{content:"·";position:absolute;left:2px;color:var(--amber);font-weight:800}
+.br .one{font-size:14.5px;color:#3C3E46;margin:0}
+
+/* question */
+.opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;background:#fff;
+  border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;font:inherit;font-size:16.5px;
+  color:var(--ink);margin-bottom:10px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:last-of-type{margin-bottom:0}
+.opt .ltr{font-weight:800;color:var(--navy);flex:0 0 auto}
+.opt.right{border-color:var(--ok);background:var(--ok-2)}
+.opt.right .ltr{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-2)}
+.opt.wrong .ltr{color:var(--bad)}
+.opt.dim{opacity:.55}
+.fb{margin-top:14px;border-radius:14px;padding:13px 15px;font-size:16px;line-height:1.6}
+.fb.good{background:var(--ok-2);border:1px solid #C8E2D3}
+.fb.bad{background:var(--bad-2);border:1px solid #EFC9C0}
+.fb .tag{display:block;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.fb.good .tag{color:var(--ok)} .fb.bad .tag{color:var(--bad)}
+.fb .why{direction:rtl;text-align:right;margin-top:9px;color:var(--ar-ink);line-height:1.75}
+.hint{font-size:14px;color:var(--muted);margin:14px 0 0}
+
+/* referral block */
+.card.ref{background:var(--navy-2);border-color:#D3DAEA}
+.card.ref .kicker{color:var(--navy)}
+.card.ref ul.pt li:before{content:"→";color:var(--navy)}
+.card.ref .ar{background:#DFE5F1}
+
+/* high-yield */
+.card.hy{background:#FDF3E3;border-color:#F0DBB6}
+.card.hy .kicker{color:var(--amber)}
+.card.hy ul.pt li:before{content:"★";color:var(--amber);font-size:14px}
+
+/* case */
+.card.case{background:#fff;border-left:3px solid var(--amber)}
+
+/* end screen */
+.card.end{text-align:center;padding:26px 18px 28px}
+.big-score{font-size:52px;font-weight:800;color:var(--navy);line-height:1;letter-spacing:-.02em}
+.big-score small{font-size:20px;color:var(--muted);font-weight:700}
+.end .msg{margin:14px 0 4px;font-size:17px;color:#3B3D45}
+.cando{margin-top:20px;border-top:1px solid #E7DCC8;padding-top:16px;direction:rtl;text-align:right}
+.cando .kicker{text-align:right}
+.cando-lead{font-size:15px;color:var(--muted);margin:0 0 12px;line-height:1.5}
+.cando ul{list-style:none;margin:0;padding:0}
+.cando li{position:relative;padding:0 20px 0 0;margin:0 0 10px;font-size:16px;line-height:1.62;color:#3B3D45}
+.cando li:before{content:"\2713";position:absolute;right:0;top:0;color:var(--amber);font-weight:800}
+.restart{margin-top:18px;width:100%;background:var(--navy);color:#fff;border:none;border-radius:14px;
+  padding:15px;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(250,245,236,.96);
+  backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.nin{max-width:720px;margin:0 auto;display:flex;gap:10px}
+nav button{font:inherit;font-weight:800;border-radius:14px;padding:14px;cursor:pointer;border:1.5px solid transparent}
+#prev{flex:0 0 32%;background:#fff;border-color:var(--line);color:var(--navy)}
+#next{flex:1;background:var(--navy);color:#fff}
+#prev:disabled{opacity:.4}
+nav button:active{transform:translateY(1px)}
+
+@media print{
+  header,nav{display:none}
+  body{background:#fff}
+  .wrap{padding:0}
+  .card{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <div class="topline"><span class="ttl" id="htitle">FAM 551 · Topic 9</span><span class="score" id="score">0 / 160</span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="meta"><span id="pos">1 / 1</span><span id="part">Adolescent problems</span></div>
+  </div>
+</header>
+<div class="wrap"><main id="app"></main></div>
+<nav><div class="nin">
+  <button id="prev" type="button">السابق</button>
+  <button id="next" type="button">التالي</button>
+</div></nav>
+
+<script>
+const DATA = {"cards": [{"type": "intro", "kicker": "Family medicine · topic 9", "title": "Topic 9: Common Adolescent Health Problems", "sub": "Puberty going too early or too late, the scrotum that is an emergency, periods that stop a girl going to school, PCOS, and acne", "ar": "مشاكل المراهق الشائعة: بلوغ بدري أو متأخر، وخصية محتاجة جراحة، ودورة بتمنع بنت من المدرسة، و PCOS، وأكني", "meta": "Book pages 45 to 51. 16 questions, 160 points. Paper: 10 January.", "stops": ["Stop 1 · Pubertal problems: precocious, delayed, gynecomastia, torsion, varicocele", "Stop 2 · Menstrual disorders: dysmenorrhea, heavy bleeding, amenorrhea", "Stop 3 · Polycystic ovarian syndrome: the two-of-three rule and what it costs later", "Stop 4 · Acne vulgaris: the misconceptions, then the ladder", "Then the exam lines, one case, and sixteen questions you score yourself"], "hint": "The first question comes before any teaching on purpose: answer it, and if you get it wrong the Arabic why will tell you what this whole topic is for. Every question after it is the same shape. Your place and your score are kept on this device.", "stopsTitle": "Four stops, then the exam", "stopsAr": "أربع محطات: مشاكل البلوغ، واضطرابات الدورة، والـ PCOS، والأكني. وبعدهم السطور الامتحانية، وكيس، وستاشر سؤال بدرجات."}, {"type": "q", "id": 1, "kind": "check", "kicker": "BEFORE WE START", "title": "The clock in the scrotum", "q": "A 15-year-old has had sudden left scrotal pain for 3 hours, and he vomited once. What does the timing change?", "options": ["Nothing yet: scrotal pain in a teenager is usually epididymitis, treat and review in a week", "It makes it a surgical emergency, because the testis is irreversibly damaged within 4 to 8 hours", "It means he needs an ultrasound next week before any decision", "It means he needs antibiotics and a urine culture first"], "answer": 1, "explain": "التواء الخصية بياخد وقته بالظبط: تغيرات ما بترجعش خلال ٤-٨ ساعات، فالحالة جراحة عاجلة مش موعد عيادة ولا سونار الأسبوع الجاي. وذروة الحدوث ١٥-١٦ سنة، وتلتين الحالات بين ١٢ و١٨ سنة. الغثيان والقيء بيحصلوا كتير.", "answerText": "It makes it a surgical emergency, because the testis is irreversibly damaged within 4 to 8 hours"}, {"type": "stop", "n": 1, "of": 4, "title": "Pubertal Problems", "sub": "Two ages that start puberty and two that mean it is late, plus the scrotum and the breast", "ar": "المحطة الأولى: مشاكل البلوغ — سنين للبداية وسنين للتأخير، وكمان الخصية والصدر"}, {"type": "teach", "kicker": "TOO EARLY", "title": "Precocious puberty: the definition and the first evaluation", "bullets": ["Onset of sexual maturation before age 8 in girls or before age 9 in boys", "Those limits sit around 2 to 2.5 standard deviations below the population norm", "History: which signs appeared, what changed, the pace of progression, the age of puberty in parents and siblings", "History also reviews symptoms that point to serious pathology", "Examination: height, weight, and growth velocity plotted on the growth chart", "Examination: secondary sexual characteristics staged on the Tanner scale"], "ar": "البلوغ المبكر بداية النضج الجنسي قبل ٨ سنين في البنت أو ٩ في الولد، والحدود دي حوالي ٢-٢٫٥ انحراف معياري تحت الطبيعي. التقييم تاريخ (إيه اللي ظهر وإمتى وبأي سرعة، وسن البلوغ في الأهل والأخوات) وفحص (الطول والوزن وسرعة النمو على المنحنى، ومرحلة Tanner). السرعة هي اللي بتفرّق الحالة الحقيقية من مجرد بداية مبكرة."}, {"type": "ref", "kicker": "RED FLAGS", "title": "When precocious puberty goes to the endocrinologist urgently", "bullets": ["Precocious puberty in a boy: penile growth and/or testicular enlargement before age 9", "Menarche before age 8, with other causes of vaginal bleeding considered first", "Progressive breast enlargement before age 8, over 4 to 6 months", "A boy with any pubertal sign is the one to move fastest: it is the least common and the most often pathological"], "ar": "التحويل العاجل لطبيب غدد الأطفال: بلوغ مبكر في الولد (نمو القضيب أو زيادة حجم الخصية قبل ٩ سنين)، أو طمث قبل ٨ سنين بعد استبعاد أسباب نزيف مهبلي تانية، أو تضخم صدري تدريجي قبل ٨ سنين خلال ٤-٦ شهور. الولد اللي بتبدأ عنده علامة بلوغ هو أسرع حالة تتحرك، لأنه أقل شيوعًا وأكتر عرضة لسبب مرضي."}, {"type": "teach", "kicker": "TOO LATE", "title": "Delayed puberty: the two definitions", "bullets": ["Girls: absence of breast development by 13 years of age", "Boys: absence of testicular growth to at least 4 mL in volume, or 2.5 cm in length, by 14 years of age", "No signs of puberty by 13 in girls and 14 in boys means evaluate for an underlying medical cause", "Most cases of late puberty are constitutional delay, and that is the answer to give first"], "ar": "تأخر البلوغ: في البنت غياب نمو الثدي لحد ١٣ سنة، وفي الولد غياب زيادة حجم الخصية لـ ٤ مل على الأقل أو ٢٫٥ سم طولًا لحد ١٤ سنة. لو مفيش أي علامة في السنين دي لازم تدور على سبب مرضي. وأغلب الحالات constitutional delay، وده أول جواب تقوله."}, {"type": "table", "kicker": "THE NUMBERS", "title": "Five facts about how puberty runs", "cols": ["Fact", "The detail"], "rows": [["No signs by 13 (girls) or 14 (boys)", "Evaluate for an underlying medical cause"], ["Most late puberty", "Constitutional delay"], ["How puberty starts", "Nearly all boys with testicular enlargement; 85% of girls with breast enlargement"], ["How long it lasts", "About 4.5 years in girls and 3.5 years in boys"], ["Breast to menarche", "A mean of 18 to 24 months"]], "ar": "خمس حقائق بتتسأل: مفيش علامات لحد ١٣ بنت / ١٤ ولد يبقى دوّر على سبب. أغلب التأخر constitutional. البداية في الولاد بتكاد تكون دايمًا زيادة حجم الخصية، وفي ٨٥٪ من البنات بنمو الثدي. المدة ٤٫٥ سنة للبنت و٣٫٥ للولد. ومن الثدي للطمث ١٨-٢٤ شهر في المتوسط."}, {"type": "teach", "kicker": "MANAGEMENT", "title": "Delayed puberty: what the workup buys you", "bullets": ["Proper history and examination, followed by laboratory tests, are what make the evaluation proper", "Referral to a paediatric endocrinologist may be warranted after that initial evaluation", "Boys of 14 and older, and girls of 13 and older, may benefit from sex steroid treatment to jump-start puberty", "So the referral is not only to find pathology: it is also the route to starting puberty when it will not start"], "ar": "التاريخ والفحص الكويس وبعدهم التحاليل هو اللي بيعمل تقييم سليم. والتحويل لطبيب غدد الأطفال ممكن يحتاج بعد التقييم الأولي. والولاد من ١٤ سنة فوق والبنات من ١٣ فوق ممكن يستفيدوا من sex steroids لبدء البلوغ. يعني التحويل مش بس للبحث عن مرض، كمان لدخول البلوغ لما يرفض يبدأ."}, {"type": "q", "id": 2, "kind": "check", "kicker": "QUICK CHECK", "title": "Early or late", "q": "A 12-year-old girl has had breast budding for 5 months and no other change. A 14-year-old boy has testes of 3 mL and no other sign. Which statement is right?", "options": ["Both need urgent endocrine referral today", "The boy needs evaluation for an underlying cause; the girl at 12 with slow, isolated budding is not the urgent pattern", "Both are normal and need no follow-up", "The girl needs urgent referral because breast budding before 13 is abnormal"], "answer": 1, "explain": "البنت عندها ١٢ سنة وبداية تدريجية: الحد الخطر هو تضخم صدري متزايد قبل ٨ سنين خلال ٤-٦ شهور، فهي مش الحالة العاجلة. الولد عنده ١٤ سنة والخصية ٣ مل (أقل من ٤ مل) ومفيش علامة تانية، وده تعريف تأخر البلوغ اللي محتاج تقييم سبب. الفرق بين الحالتين هو اللي السؤال بيقيسه.", "answerText": "The boy needs evaluation for an underlying cause; the girl at 12 with slow, isolated budding is not the urgent pattern"}, {"type": "teach", "kicker": "THE BREAST", "title": "Gynecomastia: common, and usually self-limiting", "bullets": ["Enlargement or swelling of breast tissue, in as many as 60% to 70% of adolescent boys", "In most it resolves spontaneously in 1 to 2 years; 25% have persistence of 2 years or more", "It may be unilateral or bilateral, and symmetry is not what decides anything", "The breast bud may be tender, which indicates recent rapid growth of tissue", "Obese boys often have breast enlargement from adipose deposition, and telling that from true budding is sometimes hard"], "ar": "تضخم الثدي في الولد بيحصل في ٦٠-٧٠٪ من المراهقين، وأغلبه بيروح لوحده في سنة-سنتين، و٢٥٪ بيفضل سنتين أو أكتر. ممكن يكون في ناحية أو الاتنين. البرعم ممكن يكون مؤلم، وده معناه نمو سريع حديث. والولد السمين عنده تضخم من الدهون، والتفريق عن البرعم الحقيقي صعب أحيانًا."}, {"type": "ref", "kicker": "WHEN TO WORK IT UP", "title": "Four boys with gynecomastia who are not reassurance cases", "bullets": ["Prepubertal boys, or postpubertal boys", "Pubertal-age boys with little or no virilization and small testes", "Boys with hepatomegaly, or an abdominal mass palpated", "Boys with CNS complaints", "The workup looks for hypothalamic or pituitary disease such as prolactinoma, feminizing tumours of the adrenal or the testis, and genetic abnormalities such as Klinefelter syndrome"], "ar": "أربع حالات لازم تتفحص مش تتطمن: قبل البلوغ أو بعده، أو ولد في سن البلوغ بعلامات ذكورة ضعيفة وخصية صغيرة، أو كبد كبير أو كتلة في البطن، أو شكوى عصبية. التقييم بيدور على مرض تحت المهاد أو الغدة النخامية زي البرولاكتينوما، وأورام مؤنثة في الكظرية أو الخصية، وأمراض وراثية زي Klinefelter. والحالات الحميدة علاجها الطمأنة، والجراحة التجميلية آخر حل لو ما راحش وبيسبب ضيق حقيقي."}, {"type": "table", "kicker": "THE SCROTUM  ·  1", "title": "Testicular torsion: the emergency", "cols": ["Item", "Detail"], "rows": [["Who and when", "Peak incidence at 15 to 16, and two-thirds of cases between 12 and 18"], ["Presentation", "Acute hemiscrotal pain radiating to the groin and lower abdomen; nausea and vomiting are common"], ["What it means", "A surgical emergency: irreversible change within 4 to 8 hours"], ["What you do", "Refer immediately. No waiting for imaging, no trial of antibiotics"]], "ar": "الالتواء: ذروته ١٥-١٦ سنة، وتلتين الحالات بين ١٢ و١٨. ألم حاد في نصف الصفن بيشع للفخذ وأسفل البطن، والغثيان والقيء شائعين. جراحة عاجلة، والتغير اللي ما بيرجعش بيحصل في ٤-٨ ساعات. فورًا تحويل، مفيش انتظار لسونار ولا تجربة مضاد حيوي."}, {"type": "table", "kicker": "THE SCROTUM  ·  2", "title": "Varicocele: the three indications for surgery", "cols": ["Indication", "Threshold"], "rows": [["Who and how common", "About 15% of boys aged 12 to 18; only about 10% of those have pain or discomfort"], ["Testicular atrophy on the same side", "Over 20% volume difference between the two testes"], ["Testicular pain", "Pain or discomfort attributed to the varicocele"], ["Altered semen analysis", "An abnormal semen analysis"]], "ar": "الدوالي في حوالي ١٥٪ من الولاد ١٢-١٨ سنة، و١٠٪ بس منهم عندهم وجع أو عدم راحة. والتحويل الجراحي لتلات أسباب: ضمور الخصية في نفس الناحية بفرق أكتر من ٢٠٪ في الحجم، أو وجع، أو تحليل سائل منوي متغير. غير كده تطمن وتتابع."}, {"type": "q", "id": 3, "kind": "check", "kicker": "QUICK CHECK", "title": "A varicocele in clinic", "q": "A 16-year-old is found to have a left varicocele on routine examination. He has no pain. What decides referral?", "options": ["Every varicocele is referred", "Only if the left testis is measurably smaller (over 20% volume difference), he has pain, or the semen analysis is abnormal", "Only if it is on the right side", "Only after a year of observation in all cases"], "answer": 1, "explain": "الدوالي موجودة في ١٥٪ من الولاد، وأغلبها مش محتاج جراحة. التحويل لتلات أسباب: ضمور الخصية في نفس الناحية بفرق أكتر من ٢٠٪ في الحجم، أو ألم، أو تغير في تحليل السائل المنوي. ولاحظ إن السؤال سأل عن ناحية واحدة عشان يجرّبك تجيب سبب مش تخمّن.", "answerText": "Only if the left testis is measurably smaller (over 20% volume difference), he has pain, or the semen analysis is abnormal"}, {"type": "stop", "n": 2, "of": 4, "title": "Menstrual Disorders", "sub": "Pain, bleeding, and absence: three different problems with three different first moves", "ar": "المحطة التانية: اضطرابات الدورة — وجع، ونزيف، وانقطاع: تلات مشاكل وتلات أول خطوة مختلفة"}, {"type": "hy", "kicker": "THE FIVE KEY POINTS", "title": "What the book wants you to never miss", "bullets": ["Consider von Willebrand disease for abnormally heavy bleeding at menarche, or unusually long periods", "Always consider pregnancy in a patient with secondary amenorrhoea", "Signs of androgen excess (hirsutism and/or acne) with menstrual irregularity suggest PCOS", "Ask about dysmenorrhoea: it affects over 50% of teenage girls and causes considerable school absence", "Consider endometriosis in any adolescent with chronic pelvic pain"], "ar": "خمس نقاط: فكّر في von Willebrand في النزيف الغزير من أول دورة أو الدورات الطويلة جدًا. وفكّر في الحمل دايمًا مع secondary amenorrhea. وعلامات زيادة الأندروجين (شعرانية و/أو أكني) مع اضطراب الدورة توحي بـ PCOS. واسأل عن عسر الطمث، لأنه بيصيب أكتر من ٥٠٪ من المراهقات وبيسبب غياب كبير عن المدرسة. وفكّر في الانتباذ البطاني الرحمي في أي مراهقة عندها ألم حوضي مزمن."}, {"type": "teach", "kicker": "PAIN", "title": "Primary against secondary dysmenorrhoea", "bullets": ["Up to 90% of adolescents are affected by primary dysmenorrhoea", "It is the single greatest cause of missed school hours in females", "Primary dysmenorrhoea is more common in late adolescence", "Primary, or functional: pain with no pelvic disease, usually in the second to third year after menarche, with ovulatory cycles, prostaglandin release and uterine hyperactivity", "Primary pain is lower abdomen, back or upper thighs, and may come with nausea, vomiting or diarrhoea", "Secondary: pain from a pathologic process, and the list is endometriosis, pelvic infection, the copper IUD, pregnancy or its complications, and genital tract anomalies"], "ar": "عسر الطمث الأولي بيصيب لحد ٩٠٪ من المراهقات، وهو أكبر سبب منفرد لغياب المدرسة عند البنات، وأكتر في المراهقة المتأخرة. الأولي (الوظيفي): وجع من غير مرض حوضي، بيبدأ عادة في السنة التانية-التالتة بعد الطمث، ومع الدورات التبويضية وإطلاق البروستاجلاندين وفرط نشاط الرحم، والألم في أسفل البطن أو الظهر أو أعلى الفخذين ومعاه غثيان أو قيء أو إسهال. والثانوي: وجع بسبب مرض، والقائمة: انتباذ بطاني، والتهاب حوضي، واللولب النحاسي، والحمل أو مضاعفاته، وعيوب الجهاز التناسلي."}, {"type": "table", "kicker": "MANAGEMENT", "title": "Dysmenorrhoea: what to say first, and what to give", "cols": ["Step", "What"], "rows": [["Non-pharmacological", "Education and reassurance, exercise, heat, supportive therapy, behavioural counselling"], ["Diet and vitamins", "Low-fat vegetarian diet, increased dairy, vitamin E, and vitamin B1, vitamin B6 and fish oil beat placebo"], ["Ginger", "750 to 2000 mg of ginger powder on days 1 to 3 of the cycle"], ["Omega-3", "Dietary supplementation showed limited effect"], ["First line drug, primary", "NSAIDs: ibuprofen 400 to 600 mg three times a day, or mefenamic acid 500 mg then 250 mg every 6 hours for 3 days"], ["Why NSAIDs", "They decrease both the pain and the menstrual flow"], ["Tranexamic acid", "To decrease menstrual flow"], ["Second line", "Hormonal contraception"], ["Secondary dysmenorrhoea", "Treat the cause"]], "ar": "الخطوات: تعليم وطمأنة ورياضة وكمادات ودعم ونصيحة سلوكية. وأكل وفيتامينات: نباتي قليل الدهون ولبن أكتر وفيتامين E، وفيتامين B1 وB6 وزيت السمك أحسن من placebo. والزنجبيل ٧٥٠-٢٠٠٠ مجم مسحوق في أيام ١-٣ من الدورة. والأوميجا ٣ تأثيرها محدود. والخط الأول في الأولي NSAIDs: إيبوبروفين ٤٠٠-٦٠٠ مجم تلات مرات يوميًا، أو mefenamic acid ٥٠٠ مجم ثم ٢٥٠ كل ٦ ساعات ٣ أيام، لأنها بتقلل الوجع والنزيف مع بعض. والتَرانيكساميك لتقليل النزيف. والهرمونات خط تاني. والثانوي علاجه علاج السبب."}, {"type": "q", "id": 4, "kind": "check", "kicker": "QUICK CHECK", "title": "Dysmenorrhoea", "q": "A 16-year-old has severe period pain from the second year after menarche, no pelvic disease on examination. What is first line?", "options": ["Hormonal contraception first", "An NSAID such as ibuprofen 400 to 600 mg three times a day", "Tranexamic acid alone", "Laparoscopy"], "answer": 1, "explain": "في عسر الطمث الأولي الخط الأول NSAIDs زي الإيبوبروفين ٤٠٠-٦٠٠ مجم تلات مرات يوميًا، لأنها بتقلل الوجع والنزيف. الهرمونات خط تاني. والترانيكساميك لتقليل النزيف مش للوجع. والمنظار مش أول خطوة في حالة سريرية زي دي.", "answerText": "An NSAID such as ibuprofen 400 to 600 mg three times a day"}, {"type": "teach", "kicker": "TOO MUCH", "title": "Heavy menstrual bleeding: the cause, and the list you must exclude", "bullets": ["Formerly called dysfunctional uterine bleeding", "Usually anovulation from an immature hypothalamic-pituitary-ovarian axis, which is the usual story in an adolescent", "The differential still includes pregnancy, ectopic or miscarriage", "Bleeding disorders, such as von Willebrand disease, often starting with the first cycle and affecting about 1% of the population", "Pelvic infection with gonorrhoea or chlamydia, and foreign body or trauma", "Endocrinopathies: PCOS and thyroid disease"], "ar": "النزيف الغزير كان اسمه dysfunctional uterine bleeding، والسبب الغالب في المراهقة عدم التبويض بسبب محور تحت المهاد-نخامية-مبيض لسه ناقص النضج. لكن التشخيص الفارقي لازم يشمل الحمل (خارج الرحم أو إجهاض)، وأمراض النزيف زي von Willebrand اللي بتبدأ مع أول دورة وبتصيب حوالي ١٪ من الناس، والتهاب حوضي بالسيلان أو الكلاميديا، وجسم غريب أو رضح، وأمراض غدد صماء زي PCOS والغدة الدرقية."}, {"type": "teach", "kicker": "INVESTIGATIONS", "title": "Five tests that settle heavy bleeding", "bullets": ["Pregnancy test", "Complete blood count", "Coagulation profile", "TSH", "Prolactin"], "ar": "خمس فحوصات: اختبار حمل، وصورة دم كاملة، وملف التخثر، و TSH، والبرولاكتين. دي بالظبط اللي بيتم السؤال عنها في الامتحان، وكل واحد فيهم بيستبعد سبب من التشخيص الفارقي."}, {"type": "teach", "kicker": "NOTHING AT ALL", "title": "Amenorrhoea: two definitions and the long cause list", "bullets": ["Primary: failure to reach menarche by 15 years, or no menses by 3 years after secondary sexual characteristics develop", "Secondary: 3 months or more of amenorrhoea after menarche has been achieved", "Causes: pregnancy, contraceptive use, stress, chronic illness", "Iatrogenic: medications, chemotherapy", "Disordered eating such as anorexia nervosa, and the female athlete triad", "Anatomic: imperforate hymen, vaginal septum, uterine or vaginal agenesis", "Endocrine: thyroid abnormalities, androgen insensitivity syndrome, PCOS"], "ar": "الأولي: عدم وصول الطمث لحد ١٥ سنة، أو مفيش طمث خلال ٣ سنين من ظهور علامات البلوغ الثانوية. والثانوي: ٣ شهور أو أكتر انقطاع بعد ما الطمث بدأ. والأسباب: حمل، ووسائل منع الحمل، وتوتر، ومرض مزمن، وأسباب علاجية (أدوية وكيماوي)، واضطراب أكل زي الأنوريكسيا و female athlete triad، وعيوب تشريحية زي غشاء بكارة مصمت أو حاجز مهبلي أو غياب الرحم أو المهبل، وأمراض غدد صماء زي خلل الغدة الدرقية ومتلازمة عدم حساسية الأندروجين و PCOS."}, {"type": "ref", "kicker": "RED FLAGS", "title": "Five signs in amenorrhoea that stop the routine workup", "bullets": ["Delayed puberty", "Visual disturbance", "Clitoromegaly", "Virilization", "Temporal hair loss", "These point away from a simple axis delay and towards a structural or endocrine cause that needs referral"], "ar": "خمس علامات حمراء في انقطاع الطمث: تأخر بلوغ، واضطراب في الرؤية، وتضخم البظر، واسترجال، وتساقط شعر الصدغين. دي بتوجهك بعيد عن مجرد تأخر المحور وناحية سبب بنيوي أو غدي محتاج تحويل."}, {"type": "q", "id": 5, "kind": "check", "kicker": "QUICK CHECK", "title": "Secondary amenorrhoea", "q": "A 17-year-old has had no period for 4 months. She is otherwise well. What must be considered first, whatever else you plan?", "options": ["PCOS only", "Pregnancy", "A pituitary tumour", "Turner syndrome"], "answer": 1, "explain": "الكتاب بيقول بالحرف: فكّر في الحمل دايمًا مع secondary amenorrhea. الأول لازم تستبعده قبل أي مسار تاني، وبعدين تكمّل: PCOS وخلل الغدة والبرولاكتين واضطراب الأكل حسب الصورة.", "answerText": "Pregnancy"}, {"type": "stop", "n": 3, "of": 4, "title": "Polycystic Ovarian Syndrome", "sub": "Two of three makes the diagnosis, and the complications are what make it matter", "ar": "المحطة التالتة: متلازمة المبيض المتعدد الكيسات — اتنين من تلاتة، والمضاعفات هي اللي بتديها وزنها"}, {"type": "teach", "kicker": "THE RULE", "title": "Diagnosis needs two of these three", "bullets": ["Oligomenorrhoea and/or anovulation", "Hyperandrogenism, clinical and/or biochemical", "Polycystic ovaries: 12 or more follicles of 2 to 9 mm in each ovary, and/or ovarian volume over 10 cm3", "Two out of three is the diagnosis. No single one of them is the diagnosis on its own"], "ar": "التشخيص محتاج اتنين من تلاتة: قلة أو غياب التبويض، وزيادة أندروجين سريرية أو معملية، ومبيض متعدد الكيسات (١٢ كيس أو أكتر بحجم ٢-٩ مم في كل مبيض، و/أو حجم المبيض أكتر من ١٠ سم٣). اتنين من تلاتة هو التشخيص، ومفيش واحدة لوحدها تكفي."}, {"type": "table", "kicker": "PRESENTATION", "title": "What she may come with", "cols": ["Group", "Items"], "rows": [["Symptoms and signs", "Menstrual irregularity (oligomenorrhoea or amenorrhoea), anovulatory infertility, acne, male-pattern baldness, central obesity, hirsutism"], ["Endocrine findings", "Insulin resistance with raised blood insulin, raised LH/FSH ratio, raised free and total testosterone"], ["Tests to exclude others", "TSH, prolactin (a rise suggests a pituitary tumour), morning 17-hydroxyprogesterone (to exclude late-onset congenital adrenal hyperplasia)"], ["Imaging", "Transvaginal ultrasound, or transabdominal if that is not acceptable"]], "ar": "العرض ممكن يكون بلا أعراض أو واحد منهم على الأقل: اضطراب دورة، أو عقم بعدم التبويض، أو أكني، أو صلع بنمط الذكور، أو سمنة مركزية، أو شعرانية. والتحاليل: مقاومة إنسولين مع إنسولين عالي، ونسبة LH/FSH عالية، وتستوستيرون حر وكلي عالي. ولازم تستبعد غيرها بـ TSH وبرولاكتين (ارتفاعه يوحي بورم نخامي) و17-OHP صباحًا لاستبعاد congenital adrenal hyperplasia المتأخر. والسونار مهبلي، أو بطني لو مش مقبول."}, {"type": "table", "kicker": "WHY IT MATTERS LATER", "title": "Four complications", "cols": ["Complication", "Mechanism"], "rows": [["Diabetes", "Insulin resistance"], ["Cardiovascular disease", "Central fat, obesity, raised blood pressure, raised triglycerides, low HDL; stroke and TIA risk"], ["Endometrial cancer", "Unopposed oestrogen from anovulation"], ["Obstructive sleep apnoea", "Central obesity and the metabolic picture"]], "ar": "أربع مضاعفات: السكري من مقاومة الإنسولين، وأمراض القلب والأوعية من الدهون المركزية والسمنة وارتفاع الضغط والدهون الثلاثية وانخفاض HDL مع زيادة خطر الجلطة، وسرطان بطانة الرحم من الإستروجين غير المقابل في عدم التبويض، وانقطاع النفس الانسدادي النومي."}, {"type": "teach", "kicker": "MANAGEMENT", "title": "Six moves in PCOS", "bullets": ["Encourage weight reduction and more exercise", "If oligomenorrhoeic, progestogens to induce a withdrawal bleed every 3 months, to lower the risk of endometrial hyperplasia", "Combined oral contraceptive with an anti-androgen effect, which helps acne and hirsutism", "Annual HbA1c or fasting blood glucose, particularly if BMI is over 30, there is a family history of diabetes, or she is over 40", "Clomiphene to induce ovulation, referred to obstetrics and gynaecology; metformin may help insulin sensitivity and the menstrual disturbance", "A pregnant woman with PCOS is screened for gestational diabetes with a glucose tolerance test before 20 weeks"], "ar": "ست حركات: تشجيع إنقاص الوزن والرياضة. ولو الدورة قليلة، بروجستوجينات تعمل نزيف انسحابي كل ٣ شهور لتقليل خطر فرط تنسج بطانة الرحم. وحبوب مركبة بتأثير مضاد للأندروجين تفيد الأكني والشعرانية. و HbA1c أو سكر صائم سنويًا خصوصًا لو BMI أكتر من ٣٠ أو تاريخ عائلي للسكري أو العمر فوق ٤٠. وكلوميفين لتحريض التبويض بتحويل لنساء وتوليد، والميتفورمين ممكن يفيد حساسية الإنسولين واضطراب الدورة. والحامل عندها PCOS بتتفحص لسكري الحمل بـ GTT قبل ٢٠ أسبوع."}, {"type": "q", "id": 6, "kind": "check", "kicker": "QUICK CHECK", "title": "Two of three", "q": "A 19-year-old has oligomenorrhoea and hirsutism. Ultrasound shows 8 follicles per ovary and ovarian volume of 8 cm3. Does she have PCOS?", "options": ["No: the ultrasound is normal, so she does not meet the criteria", "Yes: she has two of the three criteria, oligomenorrhoea and clinical hyperandrogenism", "Only after a laparoscopy", "Only if her testosterone is raised"], "answer": 1, "explain": "اتنين من تلاتة كفاية. عندها قلة تبويض وشعرانية سريرية، والسونار مش لازم يكون إيجابي. لو الأندروجين المعملي عالي كمان يبقى عندنا تلاتة، لكن مش شرط. اللي مش صح إن السونار الطبيعي يلغي التشخيص.", "answerText": "Yes: she has two of the three criteria, oligomenorrhoea and clinical hyperandrogenism"}, {"type": "stop", "n": 4, "of": 4, "title": "Acne Vulgaris", "sub": "The misconceptions come first, then the ladder, and the eight weeks nobody warns about", "ar": "المحطة الرابعة: حب الشباب — المفاهيم الغلط الأول، وبعدها سلم العلاج، والتمان أسابيع اللي محدش بيقولها"}, {"type": "teach", "kicker": "THE BASICS", "title": "How common, and what you see", "bullets": ["One of the most common skin conditions in primary care", "Affects 85% of adolescents, and 15% to 20% of adolescents have moderate to severe acne", "Physical and psychological effects: scarring, poor self-image, depression, anxiety", "Spots on the face, neck, and sometimes back and chest", "Blackheads are dilated pores with a black plug of keratin, the comedones", "Whiteheads are small cream-coloured dome-shaped papules, with red papules, pustules, and sometimes cysts"], "ar": "الأكني من أشهر أمراض الجلد في الرعاية الأولية: ٨٥٪ من المراهقين، و١٥-٢٠٪ منهم متوسط لشديد. وأثره مش جلد بس: ندبات وصورة ذات سيئة واكتئاب وقلق. الشكل: حبوب في الوش والرقبة وأحيانًا الظهر والصدر. الرؤوس السودا هي مسام متوسعة بسدادة كيراتينية سودا (comedones)، والرؤوس البيضا حطاطات صغيرة بلون الكريم، مع حطاطات حمرا وبثور وأحيانًا أكياس."}, {"type": "ref", "kicker": "THE MISCONCEPTIONS", "title": "Four things to correct in the first minute", "bullets": ["Acne is not a disease of poor hygiene, and it is not infectious", "The black tip of a comedone is oxidized sebum, not dirt", "A high glycaemic index diet may be associated with acne, so suggest less sugar and more whole grains, fresh fruit and vegetables", "Picking at acne does not improve it and can cause scarring"], "ar": "أربع تصحيحات في أول دقيقة: الأكني مش مرض وصاخة ومش معدي. الرأس الأسود ده سيبوم متأكسد مش تراب. والنظام عالي المؤشر الجلايسيمي ممكن يكون مرتبط بالأكني، فقلل السكر وزوّد الحبوب الكاملة والفاكهة والخضار. واللعب في الحبوب مش بيحسنها وبيعمل ندبات."}, {"type": "teach", "kicker": "GENERAL MEASURES", "title": "Washing, make-up, and the warning about time", "bullets": ["Wash no more than twice a day, with a fragrance-free cleanser", "Non-comedogenic make-up, avoiding oil-based cosmetics, and emollients", "Warn that any treatment takes up to 8 weeks to work and may irritate the skin at first", "Review all treatments after 12 weeks: if the goals are met, stop topical or oral antibiotics and consider maintenance topical therapy", "If the goals are not met, check adherence, then consider an alternative or referral", "In pregnancy, stop all retinoids and oral tetracyclines"], "ar": "غسل مش أكتر من مرتين يوميًا بغسول بدون عطر، ومكياج non-comedogenic وتجنب الكريمات الزيتية، ومرطبات. ونبّه إن أي علاج بياخد لحد ٨ أسابيع ويحرق الجلد في الأول. والمراجعة بعد ١٢ أسبوع: لو الأهداف اتحققت وقّف المضاد الحيوي الموضعي أو الفموي وكمّل topical للصيانة، ولو ما اتحققتش راجع الالتزام وبعدها بديل أو تحويل. وفي الحمل توقف كل الريتينويدات والتتراسيكلينات الفموية."}, {"type": "table", "kicker": "TOPICAL", "title": "What goes on the skin, and what it is for", "cols": ["Agent", "Where it sits"], "rows": [["Benzoyl peroxide alone or with erythromycin or clindamycin", "Monotherapy for mild acne, or with a topical retinoid or a systemic antibiotic in moderate to severe"], ["Topical antibiotics (erythromycin, clindamycin)", "Effective, but not as monotherapy because of bacterial resistance"], ["Topical retinoids", "Monotherapy in mainly comedonal acne, or combined with antimicrobials in mixed or mainly inflammatory acne"], ["Adapalene, tretinoin, benzoyl peroxide", "Safe in preadolescent acne in children"], ["Azelaic acid", "Useful adjunct, recommended for post-inflammatory pigmentation"], ["Topical dapsone 5% gel", "Inflammatory acne, particularly in adult females"]], "ar": "الموضعي: بنزويل بيروكسيد لوحده أو مع إريثرومايسين أو كليندامايسين، مونوثيرابي في الخفيف أو مع ريتينويد موضعي أو مضاد حيوي جهازي في المتوسط والشديد. والمضادات الموضعية فعالة لكن مش لوحدها بسبب المقاومة. والريتينويدات الموضعية مونوثيرابي في الأكني الكوميدوني، أو مع مضادات الميكروبات في المختلط أو الالتهابي. والأدابالين والتريتينوين والبنزويل آمنين في أكني قبل البلوغ. وحمض الأزيليك مساعد مفيد وللتصبغ بعد الالتهاب. والداپسون ٥٪ جل للالتهابي خصوصًا في الإناث البالغات."}, {"type": "teach", "kicker": "SYSTEMIC", "title": "Antibiotics and isotretinoin: the rules", "bullets": ["Systemic antibiotics for moderate and severe acne, and inflammatory acne resistant to topical treatment", "Keep the course as short as possible, and re-evaluate at 3 to 4 months to limit bacterial resistance", "Always give a topical benzoyl peroxide or retinoid alongside, and continue it as maintenance after the antibiotic stops", "Oral isotretinoin for severe nodular acne, started by a dermatologist", "Also for moderate acne that is treatment resistant, or that is producing physical scarring or psychosocial distress", "Females of child-bearing potential on isotretinoin: counsel double contraceptive methods, including user-independent forms"], "ar": "المضاد الحيوي الجهازي للمتوسط والشديد والالتهابي المقاوم للموضعي، وأقصر مدة ممكنة مع إعادة تقييم بعد ٣-٤ شهور لتقليل المقاومة، ودائمًا مع بنزويل بيروكسيد أو ريتينويد موضعي ومع الاستمرار عليه كصيانة بعد وقف المضاد. والإيزوتريتينوين الفموي للشديد العقيدي ويبدأه طبيب جلدية، وكمان للمتوسط المقاوم أو اللي بيعمل ندبات أو ضيق نفسي اجتماعي. والأنثى في سن الإنجاب: وسيلتين لمنع الحمل بما فيها وسيلة مش معتمدة على المستخدم."}, {"type": "q", "id": 7, "kind": "check", "kicker": "QUICK CHECK", "title": "Acne counselling", "q": "A 17-year-old is upset about his acne and has been scrubbing his face four times a day. What is the right first answer?", "options": ["Tell him acne is caused by poor hygiene and he should scrub harder", "Acne is not a hygiene disease, the black tip is oxidized sebum not dirt, wash no more than twice a day, and any treatment takes up to 8 weeks", "Start isotretinoin today", "Tell him it will clear when he stops eating chocolate"], "answer": 1, "explain": "التصحيح الأول هو المفاهيم: الأكني مش وصاخة، والرأس الأسود سيبوم متأكسد مش تراب، والغسل مش أكتر من مرتين، وأي علاج بياخد لحد ٨ أسابيع. الإيزوتريتينوين للشديد أو المقاوم أو اللي بيعمل ندبة أو ضيق، مش أول خطوة.", "answerText": "Acne is not a hygiene disease, the black tip is oxidized sebum not dirt, wash no more than twice a day, and any treatment takes up to 8 weeks"}, {"type": "ref", "kicker": "THE PITFALLS", "title": "Seven ways this topic gets answered wrong", "bullets": ["Treating acute scrotal pain in a teenager as epididymitis and sending him home", "Reassuring a boy with gynecomastia who has small testes and no virilization", "Calling every varicocele surgical", "Giving hormonal contraception first for primary dysmenorrhoea", "Forgetting the pregnancy test in secondary amenorrhoea", "Diagnosing PCOS on ultrasound alone", "Starting isotretinoin for mild comedonal acne instead of a topical retinoid"], "ar": "سبع غلطات بتتكرر: إنك تعالج ألم الصفن الحاد كالتهاب بربخ وترجّع العيل البيت. أو تطمن ولد عنده تضخم صدر وخصية صغيرة ومفيش ذكورة. أو تحوّل كل دوالي جراحة. أو تبدأ هرمونات في عسر الطمث الأولي. أو تنسى اختبار الحمل في انقطاع الطمث الثانوي. أو تشخّص PCOS بالسونار لوحده. أو تبدأ إيزوتريتينوين لأكني كوميدوني خفيف بدل ريتينويد موضعي."}, {"type": "hy", "kicker": "HIGH-YIELD", "title": "The lines that get asked", "bullets": ["Precocious: before 8 in girls, before 9 in boys; boys with any pubertal sign go urgently", "Delayed: no breast by 13, testes under 4 mL by 14; most is constitutional delay", "Torsion: peak 15 to 16, irreversible in 4 to 8 hours", "Varicocele referral: atrophy over 20% volume difference, pain, or abnormal semen analysis", "Dysmenorrhoea: NSAIDs first, ibuprofen 400 to 600 mg three times a day; hormones second line", "Heavy bleeding workup: pregnancy test, CBC, coagulation, TSH, prolactin", "PCOS: two of three; progestogen withdrawal bleed every 3 months; HbA1c annually", "Acne: 8 weeks to work, review at 12; isotretinoin by a dermatologist only"], "ar": "السطور اللي بتتسأل: البلوغ المبكر قبل ٨ بنت و٩ ولد، والولد بعلامة بلوغ يتحول بسرعة. والتأخر: مفيش ثدي لحد ١٣، وخصية أقل من ٤ مل لحد ١٤، وأغلبه constitutional. والالتواء ذروته ١٥-١٦ وتغيّره ما بيرجعش في ٤-٨ ساعات. وتحويل الدوالي: ضمور بفرق أكتر من ٢٠٪ أو وجع أو سائل منوي متغير. وعسر الطمث NSAIDs أول، إيبوبروفين ٤٠٠-٦٠٠ تلات مرات، والهرمونات تاني. والنزيف الغزير: حمل وصورة دم وتخثر وTSH وبرولاكتين. والـ PCOS اتنين من تلاتة، ونزيف انسحابي كل ٣ شهور، وHbA1c سنويًا. والأكني ٨ أسابيع للنتيجة ومراجعة على ١٢ أسبوع، والإيزوتريتينوين بيد طبيب جلدية."}, {"type": "case", "kicker": "ONE CASE", "title": "Three adolescents in one clinic", "bullets": ["A 15-year-old boy with sudden left scrotal pain for 4 hours and one episode of vomiting", "A 16-year-old girl with heavy periods since menarche, bleeding 8 days each cycle", "A 17-year-old girl with 5 months without a period, acne, and hair on her upper lip"], "ar": "تلات مراهقين في عيادة واحدة: ولد ١٥ سنة بألم حاد في الخصية الشمال من ٤ ساعات وقيء مرة، وبنت ١٦ سنة بدورة غزيرة من أول طمث بتستمر ٨ أيام كل شهر، وبنت ١٧ سنة من ٥ شهور بدون دورة مع أكني وشعر على الشفا العليا. جاوب التلاتة، وبعدين حدد مين فيهم محتاج تحويل عاجل ومين محتاج تحويل عادي."}, {"type": "q", "id": 8, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "The 15-year-old with 4 hours of scrotal pain needs:", "options": ["Antibiotics for epididymitis", "Immediate surgical referral", "Ultrasound next week", "Reassurance and analgesia at home"], "answer": 1, "explain": "أربع ساعات في ولد ١٥ سنة بألم حاد وقيء = جراحة عاجلة. التغير اللي ما بيرجعش بيحصل خلال ٤-٨ ساعات، فمفيش وقت لسونار الأسبوع الجاي ولا تجربة مضاد حيوي.", "answerText": "Immediate surgical referral"}, {"type": "q", "id": 9, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "The 16-year-old with heavy bleeding since menarche most needs which test that is easy to forget?", "options": ["Laparoscopy", "Von Willebrand studies as part of a coagulation profile", "Bone age", "Karyotype"], "answer": 1, "explain": "النزيف الغزير من أول دورة بيفكّرنا في مرض نزيف زي von Willebrand، واللي بيصيب حوالي ١٪ من الناس. ملف التخثر جزء من الخمس فحوصات مع اختبار الحمل وصورة الدم و TSH والبرولاكتين.", "answerText": "Von Willebrand studies as part of a coagulation profile"}, {"type": "q", "id": 10, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "The 17-year-old with 5 months of amenorrhoea, acne and upper lip hair: what is the first test you must not skip?", "options": ["Pregnancy test", "Ovarian biopsy", "MRI brain", "Serum oestradiol only"], "answer": 0, "explain": "قبل أي مسار PCOS، الحمل لازم يستبعد في أي secondary amenorrhea. وبعدها TSH وبرولاكتين و17-OHP صباحًا وتستوستيرون وسونار، وتشخيص PCOS باتنين من تلاتة.", "answerText": "Pregnancy test"}, {"type": "q", "id": 11, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "The upper age limit that defines precocious puberty in boys is:", "options": ["8 years", "9 years", "10 years", "11 years"], "answer": 1, "explain": "٨ سنين للبنت و٩ للولد. الحدود دي حوالي ٢-٢٫٥ انحراف معياري تحت الطبيعي، والولد اللي بيبدأ بدري هو اللي بيتحول بسرعة.", "answerText": "9 years"}, {"type": "q", "id": 12, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Gynecomastia in an adolescent boy:", "options": ["Always needs surgery", "Resolves spontaneously in 1 to 2 years in most, with 25% persisting 2 years or more", "Is a sign of testicular torsion", "Only occurs in obese boys"], "answer": 1, "explain": "بيحصل في ٦٠-٧٠٪ من المراهقين، وأغلبه بيروح لوحده في سنة-سنتين، و٢٥٪ بيفضل سنتين أو أكتر. الجراحة التجميلية آخر حل لو ما راحش وبيسبب ضيق.", "answerText": "Resolves spontaneously in 1 to 2 years in most, with 25% persisting 2 years or more"}, {"type": "q", "id": 13, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Primary dysmenorrhoea is pain:", "options": ["With pelvic disease, present from menarche", "Without pelvic disease, usually in the 2nd to 3rd year after menarche, from prostaglandin release", "Only in the first year after menarche", "That always needs laparoscopy"], "answer": 1, "explain": "الأولي وجع من غير مرض حوضي، عادة في السنة التانية-التالتة بعد الطمث، من إطلاق البروستاجلاندين وفرط نشاط الرحم. والوجع من أول طمث بيفكرنا في عيب تشريحي أو انتباذ.", "answerText": "Without pelvic disease, usually in the 2nd to 3rd year after menarche, from prostaglandin release"}, {"type": "q", "id": 14, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "The four complications of PCOS in the book are diabetes, cardiovascular disease, obstructive sleep apnoea and:", "options": ["Ovarian cancer", "Endometrial cancer", "Cervical cancer", "Breast cancer"], "answer": 1, "explain": "سرطان بطانة الرحم، بسبب الإستروجين غير المقابل في عدم التبويض، وده سبب النزيف الانسحابي بالبروجستوجين كل ٣ شهور.", "answerText": "Endometrial cancer"}, {"type": "q", "id": 15, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Acne treatment should be reviewed at:", "options": ["2 weeks", "4 weeks", "12 weeks", "6 months"], "answer": 2, "explain": "المراجعة بعد ١٢ أسبوع: لو الأهداف اتحققت وقف المضادات وكمّل صيانة موضعية، ولو ما اتحققتش راجع الالتزام وبعدها بديل أو تحويل. والنتيجة نفسها بتاخد لحد ٨ أسابيع.", "answerText": "12 weeks"}, {"type": "q", "id": 16, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Which acne treatment is recommended for post-inflammatory pigmentation?", "options": ["Topical dapsone 5% gel", "Azelaic acid", "Oral erythromycin", "Isotretinoin"], "answer": 1, "explain": "حمض الأزيليك هو المساعد المفيد والمُوصى بيه للتصبغ بعد الالتهاب. والداپسون للالتهابي خصوصًا في الإناث البالغات.", "answerText": "Azelaic acid"}, {"type": "mindmap", "kicker": "One page  ·  the whole topic", "title": "Topic 9 as a single picture", "center": "TOPIC 9\nAdolescent problems", "branches": [{"label": "Puberty", "leaves": ["early: 8 girls, 9 boys", "boy = urgent", "late: 13 / 14, testes 4 mL", "most constitutional"]}, {"label": "Breast", "leaves": ["60-70% of boys", "resolves 1-2 years", "25% over 2 years", "small testes + no virilization = work up"]}, {"label": "Scrotum", "leaves": ["torsion 4-8 hours", "peak 15-16", "varicocele 15%", "refer: 20% atrophy, pain, semen"]}, {"label": "Periods", "leaves": ["NSAIDs first", "ginger 750-2000 mg", "heavy: CBC, coags, TSH", "pregnancy always"]}, {"label": "PCOS", "leaves": ["2 of 3", "12 follicles or 10 cm3", "progestogen q3 months", "HbA1c yearly"], "color": "coral"}, {"label": "Acne", "leaves": ["8 weeks to work", "review at 12", "no monotherapy antibiotics", "isotretinoin by derm"], "color": "coral"}], "foot": "(+) marks an addition not in the book: the pitfalls list. Redraw this from memory the night before."}], "total": 160, "questions": 16, "label": "Adolescent problems", "canDo": ["تفرّق بين precocious و delayed puberty بالأرقام، وتقول امتى التحويل لطبيب غدد الأطفال عاجل", "تعدّ أسباب تضخم الصدر في الولد، وتقول امتى تفحص وامتى تطمن", "تعرف إن ألم الخصية الحاد جراحة مش موعد عيادة، وإن الساعات ٤-٨ هي الفرق", "تفرّق primary من secondary dysmenorrhea وتمشي على سلم العلاج بالجرعات", "تشتغل heavy menstrual bleeding وamenorrhea بالفحوصات الصح وترصد الـ red flags", "تجيب تشخيص PCOS من معيارين من تلاتة، وتشرح الفحوصات والمضاعفات والعلاج", "تشرح لمريض الأكني إنه مش وصاخة، وتمشي سلم العلاج من topical لحد isotretinoin"]};
+
+var KEY = 'fam551-topic9-v1';
+var state = {pos:0, ans:{}};
+var N = DATA.cards.length;
+var END = N; // the end screen is one past the last card
+
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){ var s = JSON.parse(raw); if(s && typeof s.pos === 'number'){ state.pos = Math.min(s.pos, END); state.ans = s.ans || {}; } }
+  }catch(e){}
+  var h = (location.hash || '').replace('#','');
+  var m = h.match(/c=(\d+)/);
+  if(m){ state.pos = Math.max(0, Math.min(END, parseInt(m[1],10)-1)); }
+  var p = h.match(/pick=(\d+)/);
+  if(p && state.pos < N){ var c = DATA.cards[state.pos]; if(c.type==='q'){ state.ans[c.id] = parseInt(p[1],10); } }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+function score(){
+  var n = 0;
+  DATA.cards.forEach(function(c){ if(c.type==='q' && state.ans[c.id] === c.answer) n++; });
+  return n*10;
+}
+function answered(){
+  var n = 0;
+  DATA.cards.forEach(function(c){ if(c.type==='q' && typeof state.ans[c.id] === 'number') n++; });
+  return n;
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function arBlock(t){ return t ? '<div class="ar">'+esc(t)+'</div>' : ''; }
+
+function list(items, cls){
+  return '<ul class="'+(cls||'pt')+'">'+items.map(function(b){ return '<li>'+esc(b)+'</li>'; }).join('')+'</ul>';
+}
+
+function cardHTML(c){
+  var k = c.kicker ? '<p class="kicker">'+esc(c.kicker)+'</p>' : '';
+  switch(c.type){
+    case 'intro':
+      return '<div class="card">'+
+        '<p class="kicker">'+esc(c.kicker)+'</p>'+
+        '<h1>'+esc(c.title)+'</h1>'+
+        '<p class="lead">'+esc(c.sub)+'</p>'+
+        arBlock(c.ar)+
+        '<p class="note">'+esc(c.meta)+'</p>'+
+        '</div>'+
+        '<div class="card">'+
+        '<p class="kicker">How it runs</p>'+
+        '<h2>'+esc(c.stopsTitle)+'</h2>'+
+        list(c.stops)+
+        '<div class="ar">'+esc(c.stopsAr)+'</div>'+
+        '<p class="hint">'+esc(c.hint)+'</p>'+
+        '</div>';
+
+    case 'stop':
+      return '<div class="card stop">'+
+        '<div class="num">'+c.n+'</div>'+
+        '<p class="kicker">Stop '+c.n+' of '+c.of+'</p>'+
+        '<h1>'+esc(c.title)+'</h1>'+
+        '<p class="sub">'+esc(c.sub)+'</p>'+
+        (c.ar ? '<div class="ar" style="background:rgba(255,255,255,.09);color:#E4E9F4">'+esc(c.ar)+'</div>' : '')+
+        '</div>';
+    case 'teach':
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'case':
+      return '<div class="card case">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'ref':
+      return '<div class="card ref">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'hy':
+      return '<div class="card hy">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'table':
+      var head = '<tr>'+c.cols.map(function(h){ return '<th>'+esc(h)+'</th>'; }).join('')+'</tr>';
+      var body = c.rows.map(function(r){ return '<tr>'+r.map(function(x){ return '<td>'+esc(x)+'</td>'; }).join('')+'</tr>'; }).join('');
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2><div class="tbl"><table><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'+arBlock(c.ar)+'</div>';
+    case 'mnemonic':
+      var rows = c.items.map(function(it){
+        return '<div class="mrow"><span class="chip">'+esc(it.chip)+'</span><span class="mtxt">'+esc(it.text)+'</span></div>';
+      }).join('');
+      return '<div class="card mn">'+k+'<h2>'+esc(c.title)+'</h2>'+rows+arBlock(c.ar)+'</div>';
+    case 'mindmap':
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2><div class="mm" id="mm"></div>'+
+             (c.foot ? '<p class="note">'+esc(c.foot)+'</p>' : '')+'</div>';
+    case 'q':
+      return questionHTML(c);
+    case 'end':
+      return endHTML();
+  }
+  return '';
+}
+
+function questionHTML(c){
+  var picked = state.ans[c.id];
+  var has = typeof picked === 'number';
+  var opts = c.options.map(function(o,i){
+    var cls = 'opt';
+    if(has){
+      if(i === c.answer) cls += ' right';
+      else if(i === picked) cls += ' wrong';
+      else cls += ' dim';
+    }
+    return '<button type="button" class="'+cls+'" data-i="'+i+'"'+(has?' disabled':'')+'>'+
+      '<span class="ltr">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span></button>';
+  }).join('');
+  var fb = '';
+  if(has){
+    var ok = picked === c.answer;
+    fb = '<div class="fb '+(ok?'good':'bad')+'">'+
+      '<span class="tag">'+(ok?'Right · +10 points':'Not this one · the answer is '+'ABCD'[c.answer])+'</span>'+
+      (ok ? esc(c.answerText) : '<b>'+esc(c.answerText)+'</b>')+
+      '<div class="why">'+esc(c.explain)+'</div></div>';
+  }
+  return '<div class="card">'+
+    '<p class="kicker">'+esc(c.kicker)+'</p>'+
+    '<h2>'+esc(c.title)+'</h2>'+
+    '<p style="font-size:18.5px;line-height:1.5;margin-bottom:16px">'+esc(c.q)+'</p>'+
+    opts+fb+
+    (has?'':'<p class="hint">Tap one answer. You cannot change it after, so decide first.</p>')+
+    '</div>';
+}
+
+function endHTML(){
+  var pts = score();
+  var q = answered();
+  var msg;
+  if(pts === DATA.total) msg = 'كل الأسئلة صح. الموضوع ده خلص فعلاً، مش شبه خلص.';
+  else if(pts >= DATA.total*0.8) msg = 'قوي جدًا. راجع الأسئلة اللي غلطت فيها مرة واحدة وكفاية.';
+  else if(pts >= DATA.total*0.5) msg = 'نص الطريق. أعِد الجزء اللي جبت فيه الغلط، وبعدها ارجع للأسئلة.';
+  else msg = 'لسه محتاج لفة تانية على الموضوع. ابدأ من الأول، وهتلاقي الأسئلة سهلة بعدها.';
+  var can = '';
+  if(DATA.canDo && DATA.canDo.length){
+    can = '<div class="cando">'+
+      '<p class="kicker">قبل ما تقفل</p>'+
+      '<p class="cando-lead">لو الموضوع قعد في دماغك، تقدر تعمل دول من غير ما تبص:</p>'+
+      '<ul>'+DATA.canDo.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
+      '</div>';
+  }
+  return '<div class="card end">'+
+    '<p class="kicker">'+esc(DATA.label)+' done</p>'+
+    '<div class="big-score">'+pts+'<small> / '+DATA.total+'</small></div>'+
+    '<p class="msg">'+esc(msg)+'</p>'+
+    '<p class="note">جاوبت '+q+' من '+DATA.questions+' · '+pts/10+' صح · '+(DATA.questions-q)+' لسه</p>'+
+    can+
+    '<button class="restart" type="button" id="restart">أعد الموضوع من الأول</button>'+
+    '</div>';
+}
+
+function render(){
+  var app = document.getElementById('app');
+  var c = state.pos < N ? DATA.cards[state.pos] : {type:'end'};
+  app.innerHTML = cardHTML(c);
+  // header
+  var total = END + 1;
+  document.getElementById('bar').style.width = Math.round(((state.pos+1)/total)*100) + '%';
+  document.getElementById('pos').textContent = (state.pos+1) + ' / ' + total;
+  var part = DATA.label;
+  for(var j=0;j<=Math.min(state.pos,N-1);j++){
+    var cc = DATA.cards[j];
+    if(cc.type === 'stop') part = 'Stop ' + cc.n + ' of ' + cc.of;
+  }
+  document.getElementById('part').textContent = part;
+  document.getElementById('score').textContent = score() + ' / ' + DATA.total;
+  document.getElementById('prev').disabled = state.pos === 0;
+  var nx = document.getElementById('next');
+  nx.textContent = state.pos === END-1 ? 'النتيجة' : 'التالي';
+  nx.style.display = state.pos >= END ? 'none' : 'block';
+  document.getElementById('prev').style.flex = state.pos >= END ? '1' : '0 0 32%';
+  window.scrollTo(0,0);
+  if(c.type === 'mindmap') drawMindmap(c);
+}
+
+/* ---- mind map: centre node, spine, curved branches ---- */
+function drawMindmap(c){
+  var host = document.getElementById('mm');
+  if(!host) return;
+  var lines = String(c.center).split('\n');
+  var tag = lines.length > 1 ? lines[0] : '';
+  var name = lines.length > 1 ? lines.slice(1).join(' ') : lines[0];
+  var html = '<div class="mmc"><b>'+esc(tag)+'</b><span>'+esc(name)+'</span></div>';
+  html += '<div class="mml">' + c.branches.map(function(b){
+    var hot = b.color === 'coral' ? ' hot' : '';
+    var inner = b.leaves.length > 1
+      ? '<ul>' + b.leaves.map(function(l){ return '<li>'+esc(l)+'</li>'; }).join('') + '</ul>'
+      : '<p class="one">'+esc(b.leaves[0])+'</p>';
+    return '<div class="br'+hot+'"><h4>'+esc(b.label)+'</h4>'+inner+'</div>';
+  }).join('') + '</div>';
+  html += '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>';
+  host.innerHTML = html;
+  requestAnimationFrame(function(){ paint(host); });
+}
+function paint(host){
+  var svg = host.querySelector('svg');
+  if(!svg) return;
+  var box = host.getBoundingClientRect();
+  var node = host.querySelector('.mmc');
+  var brs = [].slice.call(host.querySelectorAll('.br'));
+  if(!node || !brs.length) return;
+  var nb = node.getBoundingClientRect();
+  var sx = 18; // spine x
+  var top = nb.bottom - box.top - 6;
+  var last = brs[brs.length-1].getBoundingClientRect();
+  var bottom = last.top - box.top + 22;
+  svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+  svg.setAttribute('width', box.width); svg.setAttribute('height', box.height);
+  var d = 'M ' + sx + ' ' + top + ' L ' + sx + ' ' + bottom;
+  brs.forEach(function(b){
+    var r = b.getBoundingClientRect();
+    var y = r.top - box.top + 20;
+    var x = r.left - box.left;
+    d += ' M ' + sx + ' ' + y + ' L ' + (x - 10) + ' ' + y + ' Q ' + x + ' ' + y + ' ' + x + ' ' + y;
+  });
+  svg.innerHTML = '<path d="'+d+'" fill="none" stroke="#2C3E6B" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>';
+}
+
+/* ---- navigation ---- */
+function go(n){
+  state.pos = Math.max(0, Math.min(END, n));
+  save();
+  if(history.replaceState){ history.replaceState(null,'','#c='+(state.pos+1)); }
+  render();
+}
+document.getElementById('next').addEventListener('click', function(){ go(state.pos+1); });
+document.getElementById('prev').addEventListener('click', function(){ go(state.pos-1); });
+
+document.getElementById('app').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.opt') : null;
+  if(b && !b.disabled){
+    var c = DATA.cards[state.pos];
+    if(c && c.type === 'q' && typeof state.ans[c.id] !== 'number'){
+      state.ans[c.id] = parseInt(b.getAttribute('data-i'),10);
+      save(); render();
+      var fb = document.querySelector('.fb');
+      if(fb && fb.scrollIntoView){ fb.scrollIntoView({behavior:'smooth', block:'center'}); }
+      return;
+    }
+  }
+  if(e.target && e.target.id === 'restart'){
+    state = {pos:0, ans:{}};
+    save(); go(0);
+  }
+});
+
+/* swipe */
+var tx=0, ty=0, tracking=false;
+document.addEventListener('touchstart', function(e){
+  if(e.touches.length!==1) return;
+  tx = e.touches[0].clientX; ty = e.touches[0].clientY; tracking = true;
+}, {passive:true});
+document.addEventListener('touchend', function(e){
+  if(!tracking) return; tracking = false;
+  var t = e.changedTouches[0];
+  var dx = t.clientX - tx, dy = t.clientY - ty;
+  if(Math.abs(dx) > 70 && Math.abs(dy) < 50){ go(state.pos + (dx < 0 ? 1 : -1)); }
+}, {passive:true});
+
+window.addEventListener('resize', function(){
+  var c = state.pos < N ? DATA.cards[state.pos] : null;
+  if(c && c.type === 'mindmap'){ var h = document.getElementById('mm'); if(h) paint(h); }
+});
+
+load();
+render();
+</script>
+</body>
+</html>
