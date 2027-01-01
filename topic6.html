@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF5EC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>FAM 551 · Topic 6 · Child health maintenance</title>
+<style>
+:root{
+  --paper:#FAF5EC; --card:#FFFFFF; --line:#EADFCB; --ink:#23252C; --muted:#6D6A63;
+  --navy:#2C3E6B; --navy-2:#E9ECF5; --amber:#B0601B; --amber-2:#FBEEDC;
+  --ok:#2E6B4C; --ok-2:#EAF4EE; --bad:#A5311F; --bad-2:#FBEAE6;
+  --ar-bg:#F4EDE1; --ar-ink:#3E3C36;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font:17px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 116px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,245,236,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:10px 16px 8px}
+.hin{max-width:720px;margin:0 auto}
+.topline{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ttl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.score{font-size:13.5px;font-weight:800;color:var(--amber);background:var(--amber-2);
+  border-radius:99px;padding:3px 11px;white-space:nowrap}
+.bar{height:6px;background:#E7DCC8;border-radius:99px;margin:9px 0 6px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--navy);border-radius:99px;transition:width .35s ease}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:.02em}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px 22px;
+  margin:16px 0;box-shadow:0 1px 2px rgba(35,37,44,.045)}
+.kicker{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);font-weight:800;margin:0 0 6px}
+h1{font-size:25px;line-height:1.24;margin:2px 0 10px;color:var(--navy);letter-spacing:-.01em}
+h2{font-size:20px;line-height:1.3;margin:2px 0 14px;color:var(--navy);letter-spacing:-.005em}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:#3B3D45}
+ul.pt{list-style:none;padding:0;margin:0}
+ul.pt li{position:relative;padding-left:22px;margin:0 0 13px;font-size:17.5px;line-height:1.55}
+ul.pt li:before{content:"•";position:absolute;left:3px;top:-1px;color:var(--navy);font-weight:800}
+ul.pt li:last-child{margin-bottom:0}
+.ar{direction:rtl;text-align:right;background:var(--ar-bg);border-radius:14px;padding:13px 15px;
+  margin-top:16px;font-size:16.5px;line-height:1.8;color:var(--ar-ink)}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+
+/* stop divider */
+.card.stop{background:var(--navy);border-color:var(--navy);color:#fff;min-height:44vh;
+  display:flex;flex-direction:column;justify-content:center}
+.card.stop .kicker{color:#F2C79B}
+.card.stop h1{color:#fff;font-size:27px}
+.card.stop .sub{color:#D7DEEC;font-size:17px;margin:0}
+.card.stop .num{font-size:44px;font-weight:800;color:#4E649B;line-height:1;margin-bottom:2px}
+
+/* table */
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:100%}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 11px;font-size:13px;
+  letter-spacing:.04em;text-transform:uppercase;font-weight:700;vertical-align:top}
+td{padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#FBF7F0}
+td:first-child{font-weight:700;color:var(--navy);white-space:normal}
+
+/* mnemonic */
+.card.mn{background:var(--amber-2);border-color:#EFD6B2}
+.card.mn .kicker{color:var(--amber)}
+.mrow{display:flex;align-items:flex-start;gap:13px;margin-bottom:12px}
+.mrow:last-of-type{margin-bottom:0}
+.chip{flex:0 0 auto;min-width:40px;height:40px;padding:0 8px;display:flex;align-items:center;justify-content:center;
+  background:var(--amber);color:#fff;border-radius:11px;font-weight:800;font-size:17px;letter-spacing:.02em}
+.mtxt{font-size:17px;line-height:1.45;padding-top:6px}
+.card.mn .ar{background:#F6E4CB}
+
+/* mind map */
+.mm{position:relative;margin-top:4px}
+.mm svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.mmc{background:var(--navy);color:#fff;border-radius:16px;padding:13px 16px;text-align:left;
+  margin:0 0 18px;position:relative;z-index:2}
+.mmc b{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#A9B8D8;margin-bottom:3px}
+.mmc span{font-size:16px;font-weight:800;line-height:1.3}
+.br{position:relative;background:#fff;border:1px solid var(--line);border-left:3px solid var(--navy);
+  border-radius:12px;padding:11px 13px;margin:0 0 12px 44px}
+.br.hot{border-left-color:var(--amber);background:#FDF6EC}
+.br h4{margin:0 0 6px;font-size:15.5px;color:var(--navy);line-height:1.3}
+.br.hot h4{color:var(--amber)}
+.br ul{list-style:none;padding:0;margin:0}
+.br li{font-size:14.5px;line-height:1.42;color:#3C3E46;padding-left:13px;position:relative;margin-bottom:5px}
+.br li:last-child{margin-bottom:0}
+.br li:before{content:"·";position:absolute;left:2px;color:var(--amber);font-weight:800}
+.br .one{font-size:14.5px;color:#3C3E46;margin:0}
+
+/* question */
+.opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;background:#fff;
+  border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;font:inherit;font-size:16.5px;
+  color:var(--ink);margin-bottom:10px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:last-of-type{margin-bottom:0}
+.opt .ltr{font-weight:800;color:var(--navy);flex:0 0 auto}
+.opt.right{border-color:var(--ok);background:var(--ok-2)}
+.opt.right .ltr{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-2)}
+.opt.wrong .ltr{color:var(--bad)}
+.opt.dim{opacity:.55}
+.fb{margin-top:14px;border-radius:14px;padding:13px 15px;font-size:16px;line-height:1.6}
+.fb.good{background:var(--ok-2);border:1px solid #C8E2D3}
+.fb.bad{background:var(--bad-2);border:1px solid #EFC9C0}
+.fb .tag{display:block;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.fb.good .tag{color:var(--ok)} .fb.bad .tag{color:var(--bad)}
+.fb .why{direction:rtl;text-align:right;margin-top:9px;color:var(--ar-ink);line-height:1.75}
+.hint{font-size:14px;color:var(--muted);margin:14px 0 0}
+
+/* referral block */
+.card.ref{background:var(--navy-2);border-color:#D3DAEA}
+.card.ref .kicker{color:var(--navy)}
+.card.ref ul.pt li:before{content:"→";color:var(--navy)}
+.card.ref .ar{background:#DFE5F1}
+
+/* high-yield */
+.card.hy{background:#FDF3E3;border-color:#F0DBB6}
+.card.hy .kicker{color:var(--amber)}
+.card.hy ul.pt li:before{content:"★";color:var(--amber);font-size:14px}
+
+/* case */
+.card.case{background:#fff;border-left:3px solid var(--amber)}
+
+/* end screen */
+.card.end{text-align:center;padding:26px 18px 28px}
+.big-score{font-size:52px;font-weight:800;color:var(--navy);line-height:1;letter-spacing:-.02em}
+.big-score small{font-size:20px;color:var(--muted);font-weight:700}
+.end .msg{margin:14px 0 4px;font-size:17px;color:#3B3D45}
+.cando{margin-top:20px;border-top:1px solid #E7DCC8;padding-top:16px;direction:rtl;text-align:right}
+.cando .kicker{text-align:right}
+.cando-lead{font-size:15px;color:var(--muted);margin:0 0 12px;line-height:1.5}
+.cando ul{list-style:none;margin:0;padding:0}
+.cando li{position:relative;padding:0 20px 0 0;margin:0 0 10px;font-size:16px;line-height:1.62;color:#3B3D45}
+.cando li:before{content:"\2713";position:absolute;right:0;top:0;color:var(--amber);font-weight:800}
+.restart{margin-top:18px;width:100%;background:var(--navy);color:#fff;border:none;border-radius:14px;
+  padding:15px;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(250,245,236,.96);
+  backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.nin{max-width:720px;margin:0 auto;display:flex;gap:10px}
+nav button{font:inherit;font-weight:800;border-radius:14px;padding:14px;cursor:pointer;border:1.5px solid transparent}
+#prev{flex:0 0 32%;background:#fff;border-color:var(--line);color:var(--navy)}
+#next{flex:1;background:var(--navy);color:#fff}
+#prev:disabled{opacity:.4}
+nav button:active{transform:translateY(1px)}
+
+@media print{
+  header,nav{display:none}
+  body{background:#fff}
+  .wrap{padding:0}
+  .card{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <div class="topline"><span class="ttl" id="htitle">FAM 551 · Topic 6</span><span class="score" id="score">0 / 140</span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="meta"><span id="pos">1 / 1</span><span id="part">Child health</span></div>
+  </div>
+</header>
+<div class="wrap"><main id="app"></main></div>
+<nav><div class="nin">
+  <button id="prev" type="button">السابق</button>
+  <button id="next" type="button">التالي</button>
+</div></nav>
+
+<script>
+const DATA = {"cards": [{"type": "intro", "kicker": "Family medicine · topic 6", "title": "Topic 6: Child Health Maintenance", "sub": "The well-child visit, the newborn check with its numbers, the milestones and their red flags, and the guidance you give the parents", "ar": "زيارة الطفل السليم، وفحص المولود بأرقامه، وعلامات التطور الحمراء، والنصيحة اللي بتقولها للأهل", "meta": "Book pages 16 to 23. 14 questions, 140 points. Paper: 10 January.", "stops": ["Stop 1 · The well-child visit: what it is for, and the history you take", "Stop 2 · The newborn: growth, skull, reflexes, hips, screening tests, immunisation, eye care", "Stop 3 · Development: milestones, the red flags, and ADHD, autism and speech", "Stop 4 · Growth charts, vision and hearing, supplements, and anticipatory guidance", "Then the exam lines, one case, and fourteen questions you score yourself"], "hint": "The first question comes before any teaching on purpose: answer it, and if you get it wrong the Arabic why will tell you what this whole topic is for. Every question after it is the same shape. Your place and your score are kept on this device.", "stopsTitle": "Four stops, then the exam", "stopsAr": "أربع محطات: زيارة الطفل السليم، وفحص المولود، والتطور وعلاماته الحمراء، ومنحنيات النمو والنصيحة الوقائية. وبعدهم السطور الامتحانية، وكيس، وأربعتاشر سؤال بدرجات."}, {"type": "q", "id": 1, "kind": "check", "kicker": "BEFORE WE START", "title": "The first thirty seconds", "q": "A mother brings a 9-month-old who is well. He has no complaint. What is the visit for?", "options": ["Nothing much: see him again when he is ill", "Growth and development assessed, examination, immunisation, screening and anticipatory guidance", "Only to weigh him", "To refer him to a paediatrician because he is under a year"], "answer": 1, "explain": "زيارة الطفل السليم هي الفرصة: تقيس النمو، وتقيّم التطور، وتفحص، وتطعّم، وتعمل التحاليل المستحقة، وتدي نصيحة وقائية للأهل، وتبني علاقة مع الأسرة. مش زيارة فاضية، ومش وزن وبس.", "answerText": "Growth and development assessed, examination, immunisation, screening and anticipatory guidance"}, {"type": "stop", "n": 1, "of": 4, "title": "The Well-Child Visit", "sub": "What it is for, and the history that has to be taken", "ar": "المحطة الأولى: زيارة الطفل السليم — بتعمل إيه، والتاريخ اللي لازم تاخده"}, {"type": "teach", "kicker": "PURPOSES", "title": "Five jobs in one visit", "bullets": ["A chance for parents, especially first-time parents, to ask questions and raise concerns", "Assess growth and development systematically, and perform an appropriate physical examination", "Review both acute and chronic medical conditions", "At recommended intervals: age-appropriate immunisation, screening tests and anticipatory guidance", "Build the doctor-patient-family relationship, which is itself a tool in managing illness"], "ar": "خمس شغلانات في زيارة واحدة: تسمع أسئلة الأهل وقلقهم، وتقيّم النمو والتطور بمنهج، وتفحص، وتراجع الحاد والمزمن، وفي التوقيتات المحددة تطعّم وتعمل التحاليل وتدي النصيحة الوقائية، وتبني علاقة مع الأسرة هي نفسها أداة علاج."}, {"type": "teach", "kicker": "HISTORY", "title": "The first visit and the ones after it", "bullets": ["A comprehensive history at the initial visit; more focused history at later encounters", "The initial history must give the parent the chance to raise any questions or concerns", "Review all medications, prescription and over the counter", "Obtain old records where available: growth charts, immunisation records, screening results", "A detailed family history, maternal and paternal side", "A thorough social history: parents' education, relationships, religious beliefs, substance use, socioeconomic factors"], "ar": "أول زيارة تاريخ كامل، واللي بعدها تاريخ مركّز. ابدأ بفرصة للأهل إنهم يسألوا، وراجع كل الأدوية، وهات الملفات القديمة ومنحنيات النمو والتطعيمات، وخد تاريخ عائلي من الناحيتين، وتاريخ اجتماعي كامل: تعليم الأهل وعلاقاتهم ومعتقداتهم والتدخين والمخدرات والوضع الاقتصادي."}, {"type": "q", "id": 2, "kind": "check", "kicker": "QUICK CHECK", "title": "The history", "q": "Which part of the paediatric history does the book call critical, rather than merely useful?", "options": ["The birth history", "The social history", "The immunisation record", "The family history"], "answer": 1, "explain": "الكتاب بيوصف التاريخ الاجتماعي بأنه critical في طب الأطفال: تعليم الأهل وعلاقاتهم ومعتقداتهم وتعاطيهم للمواد والوضع الاجتماعي-الاقتصادي كلهم بيدوا صورة عن صحة الطفل وتطوره.", "answerText": "The social history"}, {"type": "stop", "n": 2, "of": 4, "title": "The Newborn Check", "sub": "Weight, skull, reflexes, hips, tests, vaccine and eye drops - with the numbers", "ar": "المحطة التانية: فحص المولود — الوزن والجمجمة والمنعكسات والورك والتحاليل والتطعيم وقطرة العين"}, {"type": "table", "kicker": "GROWTH NUMBERS", "title": "The numbers that get asked", "cols": ["Item", "Number"], "rows": [["Low birth weight", "Under 2,500 g"], ["Weight lost in the first week", "Up to 10% of birth weight"], ["Regains birth weight by", "2 weeks"], ["Weight gain, first month", "About 30 g per day"], ["Weight gain at 3 to 4 months", "Slows to about 20 g per day"], ["Posterior fontanelle", "Not palpable after 2 months"], ["Anterior fontanelle", "Closes between 10 and 24 months"], ["Premature infants", "Fontanelles close later"]], "ar": "الأرقام دي هي اللي بتتسأل: أقل من ٢٥٠٠ جرام low birth weight، وفقدان لحد ١٠٪ في أول أسبوع، واسترجاع الوزن في أسبوعين، وزيادة ٣٠ جرام يوميًا في الشهر الأول، وبتقل لـ ٢٠ جرام في ٣-٤ شهور. اليافوخ الخلفي مش بيتلمس بعد شهرين، والأمامي بيقفل بين ١٠ و٢٤ شهر، والخُدّج بيتأخروا."}, {"type": "teach", "kicker": "REFLEXES", "title": "What should disappear, and when", "bullets": ["Sucking: the baby sucks automatically on a nipple-like object", "Rooting: touch the cheek, the baby turns that way", "Moro: arms spread symmetrically when the baby is startled", "By 4 months the primitive reflexes (Moro, grasp) have gone or are going, as purposeful movement starts", "Babinski is the only primitive reflex that may persist in healthy children up to 2 years, though it can go by 12 months"], "ar": "المنعكسات البدائية: المص، والبحث (لمسة على الخد يلف ناحيتها)، ومورو (الدراعين بيتفتحوا مع الخوف). لحد ٤ شهور مورو والقبضة بيختفوا أو بيبدأوا يختفوا مع الحركة الإرادية. وبابينسكي هو الوحيد اللي ممكن يفضل لحد سنتين في طفل سليم، وممكن يختفي من ١٢ شهر."}, {"type": "teach", "kicker": "HIPS", "title": "Developmental dysplasia of the hip", "bullets": ["Examine the newborn and repeat at each periodic visit", "Look for length discrepancy, asymmetric thigh or buttock creases, limited abduction", "Perform the Ortolani test", "Selective ultrasound at 6 weeks to 6 months for high-risk infants: breech, family history, parental concern, clinical instability, lower-limb swaddling", "Radiography can be considered after 4 months in high-risk infants without findings, or any child with positive findings", "Orthopaedic referral for an unstable or dislocated hip: referral does not need prior imaging"], "ar": "افحص الورك في المولود وكرر في كل زيارة. دوّر على فرق طول، أو تجاعيد فخذ غير متماثلة، أو نقص تبعيد، واعمل Ortolani. السونار الانتقائي من ٦ أسابيع لـ ٦ شهور للحالات عالية الخطورة: مقعدي، أو تاريخ عائلي، أو قلق الأهل، أو عدم ثبات في الفحص، أو لف الساقين. الأشعة بعد ٤ شهور. والورك غير الثابت أو المخلوع تحويل عظام فورًا من غير أشعة."}, {"type": "table", "kicker": "SCREENING", "title": "Every newborn, and the ones with conditions", "cols": ["Item", "Who gets it"], "rows": [["Thyroid function test", "Every newborn (congenital hypothyroidism)"], ["Phenylketonuria (PKU)", "Every newborn"], ["ABO/Rh", "If not done in antenatal care"], ["Hepatitis B vaccine", "Every newborn"], ["Hepatitis B immunoglobulin", "Only if the mother is HBsAg positive"], ["Erythromycin 0.5% eye ointment", "Every newborn, against gonococcal ophthalmia neonatorum"], ["Hearing screen", "Every newborn, by ABR or evoked otoacoustic emission"], ["Red reflex", "Every newborn, by ophthalmoscopy"]], "ar": "لكل مولود: TFT و PKU و ABO/Rh لو ماعملوش في الحمل، وتطعيم الكبد الـ B، ومرهم إريثرومايسين ٠٫٥٪ للعين ضد ophthalmia neonatorum، وسمع بالـ ABR أو otoacoustic emission، والـ red reflex بالمنظار. والـ HBIG للحالات اللي أمهم HBsAg إيجابية بس."}, {"type": "q", "id": 3, "kind": "check", "kicker": "QUICK CHECK", "title": "The newborn", "q": "A newborn's mother is HBsAg negative. Which is correct?", "options": ["Give both the vaccine and HBIG", "Give the hepatitis B vaccine only", "Give HBIG only", "Defer vaccination until two months"], "answer": 1, "explain": "كل مولود بياخد تطعيم الكبد الـ B، لكن الـ immunoglobulin بيتاخد بس لو الأم HBsAg إيجابية. لو الأم سالبة، التطعيم لوحده كفاية.", "answerText": "Give the hepatitis B vaccine only"}, {"type": "stop", "n": 3, "of": 4, "title": "Development and Its Red Flags", "sub": "Four areas, the milestones that get asked, and when a delay is a red flag", "ar": "المحطة التالتة: التطور وعلاماته الحمراء"}, {"type": "teach", "kicker": "THE FOUR AREAS", "title": "What every well-child visit assesses", "bullets": ["Gross motor", "Fine motor and adaptive", "Language", "Social and personal skills", "Early recognition matters: early management improves cognition, educational achievement and later risk behaviour", "The assessment is an important part of each well-child visit, not an optional extra"], "ar": "أربع مجالات بتتقيّم في كل زيارة: الحركة الكبيرة، والحركة الدقيقة والتكيفية، واللغة، والمهارات الاجتماعية والشخصية. والاكتشاف المبكر مهم لأن التدخل المبكر بيحسّن الإدراك والتحصيل الدراسي والسلوك بعدين."}, {"type": "table", "kicker": "RED FLAGS", "title": "The list the exam likes", "cols": ["Red flag", "Meaning"], "rows": [["Loss of developmental skills", "At any age, always abnormal"], ["Parental concern about vision or following objects", "Take it seriously"], ["Persistently low tone or floppiness", "Abnormal"], ["No speech or effort to communicate", "By 18 months"], ["Asymmetry of movements", "Abnormal"], ["Persistent toe walking", "Abnormal"], ["Microcephaly or macrocephaly discordant with parents", "Abnormal"], ["Cannot sit unsupported", "By 12 months"], ["Cannot walk", "By 18 months in boys, 2 years in girls"], ["Cannot run", "By 2.5 years"], ["Cannot reach for objects", "By 6 months, corrected for prematurity"], ["Cannot point to demonstrate", "By 2 years"]], "ar": "الـ red flags: فقدان مهارة في أي سن، وقلق الأهل على النظر، ونقص التوتر المستمر، ومفيش كلام ولا محاولة تواصل لحد ١٨ شهر، وعدم تماثل الحركة، والمشي على الأطراف بشكل مستمر، وصغر أو كبر محيط الرأس مخالف للأهل، وعدم الجلوس من غير سند لحد ١٢ شهر، وعدم المشي لحد ١٨ شهر للولد وسنتين للبنت، وعدم الجري لحد ٢٫٥ سنة، وعدم مد الإيد للأشياء لحد ٦ شهور، وعدم التأشير لحد سنتين."}, {"type": "table", "kicker": "THREE CONDITIONS", "title": "ADHD, autism, speech: screen or not", "cols": ["Condition", "What the book says"], "rows": [["ADHD", "Do not screen routinely. Evaluate any child 4-18 with academic or behavioural problems and symptoms of inattention, hyperactivity or impulsiveness"], ["ADHD diagnosis", "DSM-IV criteria plus direct evidence from parents and classroom teachers, and assess coexisting disorders"], ["Autism", "Insufficient evidence to screen routinely. Respond to caregiver concerns; signs may show by 9 months"], ["Autism tool", "M-CHAT at 18 and 24 months"], ["Speech and language delay", "Insufficient evidence for or against brief formal screening up to age 5"], ["Speech, AAP advice", "Validated test at 9, 18, and 24 to 30 months"]], "ar": "مفيش فحص روتيني لـ ADHD ولا للأوتيزم. الـ ADHD بيتقيّم لما يكون في مشكلة دراسية أو سلوكية مع أعراض، والتشخيص DSM-IV وشهادة الأهل والمدرسين، وبتدور على أمراض مصاحبة. الأوتيزم بتسمع قلق الأهل والعلامات ممكن تبان من ٩ شهور، و M-CHAT في ١٨ و٢٤ شهر. وتأخر الكلام الدليل مش حاسم، والأكاديمية الأمريكية بتنصح باختبار معتمد في ٩ و١٨ و٢٤-٣٠ شهر."}, {"type": "q", "id": 4, "kind": "check", "kicker": "QUICK CHECK", "title": "Development", "q": "A boy cannot walk independently at 19 months. What is this?", "options": ["Normal variation, review at 2 years", "A red flag: boys should walk by 18 months", "A red flag only if he also cannot run", "A reason for immediate hip x-ray"], "answer": 1, "explain": "الولد لازم يمشي لحد ١٨ شهر، والبنت لحد سنتين. عند ١٩ شهر في ولد ده red flag بيستدعي تقييم، مش متابعة. الجري معيار تاني (٢٫٥ سنة) والأشعة مش الخطوة الأولى.", "answerText": "A red flag: boys should walk by 18 months"}, {"type": "stop", "n": 4, "of": 4, "title": "Charts, Senses, Supplements, Guidance", "sub": "Reading the curve, screening the eyes and ears, and what you tell the parents", "ar": "المحطة الرابعة: المنحنيات والحواس والمكملات والنصيحة الوقائية"}, {"type": "teach", "kicker": "GROWTH CHARTS", "title": "The chart is the best tool, and here is how to read it", "bullets": ["Use age- and sex-specific charts: length-for-age, weight-for-age, head circumference-for-age, weight-for-length, stature-for-age, BMI-for-age", "An infant doubles body weight by 6 months and triples it by 1 year", "Weight-for-height under the 5th percentile is the single best indicator of acute malnutrition", "In nutritional insufficiency, weight falls before length, so weight-for-height is low", "When linear growth falls first, or with the weight, think growth hormone deficiency", "BMI is the best clinical indicator of under- and overweight, and is used from age 2"], "ar": "المنحنى أحسن أداة، وبيتقري كده: الطفل بيضاعف وزنه في ٦ شهور وبيتلاته في سنة. الوزن بالنسبة للطول تحت المئين الخامس هو أحسن مؤشر لواحد لسوء التغذية الحاد. في سوء التغذية الوزن بيقل قبل الطول، وفي نقص هرمون النمو الطول بيقل الأول أو مع الوزن. والـ BMI أحسن مؤشر للنحافة والزيادة من سن سنتين."}, {"type": "teach", "kicker": "GROWTH OVER YEARS", "title": "The spurts and the stopping points", "bullets": ["Between 6 and 12 years: 3 to 6 growth spurts a year, each lasting about 8 weeks", "Brain growth slows in that period, and myelination is complete by about age 7", "Girls: peak growth velocity at about 11.5 years, growth stops at about 16", "Boys: peak at about 13.5 years, 2 to 3 years later than girls, and stops at about 18", "Children with a BMI of 25 or more are 5 times more likely to be overweight as adults"], "ar": "من ٦ لـ ١٢ سنة: من ٣ لـ ٦ طفرات نمو في السنة، كل واحدة حوالي ٨ أسابيع، ونمو المخ بيقل والميالين بيكتمل حوالي ٧ سنين. البنت ذروتها ١١٫٥ وبتقف عند ١٦، والولد ١٣٫٥ وبيقف عند ١٨. والطفل اللي BMI بتاعه ٢٥ أو أكتر احتمال يبقى زايد الوزن وهو كبير ٥ أضعاف."}, {"type": "table", "kicker": "EYES AND EARS", "title": "Screening the senses", "cols": ["Item", "Rule"], "rows": [["Newborn vision", "Red reflex by ophthalmoscopy, to exclude congenital cataract and retinoblastoma"], ["Focus on a face", "By 1 month"], ["Consistent symmetric eye movement", "By 6 months"], ["Occasional strabismus", "Normal until 3 months"], ["Strabismus after 3 months, or constant deviation", "Refer to paediatric ophthalmology as soon as detected"], ["Vision screening", "At 3 years, visual acuity plus cover/uncover test"], ["Amblyopia", "Monocular reduction from abnormal visual development; strabismus is the commonest cause"], ["Hearing", "Startle, blink and turning to sound are normal; refer at 3 years for audiometry"]], "ar": "العين: red reflex في المولود لاستبعاد الكتاراكت الخلقي والريتينوبلاستوما، وبيثبت نظره على الوش في شهر، وحركة عين متماثلة في ٦ شهور. الحول العرضي طبيعي لحد ٣ شهور، وبعد كده أو لو ثابت تحويل فورًا. فحص النظر في ٣ سنين بحدة الإبصار و cover/uncover. والعمبليوبيا نقص نظر في عين واحدة، وأشهر سبب ليها الحول. السمع: رد الفعل للصوت طبيعي، وتحويل في ٣ سنين لاختبار سمع."}, {"type": "table", "kicker": "SUPPLEMENTS", "title": "Iron, fluoride, vitamin D", "cols": ["Supplement", "Who and when"], "rows": [["Elemental iron", "Full-term exclusively breastfed infants, from 4 months until iron-containing foods"], ["Fluoride", "From 6 months if the water supply is deficient"], ["Vitamin D", "400 IU daily for exclusively breastfed or under 1 litre of formula, from the first days to 12 months"], ["Vitamin D allowance", "0 to 12 months: 400 IU (10 mcg); 1 to 13 years: 600 IU (15 mcg)"], ["Haemoglobin", "Universal screening at 12 months"]], "ar": "الحديد: من ٤ شهور لحد ما ياكل أكل فيه حديد، للطفل اللي بيرضع طبيعي بالكامل. الفلورايد من ٦ شهور لو المية ناقصة فلورايد. فيتامين د ٤٠٠ وحدة يوميًا من أول أيام لحد ١٢ شهر، والمسموح اليومي ٤٠٠ من ٠ لـ ١٢ شهر و٦٠٠ من سنة لـ ١٣ سنة. والهيموجلوبين لكل الأطفال في ١٢ شهر."}, {"type": "table", "kicker": "GUIDANCE", "title": "Anticipatory guidance, by the numbers", "cols": ["Topic", "The rule"], "rows": [["Activity", "At least 60 minutes a day"], ["Sun", "5 to 30 minutes between 10 AM and 3 PM, at least twice a week, without sunscreen"], ["Car seat", "Rear-facing until 2 years"], ["Hot water", "Water heater maximum 49 degrees C"], ["Choking", "Latex balloons, round objects and food under 3 years"], ["Screen time", "None under 18 months; 18-24 months only with a caregiver; 2-5 years max 1 hour a day"], ["Sleep", "On the back, firm mattress, first year, no blankets or soft objects"], ["Breastfeeding", "Exclusive to 6 months"], ["Juice", "Avoided under 1 year; only 100% juice for older children"], ["Dentist", "Referral from 12 months, then annually"]], "ar": "النصيحة الوقائية بالأرقام: ٦٠ دقيقة نشاط يوميًا، وشمس ٥-٣٠ دقيقة بين ١٠ و٣ مرتين أسبوعيًا من غير صن بلوك، وكرسي الطفل متجه لورا لحد سنتين، وسخان المية أقصى ٤٩ درجة، وخطر الشرقة تحت ٣ سنين (بالونات ومدور وأكل)، والشاشة ممنوعة تحت ١٨ شهر وحد أقصى ساعة لـ ٢-٥ سنين، والنوم على الضهر على مرتبة صلبة أول سنة من غير بطاطين، ورضاعة طبيعية بس لحد ٦ شهور، والعصير ممنوع تحت سنة، وطبيب أسنان من ١٢ شهر وبعدها سنويًا."}, {"type": "q", "id": 5, "kind": "check", "kicker": "QUICK CHECK", "title": "Guidance", "q": "A mother asks when her 2-year-old can face forward in the car. The answer is:", "options": ["From 1 year", "From 2 years", "From 3 years", "When he reaches 15 kg"], "answer": 1, "explain": "الكرسي المتجه لورا لحد سنتين. الرقم ده هو اللي الكتاب بيقوله، والأسئلة بتلعب على سنة بدل سنتين.", "answerText": "From 2 years"}, {"type": "ref", "kicker": "THE PITFALLS", "title": "Six ways this topic gets answered wrong", "bullets": ["Giving HBIG to every newborn, or forgetting the eye ointment", "Palpating for a posterior fontanelle after 2 months and calling it normal", "Ordering an x-ray before referring an unstable hip", "Screening routinely for ADHD or autism when the book says not to", "Reading a low weight-for-height as growth hormone deficiency instead of malnutrition", "Forgetting that juice is avoided under 1 year and screen time is zero under 18 months"], "ar": "ست أخطاء: HBIG لكل مولود أو نسيان مرهم العين، واليافوخ الخلفي بعد شهرين، وأشعة قبل تحويل الورك غير الثابت، وفحص روتيني لـ ADHD والأوتيزم، وقراءة وزن/طول منخفض كنقص هرمون نمو بدل سوء تغذية، ونسيان إن العصير ممنوع تحت سنة والشاشة صفر تحت ١٨ شهر. (+)"}, {"type": "hy", "kicker": "HIGH-YIELD", "title": "The lines that get asked", "bullets": ["Well-child visit: growth, development, examination, immunisation, screening, guidance, relationship", "Birth weight loss up to 10%, regained by 2 weeks; 30 g a day in the first month", "Anterior fontanelle closes 10 to 24 months; posterior not palpable after 2 months", "Babinski may persist to 2 years; Moro and grasp go by 4 months", "Walk by 18 months (boys), 2 years (girls); sit by 12 months; run by 2.5 years", "Weight-for-height under the 5th centile = acute malnutrition", "Vitamin D 400 IU to 12 months, then 600 IU"], "ar": "السطور دي بتتكرر: شغل الزيارة، وأرقام الوزن، واليافوخين، والمنعكسات، وحدود المشي والجلوس والجري، ووزن/طول تحت المئين الخامس، وفيتامين د ٤٠٠ ثم ٦٠٠. لو حفظتهم مع الـ red flags تبقى غطيت الموضوع."}, {"type": "case", "kicker": "ONE CASE", "title": "A four-month visit with three questions", "bullets": ["A mother brings her 4-month-old, exclusively breastfed, for a routine visit", "She asks: \"He still jumps with his arms when he hears a noise, is that normal?\"", "She asks: \"Do I need to give him anything besides milk?\"", "She asks: \"Can I start him on solids now, he seems hungry?\""], "ar": "عيانة جاية بطفلها ٤ شهور، بيرضع طبيعي بس، وعندها تلات أسئلة: لسه بيفتح دراعاته مع الصوت ده طبيعي؟ محتاج حاجة غير اللبن؟ وأقدر أبدأ أكل دلوقتي؟ جاوب التلاتة من الكتاب، وبعدها فكر إنت هتضيف إيه من نفسك في الزيارة دي."}, {"type": "q", "id": 6, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "The arm-spreading response to a sudden noise is normal at 4 months because:", "options": ["It is the Babinski reflex", "Moro persists and is expected to fade around this age as purposeful movement begins", "It is a sign of hearing loss", "It should have disappeared at 2 months"], "answer": 1, "explain": "ده مورو، وبيختفي أو يبدأ يختفي حوالي ٤ شهور مع بداية الحركة الإرادية. مش علامة مرض في السن ده، ومش بابينسكي (اللي في القدم وممكن يفضل لحد سنتين).", "answerText": "Moro persists and is expected to fade around this age as purposeful movement begins"}, {"type": "q", "id": 7, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "For an exclusively breastfed 4-month-old, the supplement to start now is:", "options": ["Vitamin D 400 IU, which he should already be on", "Elemental iron, from 4 months until iron-containing foods", "Fluoride drops", "Nothing at all"], "answer": 1, "explain": "الحديد من ٤ شهور للطفل اللي بيرضع طبيعي بالكامل لحد ما يبدأ أكل فيه حديد. فيتامين د كان لازم يبدأ من أول أيام الحياة، والفلورايد من ٦ شهور لو المية ناقصة.", "answerText": "Elemental iron, from 4 months until iron-containing foods"}, {"type": "q", "id": 8, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "She wants to start solids at 4 months. The correct advice is:", "options": ["Start now, hunger means he is ready", "Exclusive breastfeeding to 6 months; early solids raise fatty and sugary intake and atopic disease risk", "Start juice instead of solids", "Stop breastfeeding and switch to formula"], "answer": 1, "explain": "الرضاعة الطبيعية بس لحد ٦ شهور، والتبكير في الأكل الصلب مرتبط بأكل دهني وسكري أكتر وبخطر أمراض تحسسية، والفطام المبكر مع الأكل المبكر مرتبط بالسمنة. العصير ممنوع تحت سنة.", "answerText": "Exclusive breastfeeding to 6 months; early solids raise fatty and sugary intake and atopic disease risk"}, {"type": "q", "id": 9, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Which screening is done at 12 months for every child?", "options": ["Haemoglobin for anaemia", "Thyroid function", "Phenylketonuria", "Hearing by ABR"], "answer": 0, "explain": "الهيموجلوبين لكل الأطفال في ١٢ شهر. TFT و PKU بيتعملوا للمولود، والسمع بالـ ABR في الفترة الوليدية.", "answerText": "Haemoglobin for anaemia"}, {"type": "q", "id": 10, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Selective hip ultrasound is indicated for:", "options": ["Every newborn", "High-risk infants from 6 weeks to 6 months", "Any child with hip pain", "Only after 4 months"], "answer": 1, "explain": "السونار انتقائي للحالات عالية الخطورة من ٦ أسابيع لـ ٦ شهور: مقعدي، تاريخ عائلي، قلق الأهل، عدم ثبات في الفحص، أو لف الساقين. والأشعة بعد ٤ شهور.", "answerText": "High-risk infants from 6 weeks to 6 months"}, {"type": "q", "id": 11, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Weight-for-height under the 5th percentile points to:", "options": ["Growth hormone deficiency", "Acute malnutrition", "Normal variation", "Hypothyroidism"], "answer": 1, "explain": "وزن/طول تحت المئين الخامس أحسن مؤشر لواحد لسوء التغذية الحاد، وفي الحالة دي الوزن بيقل قبل الطول. في نقص هرمون النمو الطول هو اللي بيقل الأول.", "answerText": "Acute malnutrition"}, {"type": "q", "id": 12, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "The single best clinical indicator of under- and overweight from age 2 is:", "options": ["Weight for age", "Height for age", "BMI for age", "Head circumference"], "answer": 2, "explain": "الـ BMI هو أحسن مؤشر سريري للنحافة والزيادة من سن سنتين، والكتاب بيستخدمه في الفحص من سنتين وطالع.", "answerText": "BMI for age"}, {"type": "q", "id": 13, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Autism-specific screening with M-CHAT is recommended at:", "options": ["9 and 12 months", "12 and 18 months", "18 and 24 months", "Only if the parent asks"], "answer": 2, "explain": "الـ M-CHAT في ١٨ و٢٤ شهر. الكتاب بيقول إنه مفيش دليل كافي لفحص روتيني، بس بيسمع قلق الأهل وبيستخدم الأداة في التوقيتين دول.", "answerText": "18 and 24 months"}, {"type": "q", "id": 14, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "A 3-year-old with constant eye deviation should be:", "options": ["Observed until 5 years", "Referred to paediatric ophthalmology now", "Given glasses by the GP", "Screened again at school entry"], "answer": 1, "explain": "الحول العرضي طبيعي لحد ٣ شهور بس. بعد كده أو لو ثابت، التحويل فورًا لطب عيون الأطفال، لأن التدخل المبكر بيقلل العمبليوبيا.", "answerText": "Referred to paediatric ophthalmology now"}, {"type": "mindmap", "kicker": "One page  ·  the whole topic", "title": "Topic 6 as a single picture", "center": "TOPIC 6\nChild health maintenance", "branches": [{"label": "The visit", "leaves": ["questions and concerns", "growth and development", "exam, immunisation", "guidance, relationship"]}, {"label": "Newborn", "leaves": ["10% loss, back by 2 weeks", "30 g/day", "fontanelles", "reflexes", "hips, screening, vaccine"]}, {"label": "Development", "leaves": ["gross, fine, language, social", "red flags", "ADHD, autism, speech"]}, {"label": "Charts", "leaves": ["doubles 6m, triples 1y", "W/H <5th = malnutrition", "BMI from 2y"]}, {"label": "Guidance", "leaves": ["60 min activity", "screen time", "back to sleep", "vitamin D, iron", "car seat to 2y"], "color": "coral"}], "foot": "(+) marks an addition not in the book: the pitfalls list. Redraw this from memory the night before."}], "total": 140, "questions": 14, "label": "Child health", "canDo": ["تشرح إيه اللي بتعمله زيارة الطفل السليم وإزاي بتختلف عن زيارة المرض", "تدي أرقام المولود: فقدان الوزن، واسترجاعه، والزيادة اليومية، واليافوخين", "تفحص الورك في المولود وتقول إمتى تعمل سونار وإمتى تحوّل للعظام من غير أشعة", "تسمّي التحاليل اللي بتتعمل لكل مولود، وتفرّق بين التطعيم والـ immunoglobulin", "تعدّ الـ red flags في التطور، وتعرف إمتى الطفل محتاج تقييم مش متابعة", "تقرأ منحنى النمو وتقول إيه اللي بيحصل الأول في سوء التغذية وإيه اللي في نقص هرمون النمو", "تدي النصيحة الوقائية بالأرقام: النوم، والشاشة، والحديد، وفيتامين د، والفلورايد، والكرسي"]};
+
+var KEY = 'fam551-topic6-v1';
+var state = {pos:0, ans:{}};
+var N = DATA.cards.length;
+var END = N; // the end screen is one past the last card
+
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){ var s = JSON.parse(raw); if(s && typeof s.pos === 'number'){ state.pos = Math.min(s.pos, END); state.ans = s.ans || {}; } }
+  }catch(e){}
+  var h = (location.hash || '').replace('#','');
+  var m = h.match(/c=(\d+)/);
+  if(m){ state.pos = Math.max(0, Math.min(END, parseInt(m[1],10)-1)); }
+  var p = h.match(/pick=(\d+)/);
+  if(p && state.pos < N){ var c = DATA.cards[state.pos]; if(c.type==='q'){ state.ans[c.id] = parseInt(p[1],10); } }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+function score(){
+  var n = 0;
+  DATA.cards.forEach(function(c){ if(c.type==='q' && state.ans[c.id] === c.answer) n++; });
+  return n*10;
+}
+function answered(){
+  var n = 0;
+  DATA.cards.forEach(function(c){ if(c.type==='q' && typeof state.ans[c.id] === 'number') n++; });
+  return n;
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function arBlock(t){ return t ? '<div class="ar">'+esc(t)+'</div>' : ''; }
+
+function list(items, cls){
+  return '<ul class="'+(cls||'pt')+'">'+items.map(function(b){ return '<li>'+esc(b)+'</li>'; }).join('')+'</ul>';
+}
+
+function cardHTML(c){
+  var k = c.kicker ? '<p class="kicker">'+esc(c.kicker)+'</p>' : '';
+  switch(c.type){
+    case 'intro':
+      return '<div class="card">'+
+        '<p class="kicker">'+esc(c.kicker)+'</p>'+
+        '<h1>'+esc(c.title)+'</h1>'+
+        '<p class="lead">'+esc(c.sub)+'</p>'+
+        arBlock(c.ar)+
+        '<p class="note">'+esc(c.meta)+'</p>'+
+        '</div>'+
+        '<div class="card">'+
+        '<p class="kicker">How it runs</p>'+
+        '<h2>'+esc(c.stopsTitle)+'</h2>'+
+        list(c.stops)+
+        '<div class="ar">'+esc(c.stopsAr)+'</div>'+
+        '<p class="hint">'+esc(c.hint)+'</p>'+
+        '</div>';
+
+    case 'stop':
+      return '<div class="card stop">'+
+        '<div class="num">'+c.n+'</div>'+
+        '<p class="kicker">Stop '+c.n+' of '+c.of+'</p>'+
+        '<h1>'+esc(c.title)+'</h1>'+
+        '<p class="sub">'+esc(c.sub)+'</p>'+
+        (c.ar ? '<div class="ar" style="background:rgba(255,255,255,.09);color:#E4E9F4">'+esc(c.ar)+'</div>' : '')+
+        '</div>';
+    case 'teach':
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'case':
+      return '<div class="card case">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'ref':
+      return '<div class="card ref">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'hy':
+      return '<div class="card hy">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'table':
+      var head = '<tr>'+c.cols.map(function(h){ return '<th>'+esc(h)+'</th>'; }).join('')+'</tr>';
+      var body = c.rows.map(function(r){ return '<tr>'+r.map(function(x){ return '<td>'+esc(x)+'</td>'; }).join('')+'</tr>'; }).join('');
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2><div class="tbl"><table><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'+arBlock(c.ar)+'</div>';
+    case 'mnemonic':
+      var rows = c.items.map(function(it){
+        return '<div class="mrow"><span class="chip">'+esc(it.chip)+'</span><span class="mtxt">'+esc(it.text)+'</span></div>';
+      }).join('');
+      return '<div class="card mn">'+k+'<h2>'+esc(c.title)+'</h2>'+rows+arBlock(c.ar)+'</div>';
+    case 'mindmap':
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2><div class="mm" id="mm"></div>'+
+             (c.foot ? '<p class="note">'+esc(c.foot)+'</p>' : '')+'</div>';
+    case 'q':
+      return questionHTML(c);
+    case 'end':
+      return endHTML();
+  }
+  return '';
+}
+
+function questionHTML(c){
+  var picked = state.ans[c.id];
+  var has = typeof picked === 'number';
+  var opts = c.options.map(function(o,i){
+    var cls = 'opt';
+    if(has){
+      if(i === c.answer) cls += ' right';
+      else if(i === picked) cls += ' wrong';
+      else cls += ' dim';
+    }
+    return '<button type="button" class="'+cls+'" data-i="'+i+'"'+(has?' disabled':'')+'>'+
+      '<span class="ltr">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span></button>';
+  }).join('');
+  var fb = '';
+  if(has){
+    var ok = picked === c.answer;
+    fb = '<div class="fb '+(ok?'good':'bad')+'">'+
+      '<span class="tag">'+(ok?'Right · +10 points':'Not this one · the answer is '+'ABCD'[c.answer])+'</span>'+
+      (ok ? esc(c.answerText) : '<b>'+esc(c.answerText)+'</b>')+
+      '<div class="why">'+esc(c.explain)+'</div></div>';
+  }
+  return '<div class="card">'+
+    '<p class="kicker">'+esc(c.kicker)+'</p>'+
+    '<h2>'+esc(c.title)+'</h2>'+
+    '<p style="font-size:18.5px;line-height:1.5;margin-bottom:16px">'+esc(c.q)+'</p>'+
+    opts+fb+
+    (has?'':'<p class="hint">Tap one answer. You cannot change it after, so decide first.</p>')+
+    '</div>';
+}
+
+function endHTML(){
+  var pts = score();
+  var q = answered();
+  var msg;
+  if(pts === DATA.total) msg = 'كل الأسئلة صح. الموضوع ده خلص فعلاً، مش شبه خلص.';
+  else if(pts >= DATA.total*0.8) msg = 'قوي جدًا. راجع الأسئلة اللي غلطت فيها مرة واحدة وكفاية.';
+  else if(pts >= DATA.total*0.5) msg = 'نص الطريق. أعِد الجزء اللي جبت فيه الغلط، وبعدها ارجع للأسئلة.';
+  else msg = 'لسه محتاج لفة تانية على الموضوع. ابدأ من الأول، وهتلاقي الأسئلة سهلة بعدها.';
+  var can = '';
+  if(DATA.canDo && DATA.canDo.length){
+    can = '<div class="cando">'+
+      '<p class="kicker">قبل ما تقفل</p>'+
+      '<p class="cando-lead">لو الموضوع قعد في دماغك، تقدر تعمل دول من غير ما تبص:</p>'+
+      '<ul>'+DATA.canDo.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
+      '</div>';
+  }
+  return '<div class="card end">'+
+    '<p class="kicker">'+esc(DATA.label)+' done</p>'+
+    '<div class="big-score">'+pts+'<small> / '+DATA.total+'</small></div>'+
+    '<p class="msg">'+esc(msg)+'</p>'+
+    '<p class="note">جاوبت '+q+' من '+DATA.questions+' · '+pts/10+' صح · '+(DATA.questions-q)+' لسه</p>'+
+    can+
+    '<button class="restart" type="button" id="restart">أعد الموضوع من الأول</button>'+
+    '</div>';
+}
+
+function render(){
+  var app = document.getElementById('app');
+  var c = state.pos < N ? DATA.cards[state.pos] : {type:'end'};
+  app.innerHTML = cardHTML(c);
+  // header
+  var total = END + 1;
+  document.getElementById('bar').style.width = Math.round(((state.pos+1)/total)*100) + '%';
+  document.getElementById('pos').textContent = (state.pos+1) + ' / ' + total;
+  var part = DATA.label;
+  for(var j=0;j<=Math.min(state.pos,N-1);j++){
+    var cc = DATA.cards[j];
+    if(cc.type === 'stop') part = 'Stop ' + cc.n + ' of ' + cc.of;
+  }
+  document.getElementById('part').textContent = part;
+  document.getElementById('score').textContent = score() + ' / ' + DATA.total;
+  document.getElementById('prev').disabled = state.pos === 0;
+  var nx = document.getElementById('next');
+  nx.textContent = state.pos === END-1 ? 'النتيجة' : 'التالي';
+  nx.style.display = state.pos >= END ? 'none' : 'block';
+  document.getElementById('prev').style.flex = state.pos >= END ? '1' : '0 0 32%';
+  window.scrollTo(0,0);
+  if(c.type === 'mindmap') drawMindmap(c);
+}
+
+/* ---- mind map: centre node, spine, curved branches ---- */
+function drawMindmap(c){
+  var host = document.getElementById('mm');
+  if(!host) return;
+  var lines = String(c.center).split('\n');
+  var tag = lines.length > 1 ? lines[0] : '';
+  var name = lines.length > 1 ? lines.slice(1).join(' ') : lines[0];
+  var html = '<div class="mmc"><b>'+esc(tag)+'</b><span>'+esc(name)+'</span></div>';
+  html += '<div class="mml">' + c.branches.map(function(b){
+    var hot = b.color === 'coral' ? ' hot' : '';
+    var inner = b.leaves.length > 1
+      ? '<ul>' + b.leaves.map(function(l){ return '<li>'+esc(l)+'</li>'; }).join('') + '</ul>'
+      : '<p class="one">'+esc(b.leaves[0])+'</p>';
+    return '<div class="br'+hot+'"><h4>'+esc(b.label)+'</h4>'+inner+'</div>';
+  }).join('') + '</div>';
+  html += '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>';
+  host.innerHTML = html;
+  requestAnimationFrame(function(){ paint(host); });
+}
+function paint(host){
+  var svg = host.querySelector('svg');
+  if(!svg) return;
+  var box = host.getBoundingClientRect();
+  var node = host.querySelector('.mmc');
+  var brs = [].slice.call(host.querySelectorAll('.br'));
+  if(!node || !brs.length) return;
+  var nb = node.getBoundingClientRect();
+  var sx = 18; // spine x
+  var top = nb.bottom - box.top - 6;
+  var last = brs[brs.length-1].getBoundingClientRect();
+  var bottom = last.top - box.top + 22;
+  svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+  svg.setAttribute('width', box.width); svg.setAttribute('height', box.height);
+  var d = 'M ' + sx + ' ' + top + ' L ' + sx + ' ' + bottom;
+  brs.forEach(function(b){
+    var r = b.getBoundingClientRect();
+    var y = r.top - box.top + 20;
+    var x = r.left - box.left;
+    d += ' M ' + sx + ' ' + y + ' L ' + (x - 10) + ' ' + y + ' Q ' + x + ' ' + y + ' ' + x + ' ' + y;
+  });
+  svg.innerHTML = '<path d="'+d+'" fill="none" stroke="#2C3E6B" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>';
+}
+
+/* ---- navigation ---- */
+function go(n){
+  state.pos = Math.max(0, Math.min(END, n));
+  save();
+  if(history.replaceState){ history.replaceState(null,'','#c='+(state.pos+1)); }
+  render();
+}
+document.getElementById('next').addEventListener('click', function(){ go(state.pos+1); });
+document.getElementById('prev').addEventListener('click', function(){ go(state.pos-1); });
+
+document.getElementById('app').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.opt') : null;
+  if(b && !b.disabled){
+    var c = DATA.cards[state.pos];
+    if(c && c.type === 'q' && typeof state.ans[c.id] !== 'number'){
+      state.ans[c.id] = parseInt(b.getAttribute('data-i'),10);
+      save(); render();
+      var fb = document.querySelector('.fb');
+      if(fb && fb.scrollIntoView){ fb.scrollIntoView({behavior:'smooth', block:'center'}); }
+      return;
+    }
+  }
+  if(e.target && e.target.id === 'restart'){
+    state = {pos:0, ans:{}};
+    save(); go(0);
+  }
+});
+
+/* swipe */
+var tx=0, ty=0, tracking=false;
+document.addEventListener('touchstart', function(e){
+  if(e.touches.length!==1) return;
+  tx = e.touches[0].clientX; ty = e.touches[0].clientY; tracking = true;
+}, {passive:true});
+document.addEventListener('touchend', function(e){
+  if(!tracking) return; tracking = false;
+  var t = e.changedTouches[0];
+  var dx = t.clientX - tx, dy = t.clientY - ty;
+  if(Math.abs(dx) > 70 && Math.abs(dy) < 50){ go(state.pos + (dx < 0 ? 1 : -1)); }
+}, {passive:true});
+
+window.addEventListener('resize', function(){
+  var c = state.pos < N ? DATA.cards[state.pos] : null;
+  if(c && c.type === 'mindmap'){ var h = document.getElementById('mm'); if(h) paint(h); }
+});
+
+load();
+render();
+</script>
+</body>
+</html>
