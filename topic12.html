@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF5EC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>FAM 551 · Topic 12 · Common geriatric problems</title>
+<style>
+:root{
+  --paper:#FAF5EC; --card:#FFFFFF; --line:#EADFCB; --ink:#23252C; --muted:#6D6A63;
+  --navy:#2C3E6B; --navy-2:#E9ECF5; --amber:#B0601B; --amber-2:#FBEEDC;
+  --ok:#2E6B4C; --ok-2:#EAF4EE; --bad:#A5311F; --bad-2:#FBEAE6;
+  --ar-bg:#F4EDE1; --ar-ink:#3E3C36;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font:17px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 116px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,245,236,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:10px 16px 8px}
+.hin{max-width:720px;margin:0 auto}
+.topline{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ttl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.score{font-size:13.5px;font-weight:800;color:var(--amber);background:var(--amber-2);
+  border-radius:99px;padding:3px 11px;white-space:nowrap}
+.bar{height:6px;background:#E7DCC8;border-radius:99px;margin:9px 0 6px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--navy);border-radius:99px;transition:width .35s ease}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:.02em}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px 22px;
+  margin:16px 0;box-shadow:0 1px 2px rgba(35,37,44,.045)}
+.kicker{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);font-weight:800;margin:0 0 6px}
+h1{font-size:25px;line-height:1.24;margin:2px 0 10px;color:var(--navy);letter-spacing:-.01em}
+h2{font-size:20px;line-height:1.3;margin:2px 0 14px;color:var(--navy);letter-spacing:-.005em}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:#3B3D45}
+ul.pt{list-style:none;padding:0;margin:0}
+ul.pt li{position:relative;padding-left:22px;margin:0 0 13px;font-size:17.5px;line-height:1.55}
+ul.pt li:before{content:"•";position:absolute;left:3px;top:-1px;color:var(--navy);font-weight:800}
+ul.pt li:last-child{margin-bottom:0}
+.ar{direction:rtl;text-align:right;background:var(--ar-bg);border-radius:14px;padding:13px 15px;
+  margin-top:16px;font-size:16.5px;line-height:1.8;color:var(--ar-ink)}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+
+/* stop divider */
+.card.stop{background:var(--navy);border-color:var(--navy);color:#fff;min-height:44vh;
+  display:flex;flex-direction:column;justify-content:center}
+.card.stop .kicker{color:#F2C79B}
+.card.stop h1{color:#fff;font-size:27px}
+.card.stop .sub{color:#D7DEEC;font-size:17px;margin:0}
+.card.stop .num{font-size:44px;font-weight:800;color:#4E649B;line-height:1;margin-bottom:2px}
+
+/* table */
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:100%}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 11px;font-size:13px;
+  letter-spacing:.04em;text-transform:uppercase;font-weight:700;vertical-align:top}
+td{padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#FBF7F0}
+td:first-child{font-weight:700;color:var(--navy);white-space:normal}
+
+/* mnemonic */
+.card.mn{background:var(--amber-2);border-color:#EFD6B2}
+.card.mn .kicker{color:var(--amber)}
+.mrow{display:flex;align-items:flex-start;gap:13px;margin-bottom:12px}
+.mrow:last-of-type{margin-bottom:0}
+.chip{flex:0 0 auto;min-width:40px;height:40px;padding:0 8px;display:flex;align-items:center;justify-content:center;
+  background:var(--amber);color:#fff;border-radius:11px;font-weight:800;font-size:17px;letter-spacing:.02em}
+.mtxt{font-size:17px;line-height:1.45;padding-top:6px}
+.card.mn .ar{background:#F6E4CB}
+
+/* mind map */
+.mm{position:relative;margin-top:4px}
+.mm svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.mmc{background:var(--navy);color:#fff;border-radius:16px;padding:13px 16px;text-align:left;
+  margin:0 0 18px;position:relative;z-index:2}
+.mmc b{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#A9B8D8;margin-bottom:3px}
+.mmc span{font-size:16px;font-weight:800;line-height:1.3}
+.br{position:relative;background:#fff;border:1px solid var(--line);border-left:3px solid var(--navy);
+  border-radius:12px;padding:11px 13px;margin:0 0 12px 44px}
+.br.hot{border-left-color:var(--amber);background:#FDF6EC}
+.br h4{margin:0 0 6px;font-size:15.5px;color:var(--navy);line-height:1.3}
+.br.hot h4{color:var(--amber)}
+.br ul{list-style:none;padding:0;margin:0}
+.br li{font-size:14.5px;line-height:1.42;color:#3C3E46;padding-left:13px;position:relative;margin-bottom:5px}
+.br li:last-child{margin-bottom:0}
+.br li:before{content:"·";position:absolute;left:2px;color:var(--amber);font-weight:800}
+.br .one{font-size:14.5px;color:#3C3E46;margin:0}
+
+/* question */
+.opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;background:#fff;
+  border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;font:inherit;font-size:16.5px;
+  color:var(--ink);margin-bottom:10px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:last-of-type{margin-bottom:0}
+.opt .ltr{font-weight:800;color:var(--navy);flex:0 0 auto}
+.opt.right{border-color:var(--ok);background:var(--ok-2)}
+.opt.right .ltr{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-2)}
+.opt.wrong .ltr{color:var(--bad)}
+.opt.dim{opacity:.55}
+.fb{margin-top:14px;border-radius:14px;padding:13px 15px;font-size:16px;line-height:1.6}
+.fb.good{background:var(--ok-2);border:1px solid #C8E2D3}
+.fb.bad{background:var(--bad-2);border:1px solid #EFC9C0}
+.fb .tag{display:block;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.fb.good .tag{color:var(--ok)} .fb.bad .tag{color:var(--bad)}
+.fb .why{direction:rtl;text-align:right;margin-top:9px;color:var(--ar-ink);line-height:1.75}
+.hint{font-size:14px;color:var(--muted);margin:14px 0 0}
+
+/* referral block */
+.card.ref{background:var(--navy-2);border-color:#D3DAEA}
+.card.ref .kicker{color:var(--navy)}
+.card.ref ul.pt li:before{content:"→";color:var(--navy)}
+.card.ref .ar{background:#DFE5F1}
+
+/* high-yield */
+.card.hy{background:#FDF3E3;border-color:#F0DBB6}
+.card.hy .kicker{color:var(--amber)}
+.card.hy ul.pt li:before{content:"★";color:var(--amber);font-size:14px}
+
+/* case */
+.card.case{background:#fff;border-left:3px solid var(--amber)}
+
+/* end screen */
+.card.end{text-align:center;padding:26px 18px 28px}
+.big-score{font-size:52px;font-weight:800;color:var(--navy);line-height:1;letter-spacing:-.02em}
+.big-score small{font-size:20px;color:var(--muted);font-weight:700}
+.end .msg{margin:14px 0 4px;font-size:17px;color:#3B3D45}
+.cando{margin-top:20px;border-top:1px solid #E7DCC8;padding-top:16px;direction:rtl;text-align:right}
+.cando .kicker{text-align:right}
+.cando-lead{font-size:15px;color:var(--muted);margin:0 0 12px;line-height:1.5}
+.cando ul{list-style:none;margin:0;padding:0}
+.cando li{position:relative;padding:0 20px 0 0;margin:0 0 10px;font-size:16px;line-height:1.62;color:#3B3D45}
+.cando li:before{content:"\2713";position:absolute;right:0;top:0;color:var(--amber);font-weight:800}
+.restart{margin-top:18px;width:100%;background:var(--navy);color:#fff;border:none;border-radius:14px;
+  padding:15px;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(250,245,236,.96);
+  backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.nin{max-width:720px;margin:0 auto;display:flex;gap:10px}
+nav button{font:inherit;font-weight:800;border-radius:14px;padding:14px;cursor:pointer;border:1.5px solid transparent}
+#prev{flex:0 0 32%;background:#fff;border-color:var(--line);color:var(--navy)}
+#next{flex:1;background:var(--navy);color:#fff}
+#prev:disabled{opacity:.4}
+nav button:active{transform:translateY(1px)}
+
+@media print{
+  header,nav{display:none}
+  body{background:#fff}
+  .wrap{padding:0}
+  .card{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <div class="topline"><span class="ttl" id="htitle">FAM 551 · Topic 12</span><span class="score" id="score">0 / 160</span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="meta"><span id="pos">1 / 1</span><span id="part">Geriatric problems</span></div>
+  </div>
+</header>
+<div class="wrap"><main id="app"></main></div>
+<nav><div class="nin">
+  <button id="prev" type="button">السابق</button>
+  <button id="next" type="button">التالي</button>
+</div></nav>
+
+<script>
+const DATA = {"cards": [{"type": "intro", "kicker": "Family medicine · topic 12", "title": "Topic 12: Common Geriatric Problems", "sub": "Falls, osteoporosis, too many tablets, a failing memory, an acute confusion, and a night that will not come", "ar": "مشاكل المسن الشائعة: السقوط، وهشاشة العظام، وأدوية كتير، وذاكرة بتفوت، ولبس مفاجئ، وليل ما بياتش", "meta": "Book pages 62 to 73. 16 questions, 160 points. Paper: 10 January.", "stops": ["Stop 1 · Falls: the risk factors, the assessment, and the home you have to change", "Stop 2 · Osteoporosis: the T-score, FRAX, and the drugs with their rules", "Stop 3 · Polypharmacy: more than five, and the five steps that fix it", "Stop 4 · Dementia: the definition, the workup, and the drugs that help a little", "Stop 5 · Delirium and insomnia: the two that look like dementia and are not", "Then the exam lines, one case, and sixteen questions you score yourself"], "hint": "The first question comes before any teaching on purpose: answer it, and if you get it wrong the Arabic why will tell you what this whole topic is for. Every question after it is the same shape. Your place and your score are kept on this device.", "stopsTitle": "Five stops, then the exam", "stopsAr": "خمس محطات: السقوط، وهشاشة العظام، وتعدد الأدوية، والخرف، واللبس والأرق. وبعدهم السطور الامتحانية، وكيس، وستاشر سؤال بدرجات."}, {"type": "q", "id": 1, "kind": "check", "kicker": "BEFORE WE START", "title": "The same fall, three patients", "q": "Three 80-year-olds fall. One has postural hypotension and takes a sedative, one has a T-score of -3, one is confused since yesterday. What do the three falls have in common?", "options": ["Nothing: they are three separate diseases", "Each is a multifactorial event, so the workup is the same list and the cause decides the treatment", "All three need a walking frame", "All three need a sedative at night"], "answer": 1, "explain": "السقوط حدث متعدد العوامل، فالأسئلة هي نفسها في التلاتة: تاريخ السقوط، والأدوية، والوضع الانتصابي، والنظر، والمشي، والإدراك. وبعدها السبب هو اللي بيحدد العلاج: تعديل الدوا، أو علاج الهشاشة، أو البحث عن سبب اللبس. السؤال بيفتح الموضوع كله.", "answerText": "Each is a multifactorial event, so the workup is the same list and the cause decides the treatment"}, {"type": "stop", "n": 1, "of": 5, "title": "Falls", "sub": "Who falls, what you ask, and the seven things you change in the house", "ar": "المحطة الأولى: السقوط — مين بيقع، وتسأل عن إيه، والسبع حاجات اللي بتتغير في البيت"}, {"type": "table", "kicker": "RISK FACTORS", "title": "What makes an old person fall", "cols": ["Group", "Items"], "rows": [["Patient", "Increasing age, recent falls, weakness, gait or balance problems"], ["Senses", "Visual or sensory deficits, including neuropathy"], ["Circulation", "Orthostasis"], ["Other conditions", "Incontinence, dementia, reduced functional status"], ["Medications", "Polypharmacy, and drugs that raise fall risk: antipsychotics, antidepressants, benzodiazepines, loop diuretics"]], "ar": "عوامل الخطر: السن، والسقوط الحديث، والضعف، ومشاكل المشي والتوازن. والحواس: نقص النظر أو الإحساس بما فيه الاعتلال العصبي. وهبوط الضغط الانتصابي. والسلس والخرف وتراجع الوظيفة. والأدوية: تعدد الأدوية، ومضادات الذهان ومضادات الاكتئاب والبنزوديازيبينات ومدرات العروة. الأربع دول بيتسألوا كقائمة."}, {"type": "teach", "kicker": "THE FIRST THREE QUESTIONS", "title": "When to move from asking to assessing", "bullets": ["Ask about a recent fall", "Ask about more than 2 falls in the previous 12 months", "Ask about difficulty with walking or balance", "If any of the three is positive, a multifactorial fall assessment should be done"], "ar": "تلات أسئلة: وقعة حديثة، أو أكتر من وقعتين في الـ ١٢ شهر اللي فاتوا، أو صعوبة في المشي أو التوازن. أي واحدة إيجابية يبقى تقييم سقوط متعدد العوامل. السؤال بيسأل عن التلاتة مع بعض."}, {"type": "teach", "kicker": "THE FALL HISTORY", "title": "Six things to pin down about the fall itself", "bullets": ["Nature of the fall and its precipitants, with the risk factors assessed", "Circumstances: place, time, and the activity being performed", "Complications: injury, head trauma, time down on the floor", "Associated symptoms, such as syncope", "Mechanical triggers: poor footwear, use or absence of eyeglasses, assistive device", "Environmental triggers: rugs, lighting, cluttered floors, stairs"], "ar": "ست حاجات في تاريخ الوقعة: طبيعتها والمحفزات، والظروف (المكان والوقت والنشاط)، والمضاعفات (إصابة، رضح رأس، مدة البقاء على الأرض)، والأعراض المصاحبة زي الإغماء، والمحفزات الميكانيكية (حذاء سيئ، نضارة أو من غيرها، أداة مساعدة)، والمحفزات البيئية (سجاد، إضاءة، أرضية مزدحمة، سلالم). \"مدة البقاء على الأرض\" هي اللي بتتنسى وهي اللي بتحدد الخطورة."}, {"type": "teach", "kicker": "EXAMINATION", "title": "What you examine, and why each one", "bullets": ["Assess for orthostatic hypotension", "Notice footwear, and whether an assistive device is present or absent", "Visual acuity and visual fields", "Arrhythmias and valvular disease", "Mental status, strength, sensation for neuropathy, gait, balance and coordination", "Timed up and go test", "Then order investigations according to the history and examination"], "ar": "الفحص: هبوط الضغط الانتصابي، والحذاء والأداة المساعدة، وحدة الإبصار والمجالات البصرية، واضطراب النظم وأمراض الصمامات، والحالة الذهنية والقوة والإحساس للاعتلال العصبي والمشية والتوازن والتوافق، واختبار Timed Up and Go. وبعدها التحاليل حسب التاريخ والفحص، مش روشتة ثابتة."}, {"type": "table", "kicker": "HOME SAFETY", "title": "Seven changes in the house", "cols": ["Change", "Why"], "rows": [["Avoid throw rugs", "They slide and catch the foot"], ["Eliminate slippery surfaces, avoid clutter", "The commonest trip and slip hazards"], ["Shoes with rubber soles", "Grip without slipping"], ["Adequate lighting", "So the floor is seen before it is stepped on"], ["Fix unstable chairs and tables", "A chair that moves is a fall waiting"], ["Extension cords close to the wall, never across walkways", "A cord across a path is a trip wire"], ["Grab bars along the wall next to the toilet", "The bathroom is where the floor is wet and the movement is fast"]], "ar": "سبع تغييرات: شيل السجاد المتحرك، وشيل الأسطح الزلقة والفوضى، وحذاء بنعل مطاطي، وإضاءة كافية، وثبّت الكراسي والترابيزات غير الثابتة، وخلي الأسلاك جانب الحائط مش في الممر، ومسكات على الحائط جنب التواليت. الحمام هو أخطر مكان لأن الأرض بتتبل والحركة سريعة."}, {"type": "teach", "kicker": "THE PROGRAM", "title": "Exercise: the dose, and the named programme", "bullets": ["Recommended for all patients over 65 with an increased risk of falling", "Balance, gait and strength training", "At least 12 weeks of it", "Sessions of 30 to 90 minutes, 1 to 3 times a week", "The OTAGO exercise programme is the named example"], "ar": "التمرين موصى بيه لكل واحد فوق ٦٥ سنة بخطر سقوط متزايد: توازن ومشية وتقوية، لمدة ١٢ أسبوع على الأقل، جلسات ٣٠-٩٠ دقيقة، من مرة لتلات مرات في الأسبوع. والبرنامج المسمّى في الكتاب هو OTAGO. الأرقام دي بتتسأل."}, {"type": "teach", "kicker": "MANAGEMENT", "title": "The four moves, in order", "bullets": ["Ensuring home safety", "An exercise programme", "Treatment of osteoporosis", "For patients at increased risk: treatment varies by the cause, and may include an assistive device such as a walker or cane, replacing a high-risk medication, or ophthalmology referral"], "ar": "أربع حركات: أمان البيت، وبرنامج تمرين، وعلاج هشاشة العظام، وللمرضى عاليي الخطر علاج حسب السبب: أداة مساعدة زي ووكر أو عصا، أو تغيير دواء عالي الخطر، أو تحويل لطبيب عيون. لاحظ إن العلاج بيتغير بالسبب، مفيش وصفة واحدة."}, {"type": "q", "id": 2, "kind": "check", "kicker": "QUICK CHECK", "title": "Fall risk medication", "q": "Which group of medicines is listed as raising fall risk in the elderly?", "options": ["Beta blockers and statins", "Antipsychotics, antidepressants, benzodiazepines and loop diuretics", "Antibiotics", "Inhaled steroids"], "answer": 1, "explain": "القائمة في الكتاب: مضادات الذهان، ومضادات الاكتئاب، والبنزوديازيبينات، ومدرات العروة. والمدرات بتجيب هبوط ضغط انتصابي وتبول ليلي، والبنزوديازيبينات بتأثر على التوازن. حاصرات بيتا والستاتين مش في القائمة.", "answerText": "Antipsychotics, antidepressants, benzodiazepines and loop diuretics"}, {"type": "stop", "n": 2, "of": 5, "title": "Osteoporosis", "sub": "A silent disease with a number, a risk tool, and drugs with rules", "ar": "المحطة التانية: هشاشة العظام — مرض صامت له رقم وأداة خطر وأدوية لها قواعد"}, {"type": "teach", "kicker": "THE DEFINITION", "title": "What osteoporosis is, and why screening carries it", "bullets": ["A chronic, progressive disease of low bone mass, deterioration of bone microarchitecture, and bone fragility, with increased fracture risk", "It can be prevented, diagnosed and treated", "Screening plays a critical role because the disease is clinically silent until a fall happens", "Primary osteoporosis comes with advanced age; secondary comes from medications, endocrinopathy and systemic disease", "A fragility fracture is one caused by low-trauma activity that would not have happened without weak bone, and it is usually pathognomonic", "Major osteoporotic fractures affect the hip, spine, proximal humerus or forearm"], "ar": "الهشاشة مرض مزمن متقدم: كتلة عظم قليلة، وتدهور في البنية الدقيقة، وهشاشة عظم، وزيادة خطر الكسر. وقابل للوقاية والتشخيص والعلاج، والفحص مهم لأن المرض صامت لحد ما يحصل السقوط. والأولي مع تقدم السن، والثانوي من أدوية واعتلال غدد وأمراض جهازية. والكسر الهش هو كسر من رضح خفيف ما كانش يحصل بدون ضعف العظم، وهو شبه مميز للمرض. والكسور الكبرى في الفخذ والعمود الفقري وعضد الكتف والساعد."}, {"type": "table", "kicker": "THE T-SCORE", "title": "The WHO numbers", "cols": ["Category", "T-score"], "rows": [["Normal", "-1 or higher"], ["Osteopenia", "Between -1 and -2.5"], ["Osteoporosis", "-2.5 or lower, for postmenopausal women and people 50 and over"]], "ar": "التصنيف: طبيعي -١ أو أعلى، وهشاشة عظمية بين -١ و -٢٫٥، وهشاشة كاملة -٢٫٥ أو أقل للنساء بعد انقطاع الطمث ومن هم ٥٠ سنة أو أكتر. الرقم -٢٫٥ هو اللي بيتسأل، والشرط العمري بيتنسى."}, {"type": "teach", "kicker": "SCREENING", "title": "Who gets a DEXA, and how often", "bullets": ["USPSTF recommends bone mineral density testing with dual-energy x-ray absorptiometry for women 65 and older", "And for women younger than 65 who are at risk of fracture", "DEXA is used both to diagnose and to monitor progress on treatment", "There is no firm evidence for how often to repeat it", "The USPSTF recommends waiting at least 2 years between DEXAs to assess change adequately"], "ar": "التوصية: كثافة معادن العظم بـ DEXA للنساء من ٦٥ سنة، وللنساء الأصغر اللي عندهن خطر كسر. والـ DEXA بتشخص وتتابع العلاج. مفيش دليل قوي على تكرارها كل قد إيه، لكن USPSTF بتوصي بفاصل سنتين على الأقل بين فحصين عشان يتقاس التغير."}, {"type": "table", "kicker": "RISK FACTORS", "title": "Who loses bone", "cols": ["Group", "Items"], "rows": [["Fixed", "Increasing age, female gender, heredity and race: a parent with hip fracture, White or Asian race"], ["Modifiable", "Low weight, inactive lifestyle, tobacco use, low calcium intake"], ["Secondary causes", "Metastatic lesions, multiple myeloma, immobilisation, weight loss, renal or hepatic failure, intestinal malabsorption, renal calcium loss, excess cortisol, parathormone or thyroxine"], ["Hormonal", "Gonadal hormone deficiency: gonadal failure, surgical or natural menopause, oligomenorrhoea with fewer than 4 periods a year"], ["Bone-thinning drugs", "Glucocorticoids, anticonvulsants, antineoplastics, heparin, and drugs that lower gonadal hormones"]], "ar": "عوامل الخطر: ثابتة (السن، والأنثى، والوراثة والعرق: أب أو أم بكسر فخذ، والعرق الأبيض أو الآسيوي)، وقابلة للتعديل (وزن قليل، حياة خاملة، تبغ، كالسيوم قليل)، وأسباب ثانوية (نقائل، ميلوما، عدم حركة، فقد وزن، فشل كلوي أو كبدي، سوء امتصاص، فقد كالسيوم كلوي، زيادة كورتيزول أو هرمون جار درقية أو ثيروكسين)، وهرمونية (نقص هرمونات الغدد التناسلية، وسن يأس جراحي أو طبيعي، وقلة الطمث أقل من ٤ مرات في السنة)، وأدوية رقيقة للعظم (كورتيزون، مضادات صرع، مضادات أورام، هيبارين، وأدوية بتقلل الهرمونات التناسلية)."}, {"type": "teach", "kicker": "HOW IT SHOWS", "title": "What you find on examination and in the lab", "bullets": ["Usually found by a screening bone density and fracture risk calculation, or after a typical fracture with minimal trauma", "Examination: kyphosis, height loss of more than 5 to 7 cm, and a BMI below 20", "About 60% of women with spinal compression fractures are unaware of them", "Basic labs: CBC, electrolytes, creatinine, 25-OH vitamin D, TSH, liver function, phosphate and calcium are normal", "Alkaline phosphatase may be temporarily elevated after a fracture", "If unexplained: urinary calcium, normally 50 to 250 mg a day, and parathyroid hormone"], "ar": "المرض بيتكشف بفحص كثافة العظم وحساب الخطر، أو بعد كسر نموذجي من رضح بسيط. والفحص: حداب، ونقص طول أكتر من ٥-٧ سم، و BMI أقل من ٢٠. و٦٠٪ من النساء عندهم كسور انضغاطية في العمود الفقري مش عارفين بيها. والتحاليل الأساسية طبيعية (صورة دم، أملاح، كرياتينين، فيتامين د، TSH، كبد، فوسفات، كالسيوم)، وأحيانًا الفوسفاتاز القلوي بيرتفع مؤقتًا بعد الكسر. ولو مفيش تفسير: كالسيوم البول (طبيعي ٥٠-٢٥٠ مجم يوميًا) وهرمون جار الدرقية."}, {"type": "teach", "kicker": "FRAX", "title": "The fracture risk tool, and the differential", "bullets": ["All patients are assessed for risk factors; if present, FRAX and a DEXA scan are done", "FRAX estimates the 10-year risk of hip fracture and of major osteoporotic fracture", "The differential: metastatic lesions, multiple myeloma, osteomalacia, infections such as Pott disease, pathologic fractures from Paget disease, and bone tumours", "Alcoholism should always be considered, particularly in young people or middle-aged men, and it causes more fractures than bone density would predict"], "ar": "كل مريض بيتقيّم لعوامل الخطر، ولو موجودة يبقى FRAX و DEXA. والـ FRAX بيقدّر خطر ١٠ سنين لكسر الفخذ والكسر الهش الكبير. والتشخيص الفارقي: نقائل، وميلوما، وتلين عظم، وعدوى زي مرض بوت، وكسور مرضية من داء باجيت، وأورام عظم. والإدمان لازم يتفكر دائمًا خصوصًا في الشباب والرجال متوسطي العمر، لأنه بيعمل كسور أكتر مما تتوقعه كثافة العظم."}, {"type": "table", "kicker": "NON-DRUG", "title": "What everyone with low bone mass gets", "cols": ["Measure", "Detail"], "rows": [["Who", "All patients with low BMD or a fragility fracture"], ["Diet", "Balanced, rich in vitamin D, calcium, protein, vegetables and fruit"], ["Calcium", "1,200 mg a day for postmenopausal women; supplements if diet cannot reach it"], ["Vitamin D", "1,000 IU a day"], ["Exercise", "Weight-bearing: walking, running, dancing, aerobics, sports, weight lifting; 30 to 60 minutes, 4 to 6 times a week"], ["Habits", "Smoking cessation, and discouraging unnecessary weight loss"], ["Falls", "Fall prevention in those at increased risk"]], "ar": "غير الدوائي لكل مريض عنده كثافة عظم قليلة أو كسر هش: أكل متوازن غني بفيتامين د وكالسيوم وبروتين وخضار وفاكهة، وكالسيوم ١٢٠٠ مجم يوميًا للنساء بعد انقطاع الطمث (ومكملات لو الأكل مش كافي)، وفيتامين د ١٠٠٠ وحدة يوميًا، وتمرين تحميل وزني ٣٠-٦٠ دقيقة ٤-٦ مرات أسبوعيًا، ووقف التدخين، وعدم تشجيع فقد وزن غير لازم، ومنع السقوط للعاليي الخطر."}, {"type": "teach", "kicker": "DRUGS", "title": "When to treat, and the first-line rule", "bullets": ["Indicated in all patients with osteoporosis, including a history of fragility fracture", "Also in osteopenia with a 10-year hip fracture risk of 3% or more, or a 10-year major osteoporotic fracture risk of 20% or more by FRAX", "Oral bisphosphonates are first-line: they reduce hip and vertebral fractures", "They are taken only with water, then wait at least 30 minutes before reclining or taking other medication or food", "Denosumab is considered if the patient has chronic kidney disease or cannot tolerate bisphosphonates", "Hormone replacement therapy with oestrogen, with or without a progestin, prevents postmenopausal bone loss"], "ar": "العلاج الدوائي لكل مريض هشاشة بما فيهم اللي عنده كسر هش، وكمان في الهشاشة العظمية لو خطر كسر الفخذ ١٠ سنين ٣٪ أو أكتر أو خطر الكسر الكبير ٢٠٪ أو أكتر بـ FRAX. والبيسفوسفونات الفموية خط أول وبتقلل كسور الفخذ والفقرة، وبتاخد بمية بس، وبعدها ٣٠ دقيقة على الأقل قبل ما يستلقي أو ياخد دوا أو أكل تاني. والدنوسوماب لو عنده فشل كلوي مزمن أو مش بيتحمل البيسفوسفونات. والعلاج الهرموني بالإستروجين مع أو بدون بروجستين بيمنع فقد العظم بعد انقطاع الطمث."}, {"type": "q", "id": 3, "kind": "check", "kicker": "QUICK CHECK", "title": "T-score", "q": "A 68-year-old woman has a T-score of -2.1. What is this, and what does it mean?", "options": ["Osteoporosis, start a bisphosphonate today", "Osteopenia, and treatment depends on her FRAX risk", "Normal", "She needs a repeat DEXA in 6 months"], "answer": 1, "explain": "-٢٫١ بين -١ و -٢٫٥ يعني osteopenia، مش هشاشة. والعلاج الدوائي في الهشاشة العظمية بيتقرر بأرقام FRAX: خطر كسر فخذ ٣٪ أو أكتر، أو كسر كبير ٢٠٪ أو أكتر. مش كل osteopenia بتاخد دوا.", "answerText": "Osteopenia, and treatment depends on her FRAX risk"}, {"type": "q", "id": 4, "kind": "check", "kicker": "QUICK CHECK", "title": "Bisphosphonate instructions", "q": "Which instruction is right for an oral bisphosphonate?", "options": ["Take with breakfast", "Take with water only, and wait at least 30 minutes before lying down or taking other medication or food", "Take at bedtime", "Take with calcium and milk"], "answer": 1, "explain": "البيسفوسفونات الفموية بمية بس، وبعدها ٣٠ دقيقة على الأقل قبل الاستلقاء أو دوا أو أكل تاني. ده مش تفصيلة صغيرة: الاستلقاء بعدها بيزود خطر التهاب المريء، والكالسيوم واللبن بيمنعوا الامتصاص.", "answerText": "Take with water only, and wait at least 30 minutes before lying down or taking other medication or food"}, {"type": "stop", "n": 3, "of": 5, "title": "Polypharmacy", "sub": "The number that defines it, and the five steps that take it apart", "ar": "المحطة التالتة: تعدد الأدوية — الرقم اللي بيحدده، والخطوات الخمس اللي بتفككه"}, {"type": "teach", "kicker": "THE DEFINITION", "title": "More than five, and why it is not a detail", "bullets": ["Polypharmacy is taking more than five medications", "It is an independent risk factor for both delirium and falls", "Complications: adverse drug reactions, drug interactions, reduced adherence, more hospitalisation, higher cost", "Also more cognitive impairment, falls, urinary incontinence and delirium", "And reduced function and quality of life, with higher mortality"], "ar": "تعدد الأدوية هو أخذ أكتر من خمس أدوية، وهو عامل خطر مستقل للبس (delirium) والسقوط. والمضاعفات: أحداث دوائية ضارة وتفاعلات دوائية ونقص الالتزام وزيادة التنويم والتكلفة، وكمان ضعف إدراكي وسقوط وسلس بولي وdelirium، ونقص في الوظيفة وجودة الحياة وزيادة الوفاة. الرقم خمسة هو اللي بيتسأل."}, {"type": "table", "kicker": "WHY IT HAPPENS", "title": "Patient reasons and physician reasons", "cols": ["From the patient", "From the physician"], "rows": [["Multiple comorbidities", "Presuming patients expect a prescription, and ignoring non-pharmacological options"], ["Multiple physicians", "Prescribing without sufficient assessment"], ["Reluctant to discontinue medications", "Unclear instructions"], ["Self-medication", "No regular review of the medication list"], ["Underreporting of medicines or of symptoms that may be drug-induced", "Treating a side effect with another drug, and lack of knowledge of geriatric pharmacology"]], "ar": "من المريض: أمراض مصاحبة كتير، وأطباء كتير، ورفض وقف الأدوية، وتناول ذاتي، وتقليل الإبلاغ عن الأدوية أو عن أعراض ممكن تكون من الدوا. ومن الطبيب: افتراض إن المريض عايز روشتة وتجاهل غير الدوائي، ووصف بدون تقييم كافي، وتعليمات غير واضحة، ومفيش مراجعة منتظمة لقائمة الأدوية، وعلاج العرض الجانبي بدوا تاني، ونقص المعرفة بدوائيات المسنين. الجدول ده سؤال مقارنة."}, {"type": "teach", "kicker": "THE FIVE STEPS", "title": "Appropriate prescribing in the elderly", "bullets": ["Step 1: define the patient's problem, the diagnosis", "Step 2: specify the therapeutic objective", "Step 3: verify the suitability of treatment, covering efficacy, side effects, drug interactions, contraindications, function and quality of life, and barriers to adherence", "Step 4: give information, instructions and warnings: the effect and why and when, the side effects and what to do, how long, and when to stop", "Step 5: use the available tools, such as the Beers criteria, to identify potentially harmful medications in older adults"], "ar": "الخطوات الخمس: عرّف المشكلة (التشخيص)، وحدد الهدف العلاجي، وتأكد من ملاءمة العلاج (الفاعلية والأعراض الجانبية والتفاعلات والموانع والوظيفة وجودة الحياة وعوائق الالتزام)، وادّي معلومات وتعليمات وتحذيرات (التأثير وليه وإمتى، والأعراض الجانبية وإيه تعمل، والمدة، وإمتى توقف)، واستخدم الأدوات المتاحة زي معايير Beers لتحديد الأدوية الخطرة في المسنين."}, {"type": "q", "id": 5, "kind": "check", "kicker": "QUICK CHECK", "title": "Polypharmacy", "q": "Which is the correct definition of polypharmacy in this book?", "options": ["Taking more than two medications", "Taking more than five medications", "Taking any medication without a prescription", "Taking medications more than twice a day"], "answer": 1, "explain": "التعريف: أكتر من خمس أدوية، وهو عامل خطر مستقل للبس والسقوط. مش اتنين، ومش مرتبط بعدد الجرعات في اليوم، ومش عن الأدوية بدون وصفة بس.", "answerText": "Taking more than five medications"}, {"type": "stop", "n": 4, "of": 5, "title": "Dementia", "sub": "An umbrella term, a DSM-5 rule, and a workup that looks for what can be reversed", "ar": "المحطة الرابعة: الخرف — مصطلح شامل، وقاعدة DSM-5، وتقييم بيدور على اللي ينفع يتعالج"}, {"type": "teach", "kicker": "THE DEFINITION", "title": "What dementia is, and what it is not", "bullets": ["An umbrella term for several diseases affecting memory, other cognitive abilities and behaviour", "They interfere significantly with the person's ability to maintain activities of daily living", "Age is the strongest known risk factor, but dementia is not a normal part of ageing", "More than 55 million people worldwide are living with dementia", "In Egypt, prevalence among adults 50 and older ranges from 2.01% to 5.07%", "Types: Alzheimer disease, vascular dementia, frontotemporal dementia, Lewy body dementia, and mixed dementia"], "ar": "الخرف مصطلح شامل لعدة أمراض بتأثر على الذاكرة والقدرات المعرفية والسلوك، وبتتدخل بشكل كبير في قدرة الشخص على أنشطة حياته اليومية. والسن أقوى عامل خطر معروف، لكن الخرف مش جزء طبيعي من السن. وأكتر من ٥٥ مليون في العالم، وفي مصر من ٢٪ لـ ٥٪ في من هم ٥٠ سنة أو أكتر. والأنواع: ألزهايمر، والوعائي، والجبهي-الصدغي، وأجسام ليوي، والمختلط."}, {"type": "teach", "kicker": "RISK FACTORS", "title": "Who gets it", "bullets": ["Older age, the greatest risk factor", "Family history of dementia", "Personal history of cardiovascular disease, cerebrovascular disease, diabetes, or midlife obesity", "Use of anticholinergic medications", "Apolipoprotein E4 genotype", "Lower education level"], "ar": "عوامل الخطر: السن وهو الأكبر، والتاريخ العائلي، وتاريخ شخصي لمرض قلبي أو وعائي دماغي أو سكري أو سمنة في منتصف العمر، واستخدام الأدوية المضادة للكولين، وطراز Apolipoprotein E4، ومستوى تعليم أقل."}, {"type": "ref", "kicker": "DSM-5", "title": "Major neurocognitive disorder: what the criteria require", "bullets": ["Significant cognitive decline in at least one domain: complex attention, executive function, language, learning and memory, perceptual-motor, or social cognition", "The decline must be based on both subjective and objective findings", "It must interfere with instrumental activities of daily living", "All three parts are needed: a domain, both kinds of evidence, and the IADL interference"], "ar": "المعايير: تراجع معرفي مهم في دومين واحد على الأقل (الانتباه المعقد، أو الوظائف التنفيذية، أو اللغة، أو التعلم والذاكرة، أو الحسي-الحركي، أو الإدراك الاجتماعي)، وبناء على نتائج ذاتية وموضوعية مع بعض، وبيتدخل في أنشطة الحياة اليومية الآلية IADL. التلاتة لازمين مع بعض."}, {"type": "teach", "kicker": "THE HISTORY", "title": "What the history must contain", "bullets": ["The input of a reliable informant: family members, close friends, caregivers", "Onset, course and duration of symptoms, and rapid onset over weeks to months should prompt a specialty referral", "Instrumental activities of daily living, which are usually affected in early dementia", "Basic activities of daily living, which are usually affected later", "Medication history, especially drugs that affect cognition", "Evaluation for cardiac risk factors"], "ar": "التاريخ لازم يشمل: مصدر معلومات موثوق من الأهل أو الأصدقاء أو مقدمي الرعاية، وبداية الأعراض ومسارها ومدتها (والبداية السريعة في أسابيع-شهور تحويل لتخصص)، و IADL وهي اللي بتتأثر بدري، و ADL وهي اللي بتتأثر متأخر، وتاريخ الأدوية خصوصًا اللي بتأثر على الإدراك، وتقييم عوامل خطر القلب."}, {"type": "teach", "kicker": "EXAMINATION", "title": "The physical exam is usually normal, which is the point", "bullets": ["Physical findings are usually normal in dementia", "They still help identify potentially reversible causes of cognitive decline", "The reversible list: hypothyroidism, vitamin deficiencies, depression, neurosyphilis, intracranial tumours, and normal-pressure hydrocephalus", "That list is the reason the workup is worth doing at all"], "ar": "الفحص الجسدي عادة طبيعي في الخرف، لكنه بيساعد في تحديد أسباب قابلة للعلاج: قصور الغدة الدرقية، ونقص الفيتامينات، والاكتئاب، والزهري العصبي، وأورام داخل القحف، واستسقاء الدماغ ضغطي المنشأ. القائمة دي هي سبب إن التقييم يستحق."}, {"type": "teach", "kicker": "THE TESTS", "title": "Mini-Cog first, then the longer ones", "bullets": ["Mini-Cog takes about three minutes and has minimal to no language or education bias", "The patient repeats three unrelated words, draws a clock, then recalls the three words", "Mini-Mental State Examination has a nomogram setting cut-offs by age and education", "The Montreal Cognitive Assessment has excellent sensitivity for mild neurocognitive disorder", "Brief tests have limited sensitivity and specificity, particularly in people with high intelligence and education", "So if the brief tests are normal but impairment is still strongly suspected, refer for neuropsychiatric evaluation"], "ar": "الـ Mini-Cog بياخد ٣ دقايق وتقريبًا مفيش تحيز لغوي أو تعليمي: تلات كلمات غير مرتبطة، ورسم ساعة، واستدعاء الكلمات. والـ MMSE له nomogram بيحدد القطع حسب السن والتعليم. والـ MOCA حساسيته ممتازة للضعف المعرفي البسيط. والاختبارات القصيرة حساسيتها ونوعيتها محدودة خصوصًا في عاليي الذكاء والتعليم، فلو طبيعية والشك قوي يبقى تحويل لتقييم نفسي-عصبي."}, {"type": "teach", "kicker": "THE WORKUP", "title": "Labs, imaging, and one rule about depression", "bullets": ["Standard labs: anaemia, hypothyroidism, vitamin B12 deficiency, diabetes, and liver and kidney disease", "Other testing based on history or examination", "Routine structural neuroimaging is recommended by the American Academy of Neurology", "MRI without contrast is preferred, to exclude stroke, subdural haematoma, normal-pressure hydrocephalus, or a treatable mass", "Screen for depression with the Geriatric Depression Scale, and when depression and dementia coexist, treat the depression first"], "ar": "التحاليل: أنيميا، وقصور درقية، ونقص B12، وسكري، وأمراض كبد وكلى. وغيرها حسب التاريخ والفحص. والتصوير البنيوي الروتيني موصى بيه من الأكاديمية الأمريكية للأعصاب، والرنين بدون صبغة هو المفضل لاستبعاد الجلطة والنزيف تحت الجافية والاستسقاء ضغطي المنشأ والكتل القابلة للعلاج. وافحص الاكتئاب بـ GDS، ولو الاكتئاب والخرف مع بعض ابدأ بعلاج الاكتئاب."}, {"type": "teach", "kicker": "MANAGEMENT", "title": "What helps, and what it does not", "bullets": ["Lifestyle to optimise cognitive function: sleep, an anti-inflammatory diet, adequate exercise, treating hearing and vision loss, minimising stress, and keeping blood sugar, cholesterol and blood pressure normal", "Supportive care, memory training, exercise programmes, and mental and social stimulation for symptom control", "FDA-approved drugs to improve cognitive function: cholinesterase inhibitors and memantine", "Cholinesterase inhibitors: donepezil, galantamine, rivastigmine", "Counsel patients and families about the disease and its consequences, and coach caregivers in the skills that help"], "ar": "نمط حياة لتحسين الإدراك: نوم كويس، وأكل مضاد للالتهاب، وتمرين كافي، وعلاج نقص السمع والنظر، وتقليل التوتر، والحفاظ على سكر وكوليسترول وضغط طبيعي. ودعم ورعاية وتدريب ذاكرة وبرامج تمرين وتنشيط ذهني واجتماعي للسيطرة على الأعراض. والأدوية المعتمدة من FDA: مثبطات الكولينستريز (دونيبيزيل وجالانتامين وريفاستيجمين) والميمانتين. والأهل بيتوعّوا وبيتدرّبوا على التعامل."}, {"type": "stop", "n": 5, "of": 5, "title": "Delirium and Insomnia", "sub": "The confusion that comes in days, and the night that stopped coming", "ar": "المحطة الخامسة: اللبس والأرق — لبس بييجي في أيام، وليل بطل ييجي"}, {"type": "teach", "kicker": "DELIRIUM", "title": "The first step is the clock", "bullets": ["Determining the acuity of the change in mental status is the essential first step", "Medications and alcohol use are reviewed in detail", "The Confusion Assessment Method is the standard screening tool", "Delirium is a clinical diagnosis, and the tests investigate the cause"], "ar": "أول خطوة في اللبس هي تحديد سرعة التغير في الحالة الذهنية: delirium بييجي في ساعات لأيام، والخرف في شهور لسنين. وتراجع الأدوية والكحول بتفصيل. وأداة الفحص المعيارية هي CAM. واللبس تشخيص سريري، والتحاليل بتدور على السبب."}, {"type": "ref", "kicker": "CAM", "title": "The four features, and the rule that makes it positive", "bullets": ["1. Acute change in mental status with a fluctuating course", "2. Inattention: reduced ability to sustain attention and follow conversations", "3. Disorganised thinking: problems with memory, orientation or language", "4. Altered level of consciousness: hypervigilance, drowsiness, or stupor", "The rule: features 1 and 2 must both be present, plus either 3 or 4"], "ar": "أربع سمات: تغير حاد في الحالة الذهنية بمسار متقلب، ونقص الانتباه، وتفكير غير منظم، ومستوى وعي متغير. والقاعدة: ١ و٢ لازم يكونوا موجودين، مع ٣ أو ٤. يعني الانتباه والتغير الحاد هما العمود، والباقي بيكمل."}, {"type": "table", "kicker": "CAUSES", "title": "What causes delirium, and what to order", "cols": ["Item", "Detail"], "rows": [["The most common", "Infections, and think PUS: pneumonia, urinary, skin"], ["Second", "Medications, including long-standing ones"], ["Third", "Dehydration and electrolyte abnormalities"], ["A reasonable workup", "CBC, electrolytes, urea, creatinine, glucose, calcium, magnesium, liver function, TSH, chest x-ray, urinalysis, ECG, blood cultures"], ["Prevention", "Primary prevention by targeting risk factors is probably the most effective strategy; proactive geriatric consultation before surgery such as hip fracture repair"], ["Treatment", "Find and treat the cause while maintaining safety and preventing complications; no drug is FDA approved for delirium"]], "ar": "الأسباب: العدوى هي الأشهر وفكر PUS (رئة وبول وجلد)، وبعدها الأدوية حتى القديمة منها، وبعدها الجفاف واضطراب الأملاح. والتقييم المعقول: صورة دم وأملاح ويوريا وكرياتينين وجلوكوز وكالسيوم وماغنيسيوم ووظائف كبد و TSH وأشعة صدر وتحليل بول ورسم قلب ومزارع دم. والوقاية الأولية باستهداف عوامل الخطر هي أنجع استراتيجية، مع استشارة جيرية استباقية قبل جراحات زي كسر الفخذ. والعلاج: عالج السبب مع الحفاظ على السلامة، ومفيش دوا معتمد من FDA للبس."}, {"type": "q", "id": 6, "kind": "check", "kicker": "QUICK CHECK", "title": "Delirium against dementia", "q": "A 78-year-old becomes confused over two days, cannot follow a conversation, and is drowsy at times. What is this?", "options": ["Dementia, refer for MMSE", "Delirium: acute onset with fluctuating course plus inattention meets CAM", "Depression", "Normal ageing"], "answer": 1, "explain": "بداية في يومين مع نقص انتباه ونعاس = delirium حسب CAM (١ و٢ موجودين مع ٤). الخرف بييجي في شهور-سنين، والانتباه بيتأثر بدري في اللبس ومتأخر في الخرف. وأول حاجة تدور على السبب: عدوى أو دوا أو جفاف.", "answerText": "Delirium: acute onset with fluctuating course plus inattention meets CAM"}, {"type": "teach", "kicker": "INSOMNIA", "title": "What changes with age, and what to rule out first", "bullets": ["With age, less sleep is needed, about one hour less than young adults", "The circadian rhythm is less marked, and sleep is more fragmented with greater difficulty falling asleep", "About 25% of elderly people have chronic insomnia, and rates are higher with psychiatric and medical conditions", "First look for and treat the causes: pain at night, nocturnal urinary frequency, comorbidities such as orthopnoea, reflux or Parkinson disease", "Depression and anxiety are very common, and an antidepressant improves sleep much better than a hypnotic", "Drugs that can cause insomnia: corticosteroids, omeprazole, phenytoin, amiodarone, sulfasalazine, atorvastatin, ramipril, and psychiatric drugs"], "ar": "مع السن النوم المطلوب بيقل حوالي ساعة عن الشباب، وإيقاع الساعة الحيوية بيبقى أقل وضوحًا، والنوم بيتقطع وصعب يبدأ. و٢٥٪ من المسنين عندهم أرق مزمن، والنسبة أعلى مع الأمراض النفسية والجسدية. أول حاجة تدور على السبب وتعالجه: وجع بالليل، وتبول ليلي، وأمراض مصاحبة زي ضيق النفس بالاستلقاء أو الارتجاع أو باركنسون. والاكتئاب والقلق شائعين جدًا، ومضاد الاكتئاب بيحسن النوم أكتر بكتير من المنوم. والأدوية اللي بتسبب أرق: كورتيزون، وأوميبرازول، وفينيتوين، وأميودارون، وسولفاسالازين، وأتورفاستاتين، وراميبريل، وأدوية نفسية."}, {"type": "teach", "kicker": "SLEEP HYGIENE", "title": "Six things before any tablet", "bullets": ["Reduce or stop daytime napping", "Avoid caffeine and heavy meals", "Use a bedtime routine", "Ensure a dark, quiet and comfortable environment", "Try warm milky drinks", "Manage expectations: older people will rarely sleep as much or as well as younger people"], "ar": "ست حاجات قبل أي دوا: قلل أو وقف القيلولة النهارية، وابعد عن الكافيين والوجبات الثقيلة، واستخدم روتين قبل النوم، وخلي المكان مظلم وهادي ومريح، وجرب مشروب لبن دافي، واضبط التوقعات لأن المسن نادرًا ما ينام قد الشباب أو بجودتهم. النقطة الأخيرة دي بتريح المريض أكتر من أي حبة."}, {"type": "ref", "kicker": "THE PITFALLS", "title": "Eight ways this topic gets answered wrong", "bullets": ["Treating a fall as bad luck instead of a multifactorial event with a cause", "Skipping the orthostatic blood pressure and the medication list in a fall workup", "Calling a T-score of -2.1 osteoporosis", "Giving a bisphosphonate with breakfast", "Counting five medications as polypharmacy", "Diagnosing dementia in a patient who became confused over two days", "Calling delirium positive when the patient is inattentive but the change is not acute", "Reaching for a hypnotic before treating the pain, the nocturia and the depression"], "ar": "تمان غلطات: تعتبر الوقعة حظ وحش بدل حدث متعدد العوامل له سبب. أو تسيب الضغط الانتصابي وقائمة الأدوية في تقييم السقوط. أو تسمي T-score -٢٫١ هشاشة. أو تدي بيسفوسفونات مع الفطار. أو تعد خمس أدوية polypharmacy (التعريف أكتر من خمسة). أو تشخص خرف في مريض اتلخبط في يومين. أو تحسب CAM إيجابي بمجرد نقص انتباه من غير تغير حاد. أو تبدأ منوم قبل ما تعالج الوجع والتبول الليلي والاكتئاب."}, {"type": "hy", "kicker": "HIGH-YIELD", "title": "The lines that get asked", "bullets": ["Falls: more than 2 in 12 months or any balance difficulty triggers a multifactorial assessment", "Fall-risk drugs: antipsychotics, antidepressants, benzodiazepines, loop diuretics", "Exercise for falls: balance, gait and strength, 12 weeks, 30 to 90 minutes, 1 to 3 times a week, OTAGO", "T-score: -1 normal, -1 to -2.5 osteopenia, -2.5 or lower osteoporosis at 50 and over", "DEXA: women 65 and older, and younger women at risk; at least 2 years between scans", "Treat: osteoporosis or fragility fracture; osteopenia with FRAX hip 3% or major 20%", "Polypharmacy: more than 5 medications; Beers criteria for harmful drugs", "Dementia: DSM-5 needs a domain, subjective and objective findings, and IADL interference; MRI without contrast", "Delirium: CAM needs 1 and 2 plus 3 or 4; think PUS; no FDA-approved drug", "Insomnia: treat the cause first, an antidepressant beats a hypnotic in depression"], "ar": "السطور اللي بتتسأل: السقوط — أكتر من وقعتين في ١٢ شهر أو أي صعوبة توازن يبقى تقييم متعدد العوامل. والأدوية اللي بتزود الخطر: مضادات الذهان والاكتئاب والبنزوديازيبينات ومدرات العروة. والتمرين: توازن ومشية وتقوية ١٢ أسبوع، ٣٠-٩٠ دقيقة، ١-٣ مرات أسبوعيًا، OTAGO. و T-score: -١ طبيعي، ومن -١ لـ -٢٫٥ هشاشة عظمية، و-٢٫٥ أو أقل هشاشة كاملة من ٥٠ سنة. والـ DEXA للنساء من ٦٥ والأصغر عاليات الخطر، وبفاصل سنتين على الأقل. والعلاج: هشاشة أو كسر هش، أو هشاشة عظمية بخطر فخذ ٣٪ أو كبير ٢٠٪. والـ polypharmacy أكتر من ٥ أدوية، و Beers للأدوية الضارة. والخرف: DSM-5 عايز دومين ونتائج ذاتية وموضوعية وتأثر IADL، ورنين بدون صبغة. واللبس: CAM عايز ١ و٢ مع ٣ أو ٤، وفكر PUS، ومفيش دوا معتمد. والأرق: عالج السبب الأول، ومضاد الاكتئاب أحسن من المنوم في الاكتئاب."}, {"type": "case", "kicker": "ONE CASE", "title": "An 82-year-old brought by his daughter", "bullets": ["Two falls in the last three months, both in the bathroom; he says he is fine", "Takes eight medications including a benzodiazepine at night, a loop diuretic and two painkillers", "Blood pressure lying 140/80, standing 110/65; timed up and go 18 seconds", "T-score -2.8 at the hip; he is drowsy in the afternoon and his daughter says he has been \"not himself\" for two days"], "ar": "مسن ٨٢ سنة جابته بنته: وقعتين في تلات شهور، الاتنين في الحمام، وبيقول إنه كويس. بياخد ٨ أدوية منها بنزوديازيبين بالليل ومدر عروة ومسكنين. الضغط مستلقي ١٤٠/٨٠ وواقف ١١٠/٦٥، والـ timed up and go ١٨ ثانية. و T-score في الفخذ -٢٫٨، وهو نعسان بعد الضهر وبنته بتقول إنه \"مش هو\" من يومين."}, {"type": "q", "id": 7, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "His blood pressure readings mean:", "options": ["Normal for his age", "Orthostatic hypotension, a fall risk factor that has to be addressed", "He needs more antihypertensives", "A measurement error"], "answer": 1, "explain": "فرق ٣٠ مم في الانقباضي من الاستلقاء للوقوف = هبوط ضغط انتصابي، وهو عامل خطر سقوط في القائمة، وكمان مدر العروة بيفاقمه. لازم تراجع الأدوية مش تزود خافض ضغط.", "answerText": "Orthostatic hypotension, a fall risk factor that has to be addressed"}, {"type": "q", "id": 8, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "His T-score of -2.8 at the hip means:", "options": ["Osteopenia", "Osteoporosis, which with his falls makes treatment indicated", "Normal for 82", "Repeat in 6 months"], "answer": 1, "explain": "-٢٫٨ أقل من -٢٫٥، يعني هشاشة كاملة، وهو فوق ٥٠. ومع تاريخ سقوط متكرر، العلاج الدوائي مستحق: بيسفوسفونات فموية خط أول بمية وبعدها ٣٠ دقيقة قبل الاستلقاء أو الأكل.", "answerText": "Osteoporosis, which with his falls makes treatment indicated"}, {"type": "q", "id": 9, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "The eight medications plus his drowsiness should make you think of:", "options": ["Dementia first", "Delirium with polypharmacy as a likely contributor, so review every drug", "Depression", "Normal ageing"], "answer": 1, "explain": "تمان أدوية = polypharmacy، وهو عامل خطر مستقل للبس والسقوط، والبنزوديازيبين والمدر مدرجين كأدوية خطر سقوط. ونعاس حديث في يومين يخليك تفحص بـ CAM وتدور على السبب: دوا، أو عدوى، أو جفاف.", "answerText": "Delirium with polypharmacy as a likely contributor, so review every drug"}, {"type": "q", "id": 10, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "The single most useful non-drug move for his falls is:", "options": ["A walking frame for everyone", "Home safety changes plus a balance, gait and strength programme for at least 12 weeks", "Bed rest", "Night sedation"], "answer": 1, "explain": "أمان البيت (شيل السجاد، إضاءة، مسكات جنب التواليت، حذاء بنعل مطاطي) مع برنامج توازن ومشية وتقوية ١٢ أسبوع على الأقل، ٣٠-٩٠ دقيقة ١-٣ مرات أسبوعيًا زي OTAGO. والمنوم والمهدئ بيزودوا السقوط.", "answerText": "Home safety changes plus a balance, gait and strength programme for at least 12 weeks"}, {"type": "q", "id": 11, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "A fragility fracture is:", "options": ["Any fracture after a car accident", "A fracture from low-trauma activity that would not occur without weak bone, usually pathognomonic for osteoporosis", "A fracture in a young athlete", "A stress fracture in runners"], "answer": 1, "explain": "الكسر الهش من رضح خفيف ما كانش يحصل بدون ضعف عظم، وهو شبه مميز للهشاشة. والكسور الكبرى في الفخذ والعمود الفقري وعضد الكتف والساعد.", "answerText": "A fracture from low-trauma activity that would not occur without weak bone, usually pathognomonic for osteoporosis"}, {"type": "q", "id": 12, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Which is the first-line drug for osteoporosis?", "options": ["Denosumab", "An oral bisphosphonate", "Hormone replacement therapy", "Calcium alone"], "answer": 1, "explain": "البيسفوسفونات الفموية خط أول، وبتقلل كسور الفخذ والفقرة. والدنوسوماب لو فشل كلوي مزمن أو عدم تحمل، والهرموني بيمنع الفقد بعد انقطاع الطمث، والكالسيوم لوحده مش علاج.", "answerText": "An oral bisphosphonate"}, {"type": "q", "id": 13, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "CAM requires which features for delirium?", "options": ["Any two of the four", "Features 1 and 2 plus either 3 or 4", "Only feature 2", "All four features"], "answer": 1, "explain": "تغير حاد بمسار متقلب (١) ونقص انتباه (٢) لازم يكونوا موجودين، مع تفكير غير منظم (٣) أو مستوى وعي متغير (٤). مش أي اتنين، ومش الأربعة كلهم شرط.", "answerText": "Features 1 and 2 plus either 3 or 4"}, {"type": "q", "id": 14, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "The most common causes of delirium are:", "options": ["Infections (PUS), medications, and dehydration with electrolyte abnormalities", "Dementia and depression", "Stroke and tumour only", "Alcohol withdrawal only"], "answer": 0, "explain": "الأشهر: العدوى وفكر PUS (رئة وبول وجلد)، وبعدها الأدوية حتى القديمة، وبعدها الجفاف واضطراب الأملاح. والسبب غالبًا متعدد فلازم تدور في كل اتجاه.", "answerText": "Infections (PUS), medications, and dehydration with electrolyte abnormalities"}, {"type": "q", "id": 15, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "A 79-year-old with depression and insomnia should first be offered:", "options": ["A benzodiazepine", "Treatment of the depression, since an antidepressant improves sleep better than a hypnotic", "Z-drug nightly", "Nothing"], "answer": 1, "explain": "الاكتئاب والقلق شائعين جدًا في المسن، ومضاد الاكتئاب بيحسن النوم أكتر من المنوم. والبنزوديازيبينات من أدوية خطر السقوط، وبتزود اللبس كمان.", "answerText": "Treatment of the depression, since an antidepressant improves sleep better than a hypnotic"}, {"type": "q", "id": 16, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Which finding on examination supports osteoporosis?", "options": ["Height loss of more than 5 to 7 cm and a BMI below 20", "A BMI of 32", "A normal DEXA", "Hypertension"], "answer": 0, "explain": "حداب ونقص طول أكتر من ٥-٧ سم و BMI أقل من ٢٠ هي علامات الفحص. و٦٠٪ من النساء عندهم كسور انضغاطية في العمود الفقري من غير ما يعرفوا.", "answerText": "Height loss of more than 5 to 7 cm and a BMI below 20"}, {"type": "mindmap", "kicker": "One page  ·  the whole topic", "title": "Topic 12 as a single picture", "center": "TOPIC 12\nGeriatric problems", "branches": [{"label": "Falls", "leaves": ["2+ in 12 months", "orthostasis, drugs", "TUG 12 / 30", "home + OTAGO 12 weeks"]}, {"label": "Bone", "leaves": ["T -1 / -2.5", "DEXA women 65", "FRAX hip 3%, major 20%", "bisphosphonate first"]}, {"label": "Drugs", "leaves": ["more than 5", "patient vs physician", "5 prescribing steps", "Beers"]}, {"label": "Dementia", "leaves": ["DSM-5: domain + evidence + IADL", "Mini-Cog, MMSE, MOCA", "MRI no contrast", "donepezil, memantine"], "color": "coral"}, {"label": "Delirium", "leaves": ["acute + fluctuating", "CAM 1+2 and 3 or 4", "PUS, drugs, dehydration", "no FDA drug"], "color": "coral"}, {"label": "Sleep", "leaves": ["25% chronic", "treat pain, nocturia, mood", "antidepressant first", "sleep hygiene"]}], "foot": "(+) marks an addition not in the book: the pitfalls list. Redraw this from memory the night before."}], "total": 160, "questions": 16, "label": "Geriatric problems", "canDo": ["تقييم السقوط متعدد العوامل وتعدّ عوامل الخطر والأدوية اللي بتزوده", "تقرا T-score وتفرّق normal من osteopenia من osteoporosis", "تقرر مين يتعمل له DEXA ومين يستحق علاج دوائي بأرقام FRAX", "تشرح bisphosphonate إزاي بياخد وقواعد استخدامه", "تعرّف polypharmacy بالرقم وتعدّ أسبابها من المريض ومن الطبيب", "تمشي الخطوات الخمس للوصفة المناسبة في المسن وتستخدم Beers", "تشخّص الخرف بمعايير DSM-5 وتفرّقه من delirium بـ CAM", "تفرّق delirium من dementia من insomnia وتشرح أول خطوة في كل واحد"]};
+
+var KEY = 'fam551-topic12-v1';
+var state = {pos:0, ans:{}};
+var N = DATA.cards.length;
+var END = N; // the end screen is one past the last card
+
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){ var s = JSON.parse(raw); if(s && typeof s.pos === 'number'){ state.pos = Math.min(s.pos, END); state.ans = s.ans || {}; } }
+  }catch(e){}
+  var h = (location.hash || '').replace('#','');
+  var m = h.match(/c=(\d+)/);
+  if(m){ state.pos = Math.max(0, Math.min(END, parseInt(m[1],10)-1)); }
+  var p = h.match(/pick=(\d+)/);
+  if(p && state.pos < N){ var c = DATA.cards[state.pos]; if(c.type==='q'){ state.ans[c.id] = parseInt(p[1],10); } }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+function score(){
+  var n = 0;
+  DATA.cards.forEach(function(c){ if(c.type==='q' && state.ans[c.id] === c.answer) n++; });
+  return n*10;
+}
+function answered(){
+  var n = 0;
+  DATA.cards.forEach(function(c){ if(c.type==='q' && typeof state.ans[c.id] === 'number') n++; });
+  return n;
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function arBlock(t){ return t ? '<div class="ar">'+esc(t)+'</div>' : ''; }
+
+function list(items, cls){
+  return '<ul class="'+(cls||'pt')+'">'+items.map(function(b){ return '<li>'+esc(b)+'</li>'; }).join('')+'</ul>';
+}
+
+function cardHTML(c){
+  var k = c.kicker ? '<p class="kicker">'+esc(c.kicker)+'</p>' : '';
+  switch(c.type){
+    case 'intro':
+      return '<div class="card">'+
+        '<p class="kicker">'+esc(c.kicker)+'</p>'+
+        '<h1>'+esc(c.title)+'</h1>'+
+        '<p class="lead">'+esc(c.sub)+'</p>'+
+        arBlock(c.ar)+
+        '<p class="note">'+esc(c.meta)+'</p>'+
+        '</div>'+
+        '<div class="card">'+
+        '<p class="kicker">How it runs</p>'+
+        '<h2>'+esc(c.stopsTitle)+'</h2>'+
+        list(c.stops)+
+        '<div class="ar">'+esc(c.stopsAr)+'</div>'+
+        '<p class="hint">'+esc(c.hint)+'</p>'+
+        '</div>';
+
+    case 'stop':
+      return '<div class="card stop">'+
+        '<div class="num">'+c.n+'</div>'+
+        '<p class="kicker">Stop '+c.n+' of '+c.of+'</p>'+
+        '<h1>'+esc(c.title)+'</h1>'+
+        '<p class="sub">'+esc(c.sub)+'</p>'+
+        (c.ar ? '<div class="ar" style="background:rgba(255,255,255,.09);color:#E4E9F4">'+esc(c.ar)+'</div>' : '')+
+        '</div>';
+    case 'teach':
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'case':
+      return '<div class="card case">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'ref':
+      return '<div class="card ref">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'hy':
+      return '<div class="card hy">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'table':
+      var head = '<tr>'+c.cols.map(function(h){ return '<th>'+esc(h)+'</th>'; }).join('')+'</tr>';
+      var body = c.rows.map(function(r){ return '<tr>'+r.map(function(x){ return '<td>'+esc(x)+'</td>'; }).join('')+'</tr>'; }).join('');
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2><div class="tbl"><table><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'+arBlock(c.ar)+'</div>';
+    case 'mnemonic':
+      var rows = c.items.map(function(it){
+        return '<div class="mrow"><span class="chip">'+esc(it.chip)+'</span><span class="mtxt">'+esc(it.text)+'</span></div>';
+      }).join('');
+      return '<div class="card mn">'+k+'<h2>'+esc(c.title)+'</h2>'+rows+arBlock(c.ar)+'</div>';
+    case 'mindmap':
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2><div class="mm" id="mm"></div>'+
+             (c.foot ? '<p class="note">'+esc(c.foot)+'</p>' : '')+'</div>';
+    case 'q':
+      return questionHTML(c);
+    case 'end':
+      return endHTML();
+  }
+  return '';
+}
+
+function questionHTML(c){
+  var picked = state.ans[c.id];
+  var has = typeof picked === 'number';
+  var opts = c.options.map(function(o,i){
+    var cls = 'opt';
+    if(has){
+      if(i === c.answer) cls += ' right';
+      else if(i === picked) cls += ' wrong';
+      else cls += ' dim';
+    }
+    return '<button type="button" class="'+cls+'" data-i="'+i+'"'+(has?' disabled':'')+'>'+
+      '<span class="ltr">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span></button>';
+  }).join('');
+  var fb = '';
+  if(has){
+    var ok = picked === c.answer;
+    fb = '<div class="fb '+(ok?'good':'bad')+'">'+
+      '<span class="tag">'+(ok?'Right · +10 points':'Not this one · the answer is '+'ABCD'[c.answer])+'</span>'+
+      (ok ? esc(c.answerText) : '<b>'+esc(c.answerText)+'</b>')+
+      '<div class="why">'+esc(c.explain)+'</div></div>';
+  }
+  return '<div class="card">'+
+    '<p class="kicker">'+esc(c.kicker)+'</p>'+
+    '<h2>'+esc(c.title)+'</h2>'+
+    '<p style="font-size:18.5px;line-height:1.5;margin-bottom:16px">'+esc(c.q)+'</p>'+
+    opts+fb+
+    (has?'':'<p class="hint">Tap one answer. You cannot change it after, so decide first.</p>')+
+    '</div>';
+}
+
+function endHTML(){
+  var pts = score();
+  var q = answered();
+  var msg;
+  if(pts === DATA.total) msg = 'كل الأسئلة صح. الموضوع ده خلص فعلاً، مش شبه خلص.';
+  else if(pts >= DATA.total*0.8) msg = 'قوي جدًا. راجع الأسئلة اللي غلطت فيها مرة واحدة وكفاية.';
+  else if(pts >= DATA.total*0.5) msg = 'نص الطريق. أعِد الجزء اللي جبت فيه الغلط، وبعدها ارجع للأسئلة.';
+  else msg = 'لسه محتاج لفة تانية على الموضوع. ابدأ من الأول، وهتلاقي الأسئلة سهلة بعدها.';
+  var can = '';
+  if(DATA.canDo && DATA.canDo.length){
+    can = '<div class="cando">'+
+      '<p class="kicker">قبل ما تقفل</p>'+
+      '<p class="cando-lead">لو الموضوع قعد في دماغك، تقدر تعمل دول من غير ما تبص:</p>'+
+      '<ul>'+DATA.canDo.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
+      '</div>';
+  }
+  return '<div class="card end">'+
+    '<p class="kicker">'+esc(DATA.label)+' done</p>'+
+    '<div class="big-score">'+pts+'<small> / '+DATA.total+'</small></div>'+
+    '<p class="msg">'+esc(msg)+'</p>'+
+    '<p class="note">جاوبت '+q+' من '+DATA.questions+' · '+pts/10+' صح · '+(DATA.questions-q)+' لسه</p>'+
+    can+
+    '<button class="restart" type="button" id="restart">أعد الموضوع من الأول</button>'+
+    '</div>';
+}
+
+function render(){
+  var app = document.getElementById('app');
+  var c = state.pos < N ? DATA.cards[state.pos] : {type:'end'};
+  app.innerHTML = cardHTML(c);
+  // header
+  var total = END + 1;
+  document.getElementById('bar').style.width = Math.round(((state.pos+1)/total)*100) + '%';
+  document.getElementById('pos').textContent = (state.pos+1) + ' / ' + total;
+  var part = DATA.label;
+  for(var j=0;j<=Math.min(state.pos,N-1);j++){
+    var cc = DATA.cards[j];
+    if(cc.type === 'stop') part = 'Stop ' + cc.n + ' of ' + cc.of;
+  }
+  document.getElementById('part').textContent = part;
+  document.getElementById('score').textContent = score() + ' / ' + DATA.total;
+  document.getElementById('prev').disabled = state.pos === 0;
+  var nx = document.getElementById('next');
+  nx.textContent = state.pos === END-1 ? 'النتيجة' : 'التالي';
+  nx.style.display = state.pos >= END ? 'none' : 'block';
+  document.getElementById('prev').style.flex = state.pos >= END ? '1' : '0 0 32%';
+  window.scrollTo(0,0);
+  if(c.type === 'mindmap') drawMindmap(c);
+}
+
+/* ---- mind map: centre node, spine, curved branches ---- */
+function drawMindmap(c){
+  var host = document.getElementById('mm');
+  if(!host) return;
+  var lines = String(c.center).split('\n');
+  var tag = lines.length > 1 ? lines[0] : '';
+  var name = lines.length > 1 ? lines.slice(1).join(' ') : lines[0];
+  var html = '<div class="mmc"><b>'+esc(tag)+'</b><span>'+esc(name)+'</span></div>';
+  html += '<div class="mml">' + c.branches.map(function(b){
+    var hot = b.color === 'coral' ? ' hot' : '';
+    var inner = b.leaves.length > 1
+      ? '<ul>' + b.leaves.map(function(l){ return '<li>'+esc(l)+'</li>'; }).join('') + '</ul>'
+      : '<p class="one">'+esc(b.leaves[0])+'</p>';
+    return '<div class="br'+hot+'"><h4>'+esc(b.label)+'</h4>'+inner+'</div>';
+  }).join('') + '</div>';
+  html += '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>';
+  host.innerHTML = html;
+  requestAnimationFrame(function(){ paint(host); });
+}
+function paint(host){
+  var svg = host.querySelector('svg');
+  if(!svg) return;
+  var box = host.getBoundingClientRect();
+  var node = host.querySelector('.mmc');
+  var brs = [].slice.call(host.querySelectorAll('.br'));
+  if(!node || !brs.length) return;
+  var nb = node.getBoundingClientRect();
+  var sx = 18; // spine x
+  var top = nb.bottom - box.top - 6;
+  var last = brs[brs.length-1].getBoundingClientRect();
+  var bottom = last.top - box.top + 22;
+  svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+  svg.setAttribute('width', box.width); svg.setAttribute('height', box.height);
+  var d = 'M ' + sx + ' ' + top + ' L ' + sx + ' ' + bottom;
+  brs.forEach(function(b){
+    var r = b.getBoundingClientRect();
+    var y = r.top - box.top + 20;
+    var x = r.left - box.left;
+    d += ' M ' + sx + ' ' + y + ' L ' + (x - 10) + ' ' + y + ' Q ' + x + ' ' + y + ' ' + x + ' ' + y;
+  });
+  svg.innerHTML = '<path d="'+d+'" fill="none" stroke="#2C3E6B" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>';
+}
+
+/* ---- navigation ---- */
+function go(n){
+  state.pos = Math.max(0, Math.min(END, n));
+  save();
+  if(history.replaceState){ history.replaceState(null,'','#c='+(state.pos+1)); }
+  render();
+}
+document.getElementById('next').addEventListener('click', function(){ go(state.pos+1); });
+document.getElementById('prev').addEventListener('click', function(){ go(state.pos-1); });
+
+document.getElementById('app').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.opt') : null;
+  if(b && !b.disabled){
+    var c = DATA.cards[state.pos];
+    if(c && c.type === 'q' && typeof state.ans[c.id] !== 'number'){
+      state.ans[c.id] = parseInt(b.getAttribute('data-i'),10);
+      save(); render();
+      var fb = document.querySelector('.fb');
+      if(fb && fb.scrollIntoView){ fb.scrollIntoView({behavior:'smooth', block:'center'}); }
+      return;
+    }
+  }
+  if(e.target && e.target.id === 'restart'){
+    state = {pos:0, ans:{}};
+    save(); go(0);
+  }
+});
+
+/* swipe */
+var tx=0, ty=0, tracking=false;
+document.addEventListener('touchstart', function(e){
+  if(e.touches.length!==1) return;
+  tx = e.touches[0].clientX; ty = e.touches[0].clientY; tracking = true;
+}, {passive:true});
+document.addEventListener('touchend', function(e){
+  if(!tracking) return; tracking = false;
+  var t = e.changedTouches[0];
+  var dx = t.clientX - tx, dy = t.clientY - ty;
+  if(Math.abs(dx) > 70 && Math.abs(dy) < 50){ go(state.pos + (dx < 0 ? 1 : -1)); }
+}, {passive:true});
+
+window.addEventListener('resize', function(){
+  var c = state.pos < N ? DATA.cards[state.pos] : null;
+  if(c && c.type === 'mindmap'){ var h = document.getElementById('mm'); if(h) paint(h); }
+});
+
+load();
+render();
+</script>
+</body>
+</html>
