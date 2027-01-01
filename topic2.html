@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF5EC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>FAM 551 · Topic 2 · Referral in primary care</title>
+<style>
+:root{
+  --paper:#FAF5EC; --card:#FFFFFF; --line:#EADFCB; --ink:#23252C; --muted:#6D6A63;
+  --navy:#2C3E6B; --navy-2:#E9ECF5; --amber:#B0601B; --amber-2:#FBEEDC;
+  --ok:#2E6B4C; --ok-2:#EAF4EE; --bad:#A5311F; --bad-2:#FBEAE6;
+  --ar-bg:#F4EDE1; --ar-ink:#3E3C36;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font:17px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 116px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,245,236,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:10px 16px 8px}
+.hin{max-width:720px;margin:0 auto}
+.topline{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ttl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.score{font-size:13.5px;font-weight:800;color:var(--amber);background:var(--amber-2);
+  border-radius:99px;padding:3px 11px;white-space:nowrap}
+.bar{height:6px;background:#E7DCC8;border-radius:99px;margin:9px 0 6px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--navy);border-radius:99px;transition:width .35s ease}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:.02em}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px 22px;
+  margin:16px 0;box-shadow:0 1px 2px rgba(35,37,44,.045)}
+.kicker{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);font-weight:800;margin:0 0 6px}
+h1{font-size:25px;line-height:1.24;margin:2px 0 10px;color:var(--navy);letter-spacing:-.01em}
+h2{font-size:20px;line-height:1.3;margin:2px 0 14px;color:var(--navy);letter-spacing:-.005em}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:#3B3D45}
+ul.pt{list-style:none;padding:0;margin:0}
+ul.pt li{position:relative;padding-left:22px;margin:0 0 13px;font-size:17.5px;line-height:1.55}
+ul.pt li:before{content:"•";position:absolute;left:3px;top:-1px;color:var(--navy);font-weight:800}
+ul.pt li:last-child{margin-bottom:0}
+.ar{direction:rtl;text-align:right;background:var(--ar-bg);border-radius:14px;padding:13px 15px;
+  margin-top:16px;font-size:16.5px;line-height:1.8;color:var(--ar-ink)}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+
+/* stop divider */
+.card.stop{background:var(--navy);border-color:var(--navy);color:#fff;min-height:44vh;
+  display:flex;flex-direction:column;justify-content:center}
+.card.stop .kicker{color:#F2C79B}
+.card.stop h1{color:#fff;font-size:27px}
+.card.stop .sub{color:#D7DEEC;font-size:17px;margin:0}
+.card.stop .num{font-size:44px;font-weight:800;color:#4E649B;line-height:1;margin-bottom:2px}
+
+/* table */
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:100%}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 11px;font-size:13px;
+  letter-spacing:.04em;text-transform:uppercase;font-weight:700;vertical-align:top}
+td{padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#FBF7F0}
+td:first-child{font-weight:700;color:var(--navy);white-space:normal}
+
+/* mnemonic */
+.card.mn{background:var(--amber-2);border-color:#EFD6B2}
+.card.mn .kicker{color:var(--amber)}
+.mrow{display:flex;align-items:flex-start;gap:13px;margin-bottom:12px}
+.mrow:last-of-type{margin-bottom:0}
+.chip{flex:0 0 auto;min-width:40px;height:40px;padding:0 8px;display:flex;align-items:center;justify-content:center;
+  background:var(--amber);color:#fff;border-radius:11px;font-weight:800;font-size:17px;letter-spacing:.02em}
+.mtxt{font-size:17px;line-height:1.45;padding-top:6px}
+.card.mn .ar{background:#F6E4CB}
+
+/* mind map */
+.mm{position:relative;margin-top:4px}
+.mm svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.mmc{background:var(--navy);color:#fff;border-radius:16px;padding:13px 16px;text-align:left;
+  margin:0 0 18px;position:relative;z-index:2}
+.mmc b{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#A9B8D8;margin-bottom:3px}
+.mmc span{font-size:16px;font-weight:800;line-height:1.3}
+.br{position:relative;background:#fff;border:1px solid var(--line);border-left:3px solid var(--navy);
+  border-radius:12px;padding:11px 13px;margin:0 0 12px 44px}
+.br.hot{border-left-color:var(--amber);background:#FDF6EC}
+.br h4{margin:0 0 6px;font-size:15.5px;color:var(--navy);line-height:1.3}
+.br.hot h4{color:var(--amber)}
+.br ul{list-style:none;padding:0;margin:0}
+.br li{font-size:14.5px;line-height:1.42;color:#3C3E46;padding-left:13px;position:relative;margin-bottom:5px}
+.br li:last-child{margin-bottom:0}
+.br li:before{content:"·";position:absolute;left:2px;color:var(--amber);font-weight:800}
+.br .one{font-size:14.5px;color:#3C3E46;margin:0}
+
+/* question */
+.opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;background:#fff;
+  border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;font:inherit;font-size:16.5px;
+  color:var(--ink);margin-bottom:10px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:last-of-type{margin-bottom:0}
+.opt .ltr{font-weight:800;color:var(--navy);flex:0 0 auto}
+.opt.right{border-color:var(--ok);background:var(--ok-2)}
+.opt.right .ltr{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-2)}
+.opt.wrong .ltr{color:var(--bad)}
+.opt.dim{opacity:.55}
+.fb{margin-top:14px;border-radius:14px;padding:13px 15px;font-size:16px;line-height:1.6}
+.fb.good{background:var(--ok-2);border:1px solid #C8E2D3}
+.fb.bad{background:var(--bad-2);border:1px solid #EFC9C0}
+.fb .tag{display:block;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.fb.good .tag{color:var(--ok)} .fb.bad .tag{color:var(--bad)}
+.fb .why{direction:rtl;text-align:right;margin-top:9px;color:var(--ar-ink);line-height:1.75}
+.hint{font-size:14px;color:var(--muted);margin:14px 0 0}
+
+/* referral block */
+.card.ref{background:var(--navy-2);border-color:#D3DAEA}
+.card.ref .kicker{color:var(--navy)}
+.card.ref ul.pt li:before{content:"→";color:var(--navy)}
+.card.ref .ar{background:#DFE5F1}
+
+/* high-yield */
+.card.hy{background:#FDF3E3;border-color:#F0DBB6}
+.card.hy .kicker{color:var(--amber)}
+.card.hy ul.pt li:before{content:"★";color:var(--amber);font-size:14px}
+
+/* case */
+.card.case{background:#fff;border-left:3px solid var(--amber)}
+
+/* end screen */
+.card.end{text-align:center;padding:26px 18px 28px}
+.big-score{font-size:52px;font-weight:800;color:var(--navy);line-height:1;letter-spacing:-.02em}
+.big-score small{font-size:20px;color:var(--muted);font-weight:700}
+.end .msg{margin:14px 0 4px;font-size:17px;color:#3B3D45}
+.cando{margin-top:20px;border-top:1px solid #E7DCC8;padding-top:16px;direction:rtl;text-align:right}
+.cando .kicker{text-align:right}
+.cando-lead{font-size:15px;color:var(--muted);margin:0 0 12px;line-height:1.5}
+.cando ul{list-style:none;margin:0;padding:0}
+.cando li{position:relative;padding:0 20px 0 0;margin:0 0 10px;font-size:16px;line-height:1.62;color:#3B3D45}
+.cando li:before{content:"\2713";position:absolute;right:0;top:0;color:var(--amber);font-weight:800}
+.restart{margin-top:18px;width:100%;background:var(--navy);color:#fff;border:none;border-radius:14px;
+  padding:15px;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(250,245,236,.96);
+  backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.nin{max-width:720px;margin:0 auto;display:flex;gap:10px}
+nav button{font:inherit;font-weight:800;border-radius:14px;padding:14px;cursor:pointer;border:1.5px solid transparent}
+#prev{flex:0 0 32%;background:#fff;border-color:var(--line);color:var(--navy)}
+#next{flex:1;background:var(--navy);color:#fff}
+#prev:disabled{opacity:.4}
+nav button:active{transform:translateY(1px)}
+
+@media print{
+  header,nav{display:none}
+  body{background:#fff}
+  .wrap{padding:0}
+  .card{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <div class="topline"><span class="ttl" id="htitle">FAM 551 · Topic 2</span><span class="score" id="score">0 / 120</span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="meta"><span id="pos">1 / 1</span><span id="part">Referral</span></div>
+  </div>
+</header>
+<div class="wrap"><main id="app"></main></div>
+<nav><div class="nin">
+  <button id="prev" type="button">السابق</button>
+  <button id="next" type="button">التالي</button>
+</div></nav>
+
+<script>
+const DATA = {"cards": [{"type": "intro", "kicker": "Family medicine · topic 2", "title": "Topic 2: Referral in Primary Care", "sub": "What a referral is, the process behind it, its three types, and the letter that carries it", "ar": "الإحالة في الرعاية الأولية: معناها، وخطواتها، وأنواعها التلاتة، والخطاب اللي بيوصلها", "meta": "Book page 9, with the session merged in. 12 questions, 120 points. Paper: 10 January.", "stops": ["Stop 1 · What a referral is, and what coordination of care adds", "Stop 2 · The process, step by step, including the feedback loop", "Stop 3 · The three types: routine, emergency, opportunistic", "Stop 4 · The referral letter, item by item", "Then the exam lines, one case, and twelve questions you score yourself"], "hint": "The first question comes before any teaching on purpose: answer it, and if you get it wrong the Arabic why will tell you what this whole topic is for. Every question after it is the same shape. Your place and your score are kept on this device.", "stopsTitle": "Four stops, then the exam", "stopsAr": "الموضوع أربع محطات: معنى الإحالة، وخطواتها، وأنواعها، وخطاب الإحالة. وبعدهم أهم السطور الامتحانية، وكيس واحد، واتناشر سؤال تجاوبهم وتشوف درجتك."}, {"type": "q", "id": 1, "kind": "check", "kicker": "BEFORE WE START", "title": "The first thirty seconds", "q": "A patient you have followed for years now needs a specialist opinion. It is not urgent. Which statement is true?", "options": ["Once the letter is sent, your responsibility for this patient ends", "You keep coordinating his total care while the specialist works", "The specialist takes over his care completely from then on", "The nearest specialist is always the right one to send him to"], "answer": 1, "explain": "ده جوهر التحويل: إنت بتبعت المريض لمتخصص، بس مسؤوليتك ما خلصتش. إنت اللي بتنسق الرعاية كلها، والمتخصص بيديك رأيه ويرجعلك، والتحويل بيتم على أساس مناسبته للمشكلة مش على أساس إنه أقرب واحد.", "answerText": "You keep coordinating his total care while the specialist works"}, {"type": "stop", "n": 1, "of": 4, "title": "What a Referral Is", "sub": "One sentence of definition, and the thing that makes it different from a consultation", "ar": "المحطة الأولى: تعريف الإحالة والفرق بينها وبين الاستشارة"}, {"type": "teach", "kicker": "DEFINITION", "title": "The definition, as the book gives it", "bullets": ["Referral is sending a patient to another physician for ongoing management of a specific problem", "The patient keeps seeing the original physician for coordination of total care", "So the family physician does not hand the patient over; the patient comes back", "The main goal is to streamline communication between primary care, specialists and everyone else in the patient's care"], "ar": "الإحالة هي إنك تبعت العيان لدكتور تاني يدير مشكلة محددة، والعيان يفضل تحت رعايتك في تنظيم كل حاجة. يعني مش تسليم حالة، ده تحويل لمشكلة مع رجوع. والهدف إن التواصل يبقى منظم بينك وبين الأخصائي وباقي الفريق."}, {"type": "teach", "kicker": "COORDINATION OF CARE", "title": "What the family physician keeps doing", "bullets": ["Making the appropriate requests for consultation or referral", "Collecting and interpreting the results of investigations and of specialist visits", "Advising when additional care is, and is not, warranted", "Helping the patient fit the different messages into one coherent picture"], "ar": "دورك مبيخلصش بالإحالة: إنت اللي بتطلب، وبتجمع النتايج وتفسرها، وبتقول إمتى العيان محتاج علاج زيادة وإمتى لأ، والأهم إنك بتساعد العيان يفهم كل الرسايل المتفرقة دي في صورة واحدة."}, {"type": "q", "id": 2, "kind": "check", "kicker": "QUICK CHECK", "title": "Definition", "q": "A patient with a thyroid nodule is sent to an endocrine surgeon, and keeps coming to you for everything else. This is best described as:", "options": ["A consultation, because a specialist gave an opinion", "A referral, because another physician takes ongoing management of one problem while you coordinate total care", "A transfer of care, because the specialist now owns the case", "An opportunistic referral, because it happened during a routine visit"], "answer": 1, "explain": "ده إحالة: مشكلة واحدة بتتدار عند دكتور تاني، وإنت لسه بتنسق الرعاية كلها. الاستشارة رأي من غير إدارة مستمرة، والنقل الكامل مش هو ده، والـ opportunistic نوع مختلف هنشوفه في المحطة التالتة.", "answerText": "A referral, because another physician takes ongoing management of one problem while you coordinate total care"}, {"type": "stop", "n": 2, "of": 4, "title": "The Process", "sub": "Five steps forward, then the loop that most candidates forget", "ar": "المحطة التانية: خطوات الإحالة، واللوب اللي بيتنسي في الامتحان"}, {"type": "table", "kicker": "PROCESS", "title": "The five steps, in order", "cols": ["Step", "What happens"], "rows": [["1", "The decision to refer is made"], ["2", "The patient's medical, emotional, cultural and socioeconomic background is considered"], ["3", "The appropriate specialty and the appropriate physician in that field are chosen"], ["4", "The consultant provides feedback to the family physician"], ["5", "The family physician acts on the recommendation and closes the loop"]], "ar": "خمس خطوات بالترتيب: القرار، وبعدين اعتبار خلفية العيان الطبية والنفسية والاجتماعية، وبعدين اختيار التخصص والدكتور المناسب، وبعدين رد الأخصائي، وبعدين تنفيذ التوصية. لاحظ إن الخطوة التانية بتتنسي في الأسئلة، وهي اللي بتفرق بين إحالة صح وإحالة عمياء."}, {"type": "mindmap", "kicker": "One page  ·  the process", "title": "The referral process as one picture", "center": "REFERRAL\nfrom decision to follow-up", "branches": [{"label": "1  Decide", "leaves": ["the problem needs another physician"]}, {"label": "2  Consider the patient", "leaves": ["medical, emotional, cultural, socioeconomic"]}, {"label": "3  Choose", "leaves": ["the right specialty", "the right physician in it"]}, {"label": "4  The consultant replies", "leaves": ["feedback to the family physician"]}, {"label": "5  Close the loop", "leaves": ["evaluate the advice", "act on it", "feed the outcome back", "follow up"], "color": "coral"}], "foot": "Cover the right-hand side and say the five steps from the left alone. Then say what happens after step four, because that is where the marks are lost."}, {"type": "teach", "kicker": "THE LOOP", "title": "What happens after the consultant replies", "bullets": ["The family physician evaluates whether the consultant's recommendation is appropriate", "Then acts on the recommendation", "Then gives feedback to the consultant about the outcome", "Then evaluates and follows up the patient"], "ar": "بعد ما الأخصائي يرد، إنت اللي بتقيّم التوصية مناسبة ولا لأ، وبعدين بتنفذها، وبعدين بتبعت للأخصائي النتيجة، وبعدين بتقيّم وتتابع العيان. الترتيب ده بيتسأل عنه، والغلط الشائع إن التنفيذ بيجي قبل التقييم."}, {"type": "q", "id": 3, "kind": "check", "kicker": "QUICK CHECK", "title": "Order", "q": "The consultant's report arrives recommending surgery. According to the book's process, the next step is:", "options": ["Book the surgery and tell the patient", "Send the patient back to the consultant with your opinion", "Evaluate whether the consultant's recommendation is appropriate", "File the report and wait for the next visit"], "answer": 2, "explain": "الخطوة اللي بعد رد الأخصائي هي تقييم التوصية، وبعدها تنفيذها، وبعدها تبعتله النتيجة. الحجز المباشر بيتخطى التقييم، والملف من غير متابعة مش خطوة أصلاً.", "answerText": "Evaluate whether the consultant's recommendation is appropriate"}, {"type": "stop", "n": 3, "of": 4, "title": "The Three Types", "sub": "Routine, emergency and opportunistic, and what decides between them", "ar": "المحطة التالتة: أنواع الإحالة التلاتة واللي بيحدد الاختيار بينهم"}, {"type": "table", "kicker": "TYPES", "title": "The three types the book names", "cols": ["Type", "When it is used"], "rows": [["Routine", "A stable problem that needs a specialist opinion or procedure, with no urgency"], ["Emergency", "The problem cannot wait; the patient is sent now, not given an appointment"], ["Opportunistic", "A problem is picked up during a visit made for something else, and referred at that moment"]], "ar": "التلاتة اللي في الكتاب: روتينية لمشكلة مستقرة، وطارئة اللي مش بتستنى، وopportunistic وهي اللي بتكتشفها في زيارة جاية لسبب تاني فتحيلها في نفس اللحظة. اللي بيحدد بينهم هو استقرار الحالة وسرعة التدهور المتوقعة، مش صعوبة التشخيص."}, {"type": "mnemonic", "kicker": "MEMORY HOOK", "title": "REO, and the question behind each letter", "items": [{"chip": "R", "text": "Routine — stable, can wait for a clinic slot"}, {"chip": "E", "text": "Emergency — cannot wait, goes now, and the letter says so"}, {"chip": "O", "text": "Opportunistic — found while the patient came for something else"}], "ar": "افتكرها R-E-O. والسؤال اللي بيحسم النوع مش «إيه التشخيص» بل «لو استنيت، إيه أسوأ حاجة ممكن تحصل وإمتى». لو الإجابة «ممكن يتدهور النهاردة» يبقى طارئة."}, {"type": "q", "id": 4, "kind": "check", "kicker": "QUICK CHECK", "title": "Type", "q": "A 62-year-old comes for a refill of his antihypertensive. You notice a painless lump in his neck. You send him the same day to the surgical clinic. This referral is:", "options": ["Routine", "Emergency", "Opportunistic", "Not a referral, because the visit was for something else"], "answer": 2, "explain": "إحالة opportunistic: اكتشفتها في زيارة لسبب تاني وأحلت في نفس اللحظة. مش طارئة لأنها مش بتستدعي تدخل فوري في نفس الساعة، ومش روتينية لأن القرار اتاخد في زيارة مش مخصصة للمشكلة دي.", "answerText": "Opportunistic"}, {"type": "stop", "n": 4, "of": 4, "title": "The Referral Letter", "sub": "Eleven items, and the two that candidates leave out", "ar": "المحطة الرابعة: خطاب الإحالة، والاتنين اللي بيتنسوا في الامتحان"}, {"type": "table", "kicker": "CONTENTS", "title": "What the letter must carry", "cols": ["Item", "Why it matters"], "rows": [["Patient details: name, location, age, sex", "Identifies the patient and where they come from"], ["Your name, and the name of the physician consulted", "Both ends of the referral are named"], ["Reasons for referral, and the clinical problem", "The question you are asking"], ["Degree of urgency", "Tells the receiving clinic when to see the patient"], ["Important previous history and examination findings", "Lets the consultant start where you stopped"], ["Investigation findings and received medical care", "Avoids repeating what is already done"], ["Medication and drug sensitivities", "Prevents prescribing errors"], ["Expected outcome and desirable follow-up", "Says what you want back"]], "ar": "الخطاب لازم يكون فيه: بيانات العيان، واسمك واسم الدكتور اللي بتحول له، وسبب الإحالة والمشكلة، ودرجة الاستعجال، والتاريخ والفحص، والتحاليل والعلاج اللي اتاخد، والأدوية والحساسية، والنتيجة المتوقعة والمتابعة المطلوبة. أهم اتنين بيتنسوا: درجة الاستعجال، واسم الدكتور اللي بتحول له."}, {"type": "mnemonic", "kicker": "MEMORY HOOK", "title": "Who, what, how urgent, and what I want back", "items": [{"chip": "WHO", "text": "Patient details, plus your name and the consultant's name"}, {"chip": "WHAT", "text": "The clinical problem, the reason for referral, history, examination and investigations"}, {"chip": "URGENT", "text": "Degree of urgency, so the clinic knows when to see them"}, {"chip": "BACK", "text": "Medication and sensitivities, care already received, expected outcome and follow-up"}], "ar": "اختصرها في أربع كلمات: مين، وإيه، وبسرعة قد إيه، وعايز إيه راجع. لو الخطاب جاوب الأربعة دول يبقى كامل، ولو ناقص واحد يبقى ده اللي هيطلع في السؤال."}, {"type": "q", "id": 5, "kind": "mcq", "kicker": "EXAM STYLE", "title": "The classic question", "q": "A referral letter describes the patient, the history, the examination, the investigations, the medication and the follow-up you want. The consultant replies that he could not tell whether he was expected to see the patient this week. Which item was missing?", "options": ["Patient details", "Degree of urgency", "Drug sensitivities", "Expected outcome"], "answer": 1, "explain": "اللي ناقص هو درجة الاستعجال. العيان والتاريخ والفحص والتحاليل موجودين، والمتابعة المتوقعة موجودة، لكن مفيش حاجة بتقول الأخصائي يشوف العيان إمتى، فمش عارف يرتب المواعيد.", "answerText": "Degree of urgency"}, {"type": "ref", "kicker": "BEFORE YOU SEND IT", "title": "Three questions to ask yourself", "bullets": ["Is the specialty and the physician named, and is it the right one for this problem?", "Does the letter answer the question I actually want answered?", "Have I told the patient what will happen, and that I am still their doctor?"], "ar": "قبل ما تبعت: هل التخصص والدكتور مكتوبين صح؟ هل الخطاب بيجاوب السؤال اللي أنا عايزه فعلاً؟ وهل قلت للعيان هو رايح فين وهيرجع إمتى وإني لسه دكاتره؟ التلاتة دول مش في الكتاب، لكنهم اللي بيفرقوا في الشغل الحقيقي. (+)"}, {"type": "hy", "kicker": "HIGH-YIELD", "title": "The lines that get asked", "bullets": ["Referral = ongoing management of a specific problem, with the original physician still coordinating total care", "The main goal: streamline communication between primary care, specialists and other providers", "Three types: routine, emergency, opportunistic", "Process: decision, background, choice of specialty and physician, consultant feedback, then evaluate, act, feed back, follow up", "The letter names both physicians, states the urgency, and says what follow-up you want"], "ar": "السطور دي هي اللي بتتسأل: تعريف الإحالة، والهدف، والأنواع التلاتة، وترتيب الخطوات، ومحتويات الخطاب. لو حفظت الخمسة دول تقدر تجاوب أي سؤال في الموضوع."}, {"type": "case", "kicker": "ONE CASE", "title": "Put it together", "bullets": ["A 45-year-old man you have followed for two years for hypertension comes with a firm, painless testicular swelling found on examination today", "No fever, no trauma, no urinary symptoms; an ultrasound done yesterday shows a solid mass", "He is worried, has no insurance for private care, and asks whether he can come back next month instead"], "ar": "عيان متابع معاك سنتين، جه النهاردة بلاقي في الفحص تورم صلب مش موجع في الخصية، والألتراساوند بيقول كتلة صلبة. هو خايف وبيقول تعالى الشهر الجاي. فكر: نوع الإحالة إيه، وهتعمل إيه في الخطوات، وإيه اللي لازم يكون في الخطاب، وإزاي تتعامل مع خوفه ووضعه المادي."}, {"type": "q", "id": 6, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "For this patient, the referral is best classified as:", "options": ["Routine, because the problem is painless", "Emergency, because a solid testicular mass needs urgent assessment", "Opportunistic, because it was found during a visit for hypertension", "Not indicated yet, until tumour markers are back"], "answer": 1, "explain": "كتلة صلبة في الخصية بتتحول فورًا، مش الشهر الجاي، فالنوع طارئ. كونها مش موجعة مش معناه إنها مستقرة، والـ opportunistic وصف للحظة الاكتشاف مش للخطورة، وانتظار المؤشرات بيتأخر من غير داعي.", "answerText": "Emergency, because a solid testicular mass needs urgent assessment"}, {"type": "q", "id": 7, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "In the referral letter for this patient, the item that most changes what happens next is:", "options": ["His occupation", "The degree of urgency", "The name of his previous physician", "The date of his last blood pressure reading"], "answer": 1, "explain": "درجة الاستعجال هي اللي بتخلي الأخصائي يشوفه بكرة ولا الشهر الجاي، ودي أخطر نقطة في الحالة. المهنة وتاريخ الضغط معلومات مفيدة لكن مش هي اللي بتحدد التوقيت.", "answerText": "The degree of urgency"}, {"type": "q", "id": 8, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "He asks to postpone to next month because of money. The best response, in the book's terms, is:", "options": ["Agree, and refer routinely when he can pay", "Explain why it cannot wait, refer now, and help him navigate the system he cannot afford alone", "Refer him to a psychiatrist first, because he is avoiding care", "Give him antibiotics and review in two weeks"], "answer": 1, "explain": "ده بالظبط دور coordination of care: تشرح ليه مش ينفع يستنى، وتحيل فورًا، وتساعده يتنقل في النظام الصحي. الموافقة على التأجيل خطر، وتحويله لنفسي مش مكانه، والمضاد الحيوي مش علاج كتلة صلبة.", "answerText": "Explain why it cannot wait, refer now, and help him navigate the system he cannot afford alone"}, {"type": "q", "id": 9, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Which statement best separates a referral from a consultation?", "options": ["A referral is written, a consultation is verbal", "A referral transfers ongoing management of a specific problem; a consultation asks for an opinion", "A consultation always ends the family physician's involvement", "A referral is always to a hospital, a consultation always to a clinic"], "answer": 1, "explain": "الفرق في مسؤولية الإدارة: الإحالة بيسلم إدارة مشكلة محددة، والاستشارة رأي. الشكل مكتوب ولا شفوي مش هو الفرق، والاستشارة مش بتنهي دورك.", "answerText": "A referral transfers ongoing management of a specific problem; a consultation asks for an opinion"}, {"type": "q", "id": 10, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "During the referral process, considering the patient's emotional, cultural and socioeconomic background belongs to:", "options": ["The step after the consultant replies", "The step right after the decision to refer", "The referral letter only", "Nothing in the book's process"], "answer": 1, "explain": "ده الجزء التاني من العملية، بعد القرار مباشرة وقبل اختيار التخصص. الاعتبار ده هو اللي بيحدد مين الدكتور المناسب وظروف العيان.", "answerText": "The step right after the decision to refer"}, {"type": "q", "id": 11, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "The family physician's job after the specialist visit includes all of these EXCEPT:", "options": ["Interpreting the results of the specialist visit", "Advising when additional care is not warranted", "Taking over the specialist's treatment plan without reading it", "Helping the patient integrate the different messages"], "answer": 2, "explain": "التنفيذ من غير تقييم مرفوض، والكتاب بيقول إنك بتقيّم التوصية الأول. الباقي كله من مهام coordination of care.", "answerText": "Taking over the specialist's treatment plan without reading it"}, {"type": "q", "id": 12, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Which of these is the main goal of the referral system, as the book states it?", "options": ["To move the patient permanently to specialist care", "To streamline communication among primary care physicians, specialists and the providers involved", "To reduce the number of investigations the family physician orders", "To shorten the patient's waiting time in the hospital"], "answer": 1, "explain": "الهدف المعلن في الكتاب هو تنظيم التواصل بين الرعاية الأولية والأخصائيين وباقي مقدمي الخدمة. النقل الدائم مش إحالة، وتقليل التحاليل وتقصير الانتظار نتايج محتملة مش هدف.", "answerText": "To streamline communication among primary care physicians, specialists and the providers involved"}, {"type": "mindmap", "kicker": "One page  ·  the whole topic", "title": "Topic 2 as a single picture", "center": "TOPIC 2\nReferral in primary care", "branches": [{"label": "Definition", "leaves": ["ongoing management of one problem", "you keep coordinating total care"]}, {"label": "Goal", "leaves": ["streamline communication across the team"]}, {"label": "Process", "leaves": ["decide", "consider the patient", "choose specialty and physician", "consultant feedback", "evaluate, act, feed back, follow up"]}, {"label": "Types", "leaves": ["routine", "emergency", "opportunistic"]}, {"label": "The letter", "leaves": ["who: both physicians", "what: problem, history, findings, drugs", "how urgent", "what you want back"], "color": "coral"}], "foot": "(+) marks an addition not in the book. This is the map to redraw on a blank page the night before."}], "total": 120, "questions": 12, "label": "Referral", "canDo": ["تفرّق بين الـ routine والـ emergency والـ opportunistic referral، وتدي مثال لكل واحدة", "تكتب referral letter فيها: مين بيبعت لمين، والمشكلة والتاريخ والفحص، والأدوية، وقد إيه مستعجل، وإيه اللي عايزه راجع", "تقول إيه اللي بيفضل مسؤوليتك بعد ما تبعت التحويل", "تسمّي خطوات العملية بالترتيب من غير ما تبص", "تشرح للمريض ليه بتحوّله، وإيه اللي هيحصل بعده، وإمتى يرجعلك"]};
+
+var KEY = 'fam551-topic2-v1';
+var state = {pos:0, ans:{}};
+var N = DATA.cards.length;
+var END = N; // the end screen is one past the last card
+
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){ var s = JSON.parse(raw); if(s && typeof s.pos === 'number'){ state.pos = Math.min(s.pos, END); state.ans = s.ans || {}; } }
+  }catch(e){}
+  var h = (location.hash || '').replace('#','');
+  var m = h.match(/c=(\d+)/);
+  if(m){ state.pos = Math.max(0, Math.min(END, parseInt(m[1],10)-1)); }
+  var p = h.match(/pick=(\d+)/);
+  if(p && state.pos < N){ var c = DATA.cards[state.pos]; if(c.type==='q'){ state.ans[c.id] = parseInt(p[1],10); } }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+function score(){
+  var n = 0;
+  DATA.cards.forEach(function(c){ if(c.type==='q' && state.ans[c.id] === c.answer) n++; });
+  return n*10;
+}
+function answered(){
+  var n = 0;
+  DATA.cards.forEach(function(c){ if(c.type==='q' && typeof state.ans[c.id] === 'number') n++; });
+  return n;
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function arBlock(t){ return t ? '<div class="ar">'+esc(t)+'</div>' : ''; }
+
+function list(items, cls){
+  return '<ul class="'+(cls||'pt')+'">'+items.map(function(b){ return '<li>'+esc(b)+'</li>'; }).join('')+'</ul>';
+}
+
+function cardHTML(c){
+  var k = c.kicker ? '<p class="kicker">'+esc(c.kicker)+'</p>' : '';
+  switch(c.type){
+    case 'intro':
+      return '<div class="card">'+
+        '<p class="kicker">'+esc(c.kicker)+'</p>'+
+        '<h1>'+esc(c.title)+'</h1>'+
+        '<p class="lead">'+esc(c.sub)+'</p>'+
+        arBlock(c.ar)+
+        '<p class="note">'+esc(c.meta)+'</p>'+
+        '</div>'+
+        '<div class="card">'+
+        '<p class="kicker">How it runs</p>'+
+        '<h2>'+esc(c.stopsTitle)+'</h2>'+
+        list(c.stops)+
+        '<div class="ar">'+esc(c.stopsAr)+'</div>'+
+        '<p class="hint">'+esc(c.hint)+'</p>'+
+        '</div>';
+
+    case 'stop':
+      return '<div class="card stop">'+
+        '<div class="num">'+c.n+'</div>'+
+        '<p class="kicker">Stop '+c.n+' of '+c.of+'</p>'+
+        '<h1>'+esc(c.title)+'</h1>'+
+        '<p class="sub">'+esc(c.sub)+'</p>'+
+        (c.ar ? '<div class="ar" style="background:rgba(255,255,255,.09);color:#E4E9F4">'+esc(c.ar)+'</div>' : '')+
+        '</div>';
+    case 'teach':
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'case':
+      return '<div class="card case">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'ref':
+      return '<div class="card ref">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'hy':
+      return '<div class="card hy">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'table':
+      var head = '<tr>'+c.cols.map(function(h){ return '<th>'+esc(h)+'</th>'; }).join('')+'</tr>';
+      var body = c.rows.map(function(r){ return '<tr>'+r.map(function(x){ return '<td>'+esc(x)+'</td>'; }).join('')+'</tr>'; }).join('');
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2><div class="tbl"><table><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'+arBlock(c.ar)+'</div>';
+    case 'mnemonic':
+      var rows = c.items.map(function(it){
+        return '<div class="mrow"><span class="chip">'+esc(it.chip)+'</span><span class="mtxt">'+esc(it.text)+'</span></div>';
+      }).join('');
+      return '<div class="card mn">'+k+'<h2>'+esc(c.title)+'</h2>'+rows+arBlock(c.ar)+'</div>';
+    case 'mindmap':
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2><div class="mm" id="mm"></div>'+
+             (c.foot ? '<p class="note">'+esc(c.foot)+'</p>' : '')+'</div>';
+    case 'q':
+      return questionHTML(c);
+    case 'end':
+      return endHTML();
+  }
+  return '';
+}
+
+function questionHTML(c){
+  var picked = state.ans[c.id];
+  var has = typeof picked === 'number';
+  var opts = c.options.map(function(o,i){
+    var cls = 'opt';
+    if(has){
+      if(i === c.answer) cls += ' right';
+      else if(i === picked) cls += ' wrong';
+      else cls += ' dim';
+    }
+    return '<button type="button" class="'+cls+'" data-i="'+i+'"'+(has?' disabled':'')+'>'+
+      '<span class="ltr">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span></button>';
+  }).join('');
+  var fb = '';
+  if(has){
+    var ok = picked === c.answer;
+    fb = '<div class="fb '+(ok?'good':'bad')+'">'+
+      '<span class="tag">'+(ok?'Right · +10 points':'Not this one · the answer is '+'ABCD'[c.answer])+'</span>'+
+      (ok ? esc(c.answerText) : '<b>'+esc(c.answerText)+'</b>')+
+      '<div class="why">'+esc(c.explain)+'</div></div>';
+  }
+  return '<div class="card">'+
+    '<p class="kicker">'+esc(c.kicker)+'</p>'+
+    '<h2>'+esc(c.title)+'</h2>'+
+    '<p style="font-size:18.5px;line-height:1.5;margin-bottom:16px">'+esc(c.q)+'</p>'+
+    opts+fb+
+    (has?'':'<p class="hint">Tap one answer. You cannot change it after, so decide first.</p>')+
+    '</div>';
+}
+
+function endHTML(){
+  var pts = score();
+  var q = answered();
+  var msg;
+  if(pts === DATA.total) msg = 'كل الأسئلة صح. الموضوع ده خلص فعلاً، مش شبه خلص.';
+  else if(pts >= DATA.total*0.8) msg = 'قوي جدًا. راجع الأسئلة اللي غلطت فيها مرة واحدة وكفاية.';
+  else if(pts >= DATA.total*0.5) msg = 'نص الطريق. أعِد الجزء اللي جبت فيه الغلط، وبعدها ارجع للأسئلة.';
+  else msg = 'لسه محتاج لفة تانية على الموضوع. ابدأ من الأول، وهتلاقي الأسئلة سهلة بعدها.';
+  var can = '';
+  if(DATA.canDo && DATA.canDo.length){
+    can = '<div class="cando">'+
+      '<p class="kicker">قبل ما تقفل</p>'+
+      '<p class="cando-lead">لو الموضوع قعد في دماغك، تقدر تعمل دول من غير ما تبص:</p>'+
+      '<ul>'+DATA.canDo.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
+      '</div>';
+  }
+  return '<div class="card end">'+
+    '<p class="kicker">'+esc(DATA.label)+' done</p>'+
+    '<div class="big-score">'+pts+'<small> / '+DATA.total+'</small></div>'+
+    '<p class="msg">'+esc(msg)+'</p>'+
+    '<p class="note">جاوبت '+q+' من '+DATA.questions+' · '+pts/10+' صح · '+(DATA.questions-q)+' لسه</p>'+
+    can+
+    '<button class="restart" type="button" id="restart">أعد الموضوع من الأول</button>'+
+    '</div>';
+}
+
+function render(){
+  var app = document.getElementById('app');
+  var c = state.pos < N ? DATA.cards[state.pos] : {type:'end'};
+  app.innerHTML = cardHTML(c);
+  // header
+  var total = END + 1;
+  document.getElementById('bar').style.width = Math.round(((state.pos+1)/total)*100) + '%';
+  document.getElementById('pos').textContent = (state.pos+1) + ' / ' + total;
+  var part = DATA.label;
+  for(var j=0;j<=Math.min(state.pos,N-1);j++){
+    var cc = DATA.cards[j];
+    if(cc.type === 'stop') part = 'Stop ' + cc.n + ' of ' + cc.of;
+  }
+  document.getElementById('part').textContent = part;
+  document.getElementById('score').textContent = score() + ' / ' + DATA.total;
+  document.getElementById('prev').disabled = state.pos === 0;
+  var nx = document.getElementById('next');
+  nx.textContent = state.pos === END-1 ? 'النتيجة' : 'التالي';
+  nx.style.display = state.pos >= END ? 'none' : 'block';
+  document.getElementById('prev').style.flex = state.pos >= END ? '1' : '0 0 32%';
+  window.scrollTo(0,0);
+  if(c.type === 'mindmap') drawMindmap(c);
+}
+
+/* ---- mind map: centre node, spine, curved branches ---- */
+function drawMindmap(c){
+  var host = document.getElementById('mm');
+  if(!host) return;
+  var lines = String(c.center).split('\n');
+  var tag = lines.length > 1 ? lines[0] : '';
+  var name = lines.length > 1 ? lines.slice(1).join(' ') : lines[0];
+  var html = '<div class="mmc"><b>'+esc(tag)+'</b><span>'+esc(name)+'</span></div>';
+  html += '<div class="mml">' + c.branches.map(function(b){
+    var hot = b.color === 'coral' ? ' hot' : '';
+    var inner = b.leaves.length > 1
+      ? '<ul>' + b.leaves.map(function(l){ return '<li>'+esc(l)+'</li>'; }).join('') + '</ul>'
+      : '<p class="one">'+esc(b.leaves[0])+'</p>';
+    return '<div class="br'+hot+'"><h4>'+esc(b.label)+'</h4>'+inner+'</div>';
+  }).join('') + '</div>';
+  html += '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>';
+  host.innerHTML = html;
+  requestAnimationFrame(function(){ paint(host); });
+}
+function paint(host){
+  var svg = host.querySelector('svg');
+  if(!svg) return;
+  var box = host.getBoundingClientRect();
+  var node = host.querySelector('.mmc');
+  var brs = [].slice.call(host.querySelectorAll('.br'));
+  if(!node || !brs.length) return;
+  var nb = node.getBoundingClientRect();
+  var sx = 18; // spine x
+  var top = nb.bottom - box.top - 6;
+  var last = brs[brs.length-1].getBoundingClientRect();
+  var bottom = last.top - box.top + 22;
+  svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+  svg.setAttribute('width', box.width); svg.setAttribute('height', box.height);
+  var d = 'M ' + sx + ' ' + top + ' L ' + sx + ' ' + bottom;
+  brs.forEach(function(b){
+    var r = b.getBoundingClientRect();
+    var y = r.top - box.top + 20;
+    var x = r.left - box.left;
+    d += ' M ' + sx + ' ' + y + ' L ' + (x - 10) + ' ' + y + ' Q ' + x + ' ' + y + ' ' + x + ' ' + y;
+  });
+  svg.innerHTML = '<path d="'+d+'" fill="none" stroke="#2C3E6B" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>';
+}
+
+/* ---- navigation ---- */
+function go(n){
+  state.pos = Math.max(0, Math.min(END, n));
+  save();
+  if(history.replaceState){ history.replaceState(null,'','#c='+(state.pos+1)); }
+  render();
+}
+document.getElementById('next').addEventListener('click', function(){ go(state.pos+1); });
+document.getElementById('prev').addEventListener('click', function(){ go(state.pos-1); });
+
+document.getElementById('app').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.opt') : null;
+  if(b && !b.disabled){
+    var c = DATA.cards[state.pos];
+    if(c && c.type === 'q' && typeof state.ans[c.id] !== 'number'){
+      state.ans[c.id] = parseInt(b.getAttribute('data-i'),10);
+      save(); render();
+      var fb = document.querySelector('.fb');
+      if(fb && fb.scrollIntoView){ fb.scrollIntoView({behavior:'smooth', block:'center'}); }
+      return;
+    }
+  }
+  if(e.target && e.target.id === 'restart'){
+    state = {pos:0, ans:{}};
+    save(); go(0);
+  }
+});
+
+/* swipe */
+var tx=0, ty=0, tracking=false;
+document.addEventListener('touchstart', function(e){
+  if(e.touches.length!==1) return;
+  tx = e.touches[0].clientX; ty = e.touches[0].clientY; tracking = true;
+}, {passive:true});
+document.addEventListener('touchend', function(e){
+  if(!tracking) return; tracking = false;
+  var t = e.changedTouches[0];
+  var dx = t.clientX - tx, dy = t.clientY - ty;
+  if(Math.abs(dx) > 70 && Math.abs(dy) < 50){ go(state.pos + (dx < 0 ? 1 : -1)); }
+}, {passive:true});
+
+window.addEventListener('resize', function(){
+  var c = state.pos < N ? DATA.cards[state.pos] : null;
+  if(c && c.type === 'mindmap'){ var h = document.getElementById('mm'); if(h) paint(h); }
+});
+
+load();
+render();
+</script>
+</body>
+</html>

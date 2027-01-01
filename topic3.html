@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF5EC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>FAM 551 · Topic 3 · Consultation skills in primary care</title>
+<style>
+:root{
+  --paper:#FAF5EC; --card:#FFFFFF; --line:#EADFCB; --ink:#23252C; --muted:#6D6A63;
+  --navy:#2C3E6B; --navy-2:#E9ECF5; --amber:#B0601B; --amber-2:#FBEEDC;
+  --ok:#2E6B4C; --ok-2:#EAF4EE; --bad:#A5311F; --bad-2:#FBEAE6;
+  --ar-bg:#F4EDE1; --ar-ink:#3E3C36;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font:17px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 116px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,245,236,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:10px 16px 8px}
+.hin{max-width:720px;margin:0 auto}
+.topline{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ttl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.score{font-size:13.5px;font-weight:800;color:var(--amber);background:var(--amber-2);
+  border-radius:99px;padding:3px 11px;white-space:nowrap}
+.bar{height:6px;background:#E7DCC8;border-radius:99px;margin:9px 0 6px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--navy);border-radius:99px;transition:width .35s ease}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:.02em}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px 22px;
+  margin:16px 0;box-shadow:0 1px 2px rgba(35,37,44,.045)}
+.kicker{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);font-weight:800;margin:0 0 6px}
+h1{font-size:25px;line-height:1.24;margin:2px 0 10px;color:var(--navy);letter-spacing:-.01em}
+h2{font-size:20px;line-height:1.3;margin:2px 0 14px;color:var(--navy);letter-spacing:-.005em}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:#3B3D45}
+ul.pt{list-style:none;padding:0;margin:0}
+ul.pt li{position:relative;padding-left:22px;margin:0 0 13px;font-size:17.5px;line-height:1.55}
+ul.pt li:before{content:"•";position:absolute;left:3px;top:-1px;color:var(--navy);font-weight:800}
+ul.pt li:last-child{margin-bottom:0}
+.ar{direction:rtl;text-align:right;background:var(--ar-bg);border-radius:14px;padding:13px 15px;
+  margin-top:16px;font-size:16.5px;line-height:1.8;color:var(--ar-ink)}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+
+/* stop divider */
+.card.stop{background:var(--navy);border-color:var(--navy);color:#fff;min-height:44vh;
+  display:flex;flex-direction:column;justify-content:center}
+.card.stop .kicker{color:#F2C79B}
+.card.stop h1{color:#fff;font-size:27px}
+.card.stop .sub{color:#D7DEEC;font-size:17px;margin:0}
+.card.stop .num{font-size:44px;font-weight:800;color:#4E649B;line-height:1;margin-bottom:2px}
+
+/* table */
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:100%}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 11px;font-size:13px;
+  letter-spacing:.04em;text-transform:uppercase;font-weight:700;vertical-align:top}
+td{padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#FBF7F0}
+td:first-child{font-weight:700;color:var(--navy);white-space:normal}
+
+/* mnemonic */
+.card.mn{background:var(--amber-2);border-color:#EFD6B2}
+.card.mn .kicker{color:var(--amber)}
+.mrow{display:flex;align-items:flex-start;gap:13px;margin-bottom:12px}
+.mrow:last-of-type{margin-bottom:0}
+.chip{flex:0 0 auto;min-width:40px;height:40px;padding:0 8px;display:flex;align-items:center;justify-content:center;
+  background:var(--amber);color:#fff;border-radius:11px;font-weight:800;font-size:17px;letter-spacing:.02em}
+.mtxt{font-size:17px;line-height:1.45;padding-top:6px}
+.card.mn .ar{background:#F6E4CB}
+
+/* mind map */
+.mm{position:relative;margin-top:4px}
+.mm svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.mmc{background:var(--navy);color:#fff;border-radius:16px;padding:13px 16px;text-align:left;
+  margin:0 0 18px;position:relative;z-index:2}
+.mmc b{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#A9B8D8;margin-bottom:3px}
+.mmc span{font-size:16px;font-weight:800;line-height:1.3}
+.br{position:relative;background:#fff;border:1px solid var(--line);border-left:3px solid var(--navy);
+  border-radius:12px;padding:11px 13px;margin:0 0 12px 44px}
+.br.hot{border-left-color:var(--amber);background:#FDF6EC}
+.br h4{margin:0 0 6px;font-size:15.5px;color:var(--navy);line-height:1.3}
+.br.hot h4{color:var(--amber)}
+.br ul{list-style:none;padding:0;margin:0}
+.br li{font-size:14.5px;line-height:1.42;color:#3C3E46;padding-left:13px;position:relative;margin-bottom:5px}
+.br li:last-child{margin-bottom:0}
+.br li:before{content:"·";position:absolute;left:2px;color:var(--amber);font-weight:800}
+.br .one{font-size:14.5px;color:#3C3E46;margin:0}
+
+/* question */
+.opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;background:#fff;
+  border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;font:inherit;font-size:16.5px;
+  color:var(--ink);margin-bottom:10px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:last-of-type{margin-bottom:0}
+.opt .ltr{font-weight:800;color:var(--navy);flex:0 0 auto}
+.opt.right{border-color:var(--ok);background:var(--ok-2)}
+.opt.right .ltr{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-2)}
+.opt.wrong .ltr{color:var(--bad)}
+.opt.dim{opacity:.55}
+.fb{margin-top:14px;border-radius:14px;padding:13px 15px;font-size:16px;line-height:1.6}
+.fb.good{background:var(--ok-2);border:1px solid #C8E2D3}
+.fb.bad{background:var(--bad-2);border:1px solid #EFC9C0}
+.fb .tag{display:block;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.fb.good .tag{color:var(--ok)} .fb.bad .tag{color:var(--bad)}
+.fb .why{direction:rtl;text-align:right;margin-top:9px;color:var(--ar-ink);line-height:1.75}
+.hint{font-size:14px;color:var(--muted);margin:14px 0 0}
+
+/* referral block */
+.card.ref{background:var(--navy-2);border-color:#D3DAEA}
+.card.ref .kicker{color:var(--navy)}
+.card.ref ul.pt li:before{content:"→";color:var(--navy)}
+.card.ref .ar{background:#DFE5F1}
+
+/* high-yield */
+.card.hy{background:#FDF3E3;border-color:#F0DBB6}
+.card.hy .kicker{color:var(--amber)}
+.card.hy ul.pt li:before{content:"★";color:var(--amber);font-size:14px}
+
+/* case */
+.card.case{background:#fff;border-left:3px solid var(--amber)}
+
+/* end screen */
+.card.end{text-align:center;padding:26px 18px 28px}
+.big-score{font-size:52px;font-weight:800;color:var(--navy);line-height:1;letter-spacing:-.02em}
+.big-score small{font-size:20px;color:var(--muted);font-weight:700}
+.end .msg{margin:14px 0 4px;font-size:17px;color:#3B3D45}
+.cando{margin-top:20px;border-top:1px solid #E7DCC8;padding-top:16px;direction:rtl;text-align:right}
+.cando .kicker{text-align:right}
+.cando-lead{font-size:15px;color:var(--muted);margin:0 0 12px;line-height:1.5}
+.cando ul{list-style:none;margin:0;padding:0}
+.cando li{position:relative;padding:0 20px 0 0;margin:0 0 10px;font-size:16px;line-height:1.62;color:#3B3D45}
+.cando li:before{content:"\2713";position:absolute;right:0;top:0;color:var(--amber);font-weight:800}
+.restart{margin-top:18px;width:100%;background:var(--navy);color:#fff;border:none;border-radius:14px;
+  padding:15px;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(250,245,236,.96);
+  backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.nin{max-width:720px;margin:0 auto;display:flex;gap:10px}
+nav button{font:inherit;font-weight:800;border-radius:14px;padding:14px;cursor:pointer;border:1.5px solid transparent}
+#prev{flex:0 0 32%;background:#fff;border-color:var(--line);color:var(--navy)}
+#next{flex:1;background:var(--navy);color:#fff}
+#prev:disabled{opacity:.4}
+nav button:active{transform:translateY(1px)}
+
+@media print{
+  header,nav{display:none}
+  body{background:#fff}
+  .wrap{padding:0}
+  .card{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <div class="topline"><span class="ttl" id="htitle">FAM 551 · Topic 3</span><span class="score" id="score">0 / 120</span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="meta"><span id="pos">1 / 1</span><span id="part">Consultation</span></div>
+  </div>
+</header>
+<div class="wrap"><main id="app"></main></div>
+<nav><div class="nin">
+  <button id="prev" type="button">السابق</button>
+  <button id="next" type="button">التالي</button>
+</div></nav>
+
+<script>
+const DATA = {"cards": [{"type": "intro", "kicker": "Family medicine · topic 3", "title": "Topic 3: Consultation Skills", "sub": "The five stages of the consultation, the skills inside each one, and the words that make a patient follow the plan", "ar": "مهارات الاستشارة الطبية: الخمس مراحل، والمهارات جوه كل مرحلة، والكلام اللي بيخلي العيان يمشي على الخطة", "meta": "Book pages 11 to 14. 12 questions, 120 points. Paper: 10 January.", "stops": ["Stop 1 · What consulting skills are: the nine, and why communication sits under all of them", "Stop 2 · Initiating: preparing, rapport, and the golden moment you must not interrupt", "Stop 3 · Gathering: biopsychosocial, active listening, ideas, concerns, expectations", "Stop 4 · Examination, explanation and closing: DCEPT, chunk and check, safety netting", "Then the exam lines, one case, and twelve questions you score yourself"], "hint": "The first question comes before any teaching on purpose: answer it, and if you get it wrong the Arabic why will tell you what this whole topic is for. Every question after it is the same shape. Your place and your score are kept on this device.", "stopsTitle": "Four stops, then the exam", "stopsAr": "أربع محطات: معنى مهارات الاستشارة، وبداية الجلسة، وجمع المعلومات، وبعدها الفحص والشرح والختام. وفي الآخر السطور الامتحانية، وكيس، واتناشر سؤال بدرجات."}, {"type": "q", "id": 1, "kind": "check", "kicker": "BEFORE WE START", "title": "The first thirty seconds", "q": "A patient sits down and says: \"I have had this cough for three weeks.\" What do you do first?", "options": ["Ask how many times a day and what colour the sputum is", "Let him finish his story, then summarise what you understood", "Examine his chest straight away", "Order a chest x-ray before he says anything else"], "answer": 1, "explain": "دي اللحظة الذهبية. لو قاطعته بأسئلة تفاصيل أو بدأت بالفحص أو بالتحليل، هتخسر الحكاية اللي هو جاي عشانها. اسيبه يخلص، وبعدين لخص اللي فهمته، وبعدها ضيّق بأسئلة مقفولة.", "answerText": "Let him finish his story, then summarise what you understood"}, {"type": "stop", "n": 1, "of": 4, "title": "What Consulting Skills Are", "sub": "Nine skills in one name, and the one the book calls fundamental", "ar": "المحطة الأولى: تسع مهارات تحت اسم واحد، وواحدة الكتاب بيسميها الأساس"}, {"type": "teach", "kicker": "DEFINITION", "title": "The book's list, and why it is one list", "bullets": ["A successful consultation depends on a whole array of skills, collectively called consulting skills", "The nine: interviewing, clinical, diagnostic, management, communication, educative, therapeutic, manual and counselling skills", "Communication skills are fundamental to all of them", "They are the key to the doctor's effectiveness, and expertise in them is fundamental to the doctor-patient relationship", "The purpose of the consultation: to bring the relevant knowledge, skills and experience to the benefit of the patient"], "ar": "الاستشارة الناجحة مش مهارة واحدة، دي تسعة: مقابلة، وclinical، وتشخيص، وإدارة، وتواصل، وتثقيف، وعلاجي، ويدوي، وإرشاد. والتواصل هو الأساس اللي الباقي كله واقف عليه، وهو مفتاح فعالية الدكتور وعلاقته بالعيان."}, {"type": "table", "kicker": "THE NINE", "title": "Each skill, in one line", "cols": ["Skill", "What it covers"], "rows": [["Interviewing", "Asking, listening, and steering the conversation"], ["Clinical", "The examination and the clinical reasoning behind it"], ["Diagnostic", "Turning the findings into a working diagnosis"], ["Management", "Deciding what to do, and organising it"], ["Communication", "Explaining, and being understood"], ["Educative", "Teaching the patient about their condition"], ["Therapeutic", "The relationship and the advice as treatment in itself"], ["Manual", "Procedures done with the hands"], ["Counselling", "Supporting the patient through decisions and distress"]], "ar": "كل مهارة بسطر: المقابلة، والفحص، والتشخيص، والإدارة، والتواصل، والتثقيف، والعلاجي، واليدوي، والإرشاد. الأسئلة بتحب تسأل «أنهي مهارة دي» فخليك عارف الحدود بينهم."}, {"type": "q", "id": 2, "kind": "check", "kicker": "QUICK CHECK", "title": "The nine", "q": "Which skill does the book describe as fundamental to the others and as the key to the doctor's effectiveness?", "options": ["Diagnostic skills", "Communication skills", "Manual skills", "Management skills"], "answer": 1, "explain": "التواصل هو الأساس في كلام الكتاب، وهو اللي بيحدد فعالية الدكتور والعلاقة بالعيان. التشخيص والإدارة واليدوي مهمين بس مش هما اللي الكتاب بيسميهم أساس.", "answerText": "Communication skills"}, {"type": "stop", "n": 2, "of": 4, "title": "Initiating the Session", "sub": "The two minutes before, the first thirty seconds, and the interruption that costs you the diagnosis", "ar": "المحطة التانية: بداية الجلسة، والدقيقتين اللي قبلها، والمقاطعة اللي بتضيع التشخيص"}, {"type": "teach", "kicker": "PREPARING", "title": "Before the patient sits down", "bullets": ["The first physical encounter sets the scene for the whole consultation", "Use the pre-consultation period wisely", "Allow a couple of minutes between patients to close the previous one", "Use that gap to get into a neutral mindset before the next appointment"], "ar": "أول لقاء هو اللي بيحدد الجلسة كلها. استغل الوقت اللي قبلها، وسيب دقيقتين بين العيان واللي بعده تقفل فيهم اللي فات وتدخل بذهن صافي. اللي بيدخل الجلسة وهو لسه في العيان اللي قبله بيخسر حاجات كتير."}, {"type": "table", "kicker": "RAPPORT", "title": "Rapport is body language, not a speech", "cols": ["Behaviour", "Why it works"], "rows": [["Convey respect", "The book calls this the important part of establishing rapport"], ["Body language must not contradict your words", "Mixed messages destroy trust faster than silence"], ["Seated, facing the patient, comfortable distance", "Says you have time for them"], ["Leaning slightly forward, good eye contact", "Signals attention without crowding"], ["Greeting, handshake, making them comfortable", "A welcoming, accepting message before any question"], ["Warm, empathic, reassuring manner", "Improves satisfaction and adherence"]], "ar": "الـ rapport مش كلام حلو، ده جلستك وشكل جسمك. اتكلم وإنت قاعد قصاد العيان، مسافة مريحة، مايل شوية لقدام، وعينك في عينه. التحية والمصافحة وترتيب جلسته رسالة ترحيب قبل أي سؤال، والأسلوب الدافي بيرفع رضا العيان والتزامه بالعلاج."}, {"type": "teach", "kicker": "OPENING THE QUESTION", "title": "Open first, and never interrupt the golden moment", "bullets": ["Start with an open-ended general enquiry: \"How can I help today?\"", "Open questions let the patient disclose their complaint in their own words", "Closed questions give yes or no; open questions give longer, fuller answers", "Move to closed questions only when you need clarity on a detail", "Do not interrupt in the early minutes: that is the golden moment", "When they finish the opening statement, summarise what you understood"], "ar": "ابدأ بسؤال مفتوح: «أقدر أساعدك في إيه النهاردة؟». المفتوح بيدي العيان فرصة يحكي، والمقفول بيرجعك لـ نعم ولا. تنقل للمقفول بس لما تحتاج توضيح، ومتقاطعوش في أول دقايق لأن دي اللحظة الذهبية اللي بيطلع فيها التشخيص. ولما يخلص، لخص له اللي فهمته."}, {"type": "q", "id": 3, "kind": "check", "kicker": "QUICK CHECK", "title": "The golden moment", "q": "The patient starts: \"I have had this pain since...\". You already suspect reflux. The book's advice is to:", "options": ["Interrupt early with targeted questions to save time", "Let them finish the opening statement, then summarise what you understood", "Ask closed questions only, so the history stays short", "Move straight to examination, since the diagnosis is clear"], "answer": 1, "explain": "الكتاب بيحذر من المقاطعة في أول دقايق، وبيسميها اللحظة الذهبية. اسيبه يخلص، وبعدين لخص اللي فهمته، وبعدها اسأل أسئلة مقفولة للتوضيح. المقاطعة بتخلي العيان يسكت عن الحاجة اللي كان جاي عشانها.", "answerText": "Let them finish the opening statement, then summarise what you understood"}, {"type": "stop", "n": 3, "of": 4, "title": "Gathering Information", "sub": "Two perspectives, one story, and the three letters that keep you from missing the point", "ar": "المحطة التالتة: جمع المعلومات، والمنظورين، والتلات حروف اللي بيمنعوك تغيب عن العيان"}, {"type": "teach", "kicker": "BIOPSYCHOSOCIAL", "title": "From the disease to the person", "bullets": ["Gathering explores the problem from the biomedical and from the patient's perspective", "The aim is a well-supported clinical hypothesis, not a list of complaints", "The shift from a disease model to a biopsychosocial model is what makes the picture complete", "Biopsychosocial = biomedical findings + social background and context + the person's psychological links to the illness", "A psychosocial approach tells the illness story, and predicts how this person will experience and respond to it"], "ar": "جمع المعلومات مش قائمة شكاوى، ده بناء فرضية. والفرق الحقيقي إنك تنقل من نموذج المرض لنموذج biopsychosocial: الفحص والتحاليل، والخلفية الاجتماعية، وعلاقة الشخص النفسية بمرضه. الأسلوب النفسي-الاجتماعي بيحكي «قصة المرض» وبيتوقع الشخص ده هيتعامل إزاي."}, {"type": "teach", "kicker": "ACTIVE LISTENING", "title": "Listening is a technique, not a pause", "bullets": ["Active listening puts the patient at ease and signals interest", "It makes disclosure easier, without the patient feeling pressured", "It is both verbal and non-verbal", "Let the patient talk without interrupting", "Leave space for them to think before they answer", "An empathic clinician creates a space where the patient can disclose sensitive information without fearing judgement or a breach of confidentiality"], "ar": "الإنصات الفعّال مش سكوت، ده مهارة: بيريح العيان وبيقول له إني مهتم، وبيخلي الإفصاح أسهل من غير ضغط. ليه شكل كلامي وشكل جسمي، وبيتطلب إنك تسيبه يتكلم من غير مقاطعة وتسيب له مساحة يفكر قبل ما يجاوب."}, {"type": "mnemonic", "kicker": "MEMORY HOOK", "title": "ICE: the patient's three, and empathy above them", "items": [{"chip": "I", "text": "Ideas — what the patient thinks is going on"}, {"chip": "C", "text": "Concerns — what they are actually worried about"}, {"chip": "E", "text": "Expectations — what they want from this visit: an answer, reassurance, a test, a paper"}, {"chip": "EMPATHY", "text": "Cognitive understanding of their experience, communicated so it relieves suffering"}], "ar": "افتكر ICE: أفكار العيان، وقلقه الحقيقي، وهو مستني إيه من الزيارة (تشخيص، طمأنة، تحليل، أو ورقة). وفوقهم التعاطف: إنك تفهم تجربته وتوصّله إنك فهمت، لأن ده اللي بيخفف. التوقعات في الكتاب، والاختصار ICE إضافة للذاكرة. (+)"}, {"type": "teach", "kicker": "IMPACT ON LIFE", "title": "Ask what it stops them doing", "bullets": ["Functional impairment is a major threat to patients, especially when income or normal functioning is at stake", "Explore how far the condition limits them in practice", "Then explore how that limitation affects them emotionally", "A patient who cannot work because of back pain is a different problem from one who can"], "ar": "لازم تسأل: المرض ده بيمنعك تعمل إيه؟ الضرر الوظيفي خطر كبير، خصوصًا لو دخل العيان أو حياته اليومية على المحك. وبعدين تسأل الضرر ده بيثقل عليه إزاي نفسيًا. عيان مش قادر يشتغل بسبب ضهره مش نفس عيان بيشتغل عادي."}, {"type": "q", "id": 4, "kind": "check", "kicker": "QUICK CHECK", "title": "Gathering", "q": "A patient with migraines says: \"I just want to know it is not a tumour.\" In ICE terms, this is:", "options": ["An idea", "A concern", "An expectation", "A functional impairment"], "answer": 2, "explain": "ده expectation: هو جاي يطلب حاجة محددة من الزيارة، وهي الطمأنة والتشخيص الواضح. الفكرة هي تفسيره هو للمرض، والقلق هو اللي مخوفه، والضرر الوظيفي أثر المرض على حياته.", "answerText": "An expectation"}, {"type": "stop", "n": 4, "of": 4, "title": "Examination, Explanation, Closing", "sub": "Signposting, DCEPT, chunk and check, shared decisions, and the safety net", "ar": "المحطة الرابعة: الفحص والشرح والختام، من الـ signposting للـ safety netting"}, {"type": "teach", "kicker": "EXAMINATION", "title": "Signposting: say what you are about to do", "bullets": ["A thorough examination is an art, and it builds the relationship as well as the diagnosis", "Signposting means telling the patient what you are about to say or do", "It reduces anxiety and gives the patient a sense of control", "Do it with a concise summary of the last step and the next one"], "ar": "الفحص الجيد فن، وبيبني العلاقة مش بس التشخيص. والـ signposting يعني تقول للعيان إنت هتعمل إيه أو هتقول إيه، ده بيقلل قلقه ويديه إحساس إنه ماسك. اعملها بجملة قصيرة: «خلصنا كذا، دلوقتي هعمل كذا»."}, {"type": "mnemonic", "kicker": "MEMORY HOOK", "title": "DCEPT: the five things a patient needs to hear", "items": [{"chip": "D", "text": "Diagnosis — what it is"}, {"chip": "C", "text": "Cause of the condition — why it happened"}, {"chip": "E", "text": "Expected further course — what happens next"}, {"chip": "P", "text": "Prognosis — where it ends up"}, {"chip": "T", "text": "Treatment options — what can be done"}], "ar": "DCEPT: التشخيص، والسبب، والمسار المتوقع، وال prognoses، وخيارات العلاج. الخمسة دول هما اللي بيطلعوا في سؤال «إزاي تشرح للعيان»، وأي واحدة ناقصة معناها إن الشرح مش كامل."}, {"type": "table", "kicker": "MAKING IT STICK", "title": "Evidence-based ways to be understood", "cols": ["Technique", "What it means in the room"], "rows": [["Chunk and check", "Small pieces, then stop and confirm understanding before the next piece"], ["Plain words", "No jargon in diagnosis, prognosis or treatment options"], ["Repeat and summarise", "Say the important part more than once"], ["Ask them to repeat", "The patient repeats the instructions or the summary back"], ["Personalise the plan", "A plan for this patient, not a generic printed protocol"]], "ar": "خمس حيل مجربة: قسّم المعلومة واتأكد قبل ما تكمل، وابعد عن المصطلحات، وكرر ولخص، واطلب من العيان يعيد اللي فهمه، وخلي الخطة على مقاسه مش ورقة مطبوعة للكل."}, {"type": "teach", "kicker": "SHARED DECISION MAKING", "title": "Deciding together, not announcing", "bullets": ["A collaborative process where patient and professional reach a joint decision about care", "Share all the alternatives, with the benefits and harms of each", "Weigh them against the patient's values, preferences and circumstances", "It rests on evidence, your clinical expertise, and this patient's situation"], "ar": "القرار المشترك مش إنك تعلن الخطة، ده إنك تشارك البدائل بفوائدها وأضرارها، وتوازنها مع قيم العيان وظروفه. وبيقوم على ثلاث حاجات: الدليل، وخبرتك، وحالة العيان ده."}, {"type": "teach", "kicker": "CLOSING", "title": "Contract, safety-net, then summarise", "bullets": ["Closing is the last chance to confirm understanding and commitment", "Contract with the patient about the next steps of treatment", "Safety-netting: make sure they know how and when to seek help if they get worse or do not follow the expected path", "Then a brief clarification and summary"], "ar": "الختام فرصتك الأخيرة تتأكد إن العيان فاهم ومقتنع. اتفق معاه على الخطوات الجاية، وبعدين الـ safety netting: يعرف إزاي وإمتى يرجع لو حالته ساءت أو ماشية عكس المتوقع. وفي الآخر تلخيص قصير."}, {"type": "q", "id": 5, "kind": "check", "kicker": "QUICK CHECK", "title": "Safety netting", "q": "A patient with acute low back pain is sent home with analgesia. Which closing step most reduces the risk of harm?", "options": ["Telling him to come back if he feels like it", "Explaining exactly which new symptoms or changes mean he must return urgently", "Giving him a printed sheet of back exercises", "Booking a routine appointment in three months"], "answer": 1, "explain": "ده هو الـ safety netting: العيان يعرف العلامات اللي لو ظهرت يرجع فورًا. «لو حسيت بحاجة تعالى» مش كفاية، والورقة والموعد البعيد مش بديل عن إنه يعرف إمتى يرجع بسرعة.", "answerText": "Explaining exactly which new symptoms or changes mean he must return urgently"}, {"type": "ref", "kicker": "THE PITFALLS", "title": "Five ways this consultation goes wrong", "bullets": ["Interrupting the opening statement before the golden moment", "Asking closed questions from the first minute, so the real complaint never surfaces", "Explaining with jargon, then assuming it was understood", "Deciding for the patient without sharing the alternatives", "Ending without safety netting, so the patient does not know when to come back"], "ar": "خمس أخطاء: مقاطعة البداية، والبدء بأسئلة مقفولة، والشرح بالمصطلحات، والقرار من غير مشاركة، والختام من غير safety net. الخمسة دول مش في الكتاب كقائمة، لكنهم مستخرجين من اللي الكتاب بيحذر منه. (+)"}, {"type": "hy", "kicker": "HIGH-YIELD", "title": "The lines that get asked", "bullets": ["Nine consulting skills, with communication fundamental to all of them", "Five stages: initiating, gathering, examination, explanation and planning, closing", "The golden moment: do not interrupt the opening statement", "DCEPT: diagnosis, cause, expected course, prognosis, treatment options", "Chunk and check, plain words, teach-back, personalised plans", "Safety netting belongs to closing"], "ar": "السطور دي هي اللي بتتسأل: التسعة والمراحل الخمسة واللحظة الذهبية و DCEPT و chunk and check و safety netting. لو حفظتهم تقدر تجاوب أي سؤال في الموضوع."}, {"type": "case", "kicker": "ONE CASE", "title": "A consultation that goes wrong, then right", "bullets": ["A 34-year-old woman comes with three months of fatigue. You start asking closed questions about sleep and diet", "She answers in single words, and you write \"no obvious cause\"", "She then says: \"Actually, my husband lost his job and I am doing two jobs\"", "She has been to two other doctors, and both told her she needs vitamins"], "ar": "عيانة عندها تعب من تلات شهور. لو بدأت بأسئلة مقفولة هتاخد إجابات بكلمة وهتكتب «مفيش سبب واضح»، وبعدها هي نفسها هتقولك على الضغط اللي في بيتها. راجع: إيه اللي كان ناقص في البداية، وإزاي تعيد الجلسة صح، وإيه اللي تقوله في الشرح والختام."}, {"type": "q", "id": 6, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "The main mistake in the opening of this consultation was:", "options": ["Not examining her first", "Asking closed questions instead of letting her tell the story", "Not ordering blood tests", "Booking too long an appointment"], "answer": 1, "explain": "المشكلة إنك بدأت مقفول، فالعيانة ما حكتش. الكتاب بيقول ابدأ مفتوح، وسيب اللحظة الذهبية، وبعدين ضيّق. الفحص والتحاليل جايين بعد التاريخ مش قبله.", "answerText": "Asking closed questions instead of letting her tell the story"}, {"type": "q", "id": 7, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "Which question would best surface her expectations?", "options": ["Do you sleep well?", "Are you eating three meals a day?", "What are you hoping we can do for you today?", "Is there any family history of anaemia?"], "answer": 2, "explain": "السؤال ده بيسأل عن التوقعات مباشرة، وهو جزء من ICE. باقي الأسئلة مقفولة أو بتجمع معلومات، لكنها مش بتكشف هي مستنية إيه من الزيارة.", "answerText": "What are you hoping we can do for you today?"}, {"type": "q", "id": 8, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "You find no organic cause and think the fatigue is stress-related. The best closing is:", "options": ["Tell her there is nothing wrong and she should rest", "Explain what you found and did not find, discuss the options with her, agree a plan, and say exactly when to return", "Give her vitamins to satisfy her and review in six months", "Refer her to psychiatry without discussion"], "answer": 1, "explain": "ده شرح كامل مع قرار مشترك وخطة وسيفتي نت. «مفيش حاجة» بيطفي العيان، والفيتامينات مجاملة مش علاج، والتحويل من غير نقاش بيكسر الثقة.", "answerText": "Explain what you found and did not find, discuss the options with her, agree a plan, and say exactly when to return"}, {"type": "q", "id": 9, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Which stage of the consultation does safety netting belong to?", "options": ["Initiating the session", "Gathering information", "Explanation and planning", "Closing the session"], "answer": 3, "explain": "الـ safety netting جزء من الختام، جنب الاتفاق على الخطوات الجاية والتلخيص. مش في الشرح ولا في جمع المعلومات.", "answerText": "Closing the session"}, {"type": "q", "id": 10, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "\"Chunk and check\" means:", "options": ["Giving all the information at once, then asking if there are questions", "Giving small amounts of information and confirming understanding before continuing", "Checking the patient's vital signs between sentences", "Repeating the same sentence three times"], "answer": 1, "explain": "يعني قطع صغيرة، وكل قطعة تتأكد إنها وصلت قبل اللي بعدها. إلقاء كل حاجة مرة واحدة هو عكس المبدأ، والباقي مش تعريف المصطلح.", "answerText": "Giving small amounts of information and confirming understanding before continuing"}, {"type": "q", "id": 11, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Which is the best example of signposting?", "options": ["\"Lie down and I will examine your abdomen.\"", "\"I have examined your chest and it is clear; next I will listen to your heart.\"", "\"You need to lose weight.\"", "\"Take this twice a day.\""], "answer": 1, "explain": "الـ signposting بيلخص الخطوة اللي خلصت واللي جاية، فالعيان يبقى عارف هو فين. الأمر بالفحص أو النصيحة أو الدوا مش signposting.", "answerText": "\"I have examined your chest and it is clear; next I will listen to your heart.\""}, {"type": "q", "id": 12, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Shared decision making requires all of these EXCEPT:", "options": ["Sharing the benefits and harms of each option", "Considering the patient's values and circumstances", "Choosing the option with the highest success rate regardless of the patient's preference", "Relying on evidence and clinical expertise"], "answer": 2, "explain": "القرار المشترك بيفترض إن تفضيلات العيان جزء من القرار، مش حاجة تتخطاها. باقي الاختيارات كلها من تعريف الكتاب.", "answerText": "Choosing the option with the highest success rate regardless of the patient's preference"}, {"type": "mindmap", "kicker": "One page  ·  the whole topic", "title": "Topic 3 as a single picture", "center": "TOPIC 3\nConsultation skills", "branches": [{"label": "Nine skills", "leaves": ["interviewing, clinical, diagnostic", "management, communication, educative", "therapeutic, manual, counselling"]}, {"label": "1 Initiating", "leaves": ["prepare and reset", "rapport by body language", "open question first", "golden moment"]}, {"label": "2 Gathering", "leaves": ["biopsychosocial", "active listening", "ideas, concerns, expectations", "impact on life"]}, {"label": "3 Examination", "leaves": ["thorough, builds trust", "signposting"]}, {"label": "4 Explain and plan", "leaves": ["DCEPT", "chunk and check", "plain words, teach-back", "shared decision"]}, {"label": "5 Closing", "leaves": ["contract the next steps", "safety netting", "summarise"], "color": "coral"}], "foot": "(+) marks an addition not in the book: the ICE abbreviation and the pitfalls list. Redraw this from memory the night before."}], "total": 120, "questions": 12, "label": "Consultation", "canDo": ["تسمّي التسع مهارات، وتقول ليه التواصل أساس فيهم", "تعدّي الخمس مراحل بالترتيب من غير ما تبص", "تشرح اللحظة الذهبية، وإيه اللي بيضيع لو قاطعت المريض", "تسأل على ideas و concerns و expectations في جملة واحدة طبيعية", "تشرح DCEPT وتعمل chunk and check مع مريض حقيقي", "تقول إيه اللي لازم يكون في الـ safety netting قبل ما المريض يمشي"]};
+
+var KEY = 'fam551-topic3-v1';
+var state = {pos:0, ans:{}};
+var N = DATA.cards.length;
+var END = N; // the end screen is one past the last card
+
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){ var s = JSON.parse(raw); if(s && typeof s.pos === 'number'){ state.pos = Math.min(s.pos, END); state.ans = s.ans || {}; } }
+  }catch(e){}
+  var h = (location.hash || '').replace('#','');
+  var m = h.match(/c=(\d+)/);
+  if(m){ state.pos = Math.max(0, Math.min(END, parseInt(m[1],10)-1)); }
+  var p = h.match(/pick=(\d+)/);
+  if(p && state.pos < N){ var c = DATA.cards[state.pos]; if(c.type==='q'){ state.ans[c.id] = parseInt(p[1],10); } }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+function score(){
+  var n = 0;
+  DATA.cards.forEach(function(c){ if(c.type==='q' && state.ans[c.id] === c.answer) n++; });
+  return n*10;
+}
+function answered(){
+  var n = 0;
+  DATA.cards.forEach(function(c){ if(c.type==='q' && typeof state.ans[c.id] === 'number') n++; });
+  return n;
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function arBlock(t){ return t ? '<div class="ar">'+esc(t)+'</div>' : ''; }
+
+function list(items, cls){
+  return '<ul class="'+(cls||'pt')+'">'+items.map(function(b){ return '<li>'+esc(b)+'</li>'; }).join('')+'</ul>';
+}
+
+function cardHTML(c){
+  var k = c.kicker ? '<p class="kicker">'+esc(c.kicker)+'</p>' : '';
+  switch(c.type){
+    case 'intro':
+      return '<div class="card">'+
+        '<p class="kicker">'+esc(c.kicker)+'</p>'+
+        '<h1>'+esc(c.title)+'</h1>'+
+        '<p class="lead">'+esc(c.sub)+'</p>'+
+        arBlock(c.ar)+
+        '<p class="note">'+esc(c.meta)+'</p>'+
+        '</div>'+
+        '<div class="card">'+
+        '<p class="kicker">How it runs</p>'+
+        '<h2>'+esc(c.stopsTitle)+'</h2>'+
+        list(c.stops)+
+        '<div class="ar">'+esc(c.stopsAr)+'</div>'+
+        '<p class="hint">'+esc(c.hint)+'</p>'+
+        '</div>';
+
+    case 'stop':
+      return '<div class="card stop">'+
+        '<div class="num">'+c.n+'</div>'+
+        '<p class="kicker">Stop '+c.n+' of '+c.of+'</p>'+
+        '<h1>'+esc(c.title)+'</h1>'+
+        '<p class="sub">'+esc(c.sub)+'</p>'+
+        (c.ar ? '<div class="ar" style="background:rgba(255,255,255,.09);color:#E4E9F4">'+esc(c.ar)+'</div>' : '')+
+        '</div>';
+    case 'teach':
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'case':
+      return '<div class="card case">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'ref':
+      return '<div class="card ref">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'hy':
+      return '<div class="card hy">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'table':
+      var head = '<tr>'+c.cols.map(function(h){ return '<th>'+esc(h)+'</th>'; }).join('')+'</tr>';
+      var body = c.rows.map(function(r){ return '<tr>'+r.map(function(x){ return '<td>'+esc(x)+'</td>'; }).join('')+'</tr>'; }).join('');
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2><div class="tbl"><table><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'+arBlock(c.ar)+'</div>';
+    case 'mnemonic':
+      var rows = c.items.map(function(it){
+        return '<div class="mrow"><span class="chip">'+esc(it.chip)+'</span><span class="mtxt">'+esc(it.text)+'</span></div>';
+      }).join('');
+      return '<div class="card mn">'+k+'<h2>'+esc(c.title)+'</h2>'+rows+arBlock(c.ar)+'</div>';
+    case 'mindmap':
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2><div class="mm" id="mm"></div>'+
+             (c.foot ? '<p class="note">'+esc(c.foot)+'</p>' : '')+'</div>';
+    case 'q':
+      return questionHTML(c);
+    case 'end':
+      return endHTML();
+  }
+  return '';
+}
+
+function questionHTML(c){
+  var picked = state.ans[c.id];
+  var has = typeof picked === 'number';
+  var opts = c.options.map(function(o,i){
+    var cls = 'opt';
+    if(has){
+      if(i === c.answer) cls += ' right';
+      else if(i === picked) cls += ' wrong';
+      else cls += ' dim';
+    }
+    return '<button type="button" class="'+cls+'" data-i="'+i+'"'+(has?' disabled':'')+'>'+
+      '<span class="ltr">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span></button>';
+  }).join('');
+  var fb = '';
+  if(has){
+    var ok = picked === c.answer;
+    fb = '<div class="fb '+(ok?'good':'bad')+'">'+
+      '<span class="tag">'+(ok?'Right · +10 points':'Not this one · the answer is '+'ABCD'[c.answer])+'</span>'+
+      (ok ? esc(c.answerText) : '<b>'+esc(c.answerText)+'</b>')+
+      '<div class="why">'+esc(c.explain)+'</div></div>';
+  }
+  return '<div class="card">'+
+    '<p class="kicker">'+esc(c.kicker)+'</p>'+
+    '<h2>'+esc(c.title)+'</h2>'+
+    '<p style="font-size:18.5px;line-height:1.5;margin-bottom:16px">'+esc(c.q)+'</p>'+
+    opts+fb+
+    (has?'':'<p class="hint">Tap one answer. You cannot change it after, so decide first.</p>')+
+    '</div>';
+}
+
+function endHTML(){
+  var pts = score();
+  var q = answered();
+  var msg;
+  if(pts === DATA.total) msg = 'كل الأسئلة صح. الموضوع ده خلص فعلاً، مش شبه خلص.';
+  else if(pts >= DATA.total*0.8) msg = 'قوي جدًا. راجع الأسئلة اللي غلطت فيها مرة واحدة وكفاية.';
+  else if(pts >= DATA.total*0.5) msg = 'نص الطريق. أعِد الجزء اللي جبت فيه الغلط، وبعدها ارجع للأسئلة.';
+  else msg = 'لسه محتاج لفة تانية على الموضوع. ابدأ من الأول، وهتلاقي الأسئلة سهلة بعدها.';
+  var can = '';
+  if(DATA.canDo && DATA.canDo.length){
+    can = '<div class="cando">'+
+      '<p class="kicker">قبل ما تقفل</p>'+
+      '<p class="cando-lead">لو الموضوع قعد في دماغك، تقدر تعمل دول من غير ما تبص:</p>'+
+      '<ul>'+DATA.canDo.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
+      '</div>';
+  }
+  return '<div class="card end">'+
+    '<p class="kicker">'+esc(DATA.label)+' done</p>'+
+    '<div class="big-score">'+pts+'<small> / '+DATA.total+'</small></div>'+
+    '<p class="msg">'+esc(msg)+'</p>'+
+    '<p class="note">جاوبت '+q+' من '+DATA.questions+' · '+pts/10+' صح · '+(DATA.questions-q)+' لسه</p>'+
+    can+
+    '<button class="restart" type="button" id="restart">أعد الموضوع من الأول</button>'+
+    '</div>';
+}
+
+function render(){
+  var app = document.getElementById('app');
+  var c = state.pos < N ? DATA.cards[state.pos] : {type:'end'};
+  app.innerHTML = cardHTML(c);
+  // header
+  var total = END + 1;
+  document.getElementById('bar').style.width = Math.round(((state.pos+1)/total)*100) + '%';
+  document.getElementById('pos').textContent = (state.pos+1) + ' / ' + total;
+  var part = DATA.label;
+  for(var j=0;j<=Math.min(state.pos,N-1);j++){
+    var cc = DATA.cards[j];
+    if(cc.type === 'stop') part = 'Stop ' + cc.n + ' of ' + cc.of;
+  }
+  document.getElementById('part').textContent = part;
+  document.getElementById('score').textContent = score() + ' / ' + DATA.total;
+  document.getElementById('prev').disabled = state.pos === 0;
+  var nx = document.getElementById('next');
+  nx.textContent = state.pos === END-1 ? 'النتيجة' : 'التالي';
+  nx.style.display = state.pos >= END ? 'none' : 'block';
+  document.getElementById('prev').style.flex = state.pos >= END ? '1' : '0 0 32%';
+  window.scrollTo(0,0);
+  if(c.type === 'mindmap') drawMindmap(c);
+}
+
+/* ---- mind map: centre node, spine, curved branches ---- */
+function drawMindmap(c){
+  var host = document.getElementById('mm');
+  if(!host) return;
+  var lines = String(c.center).split('\n');
+  var tag = lines.length > 1 ? lines[0] : '';
+  var name = lines.length > 1 ? lines.slice(1).join(' ') : lines[0];
+  var html = '<div class="mmc"><b>'+esc(tag)+'</b><span>'+esc(name)+'</span></div>';
+  html += '<div class="mml">' + c.branches.map(function(b){
+    var hot = b.color === 'coral' ? ' hot' : '';
+    var inner = b.leaves.length > 1
+      ? '<ul>' + b.leaves.map(function(l){ return '<li>'+esc(l)+'</li>'; }).join('') + '</ul>'
+      : '<p class="one">'+esc(b.leaves[0])+'</p>';
+    return '<div class="br'+hot+'"><h4>'+esc(b.label)+'</h4>'+inner+'</div>';
+  }).join('') + '</div>';
+  html += '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>';
+  host.innerHTML = html;
+  requestAnimationFrame(function(){ paint(host); });
+}
+function paint(host){
+  var svg = host.querySelector('svg');
+  if(!svg) return;
+  var box = host.getBoundingClientRect();
+  var node = host.querySelector('.mmc');
+  var brs = [].slice.call(host.querySelectorAll('.br'));
+  if(!node || !brs.length) return;
+  var nb = node.getBoundingClientRect();
+  var sx = 18; // spine x
+  var top = nb.bottom - box.top - 6;
+  var last = brs[brs.length-1].getBoundingClientRect();
+  var bottom = last.top - box.top + 22;
+  svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+  svg.setAttribute('width', box.width); svg.setAttribute('height', box.height);
+  var d = 'M ' + sx + ' ' + top + ' L ' + sx + ' ' + bottom;
+  brs.forEach(function(b){
+    var r = b.getBoundingClientRect();
+    var y = r.top - box.top + 20;
+    var x = r.left - box.left;
+    d += ' M ' + sx + ' ' + y + ' L ' + (x - 10) + ' ' + y + ' Q ' + x + ' ' + y + ' ' + x + ' ' + y;
+  });
+  svg.innerHTML = '<path d="'+d+'" fill="none" stroke="#2C3E6B" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>';
+}
+
+/* ---- navigation ---- */
+function go(n){
+  state.pos = Math.max(0, Math.min(END, n));
+  save();
+  if(history.replaceState){ history.replaceState(null,'','#c='+(state.pos+1)); }
+  render();
+}
+document.getElementById('next').addEventListener('click', function(){ go(state.pos+1); });
+document.getElementById('prev').addEventListener('click', function(){ go(state.pos-1); });
+
+document.getElementById('app').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.opt') : null;
+  if(b && !b.disabled){
+    var c = DATA.cards[state.pos];
+    if(c && c.type === 'q' && typeof state.ans[c.id] !== 'number'){
+      state.ans[c.id] = parseInt(b.getAttribute('data-i'),10);
+      save(); render();
+      var fb = document.querySelector('.fb');
+      if(fb && fb.scrollIntoView){ fb.scrollIntoView({behavior:'smooth', block:'center'}); }
+      return;
+    }
+  }
+  if(e.target && e.target.id === 'restart'){
+    state = {pos:0, ans:{}};
+    save(); go(0);
+  }
+});
+
+/* swipe */
+var tx=0, ty=0, tracking=false;
+document.addEventListener('touchstart', function(e){
+  if(e.touches.length!==1) return;
+  tx = e.touches[0].clientX; ty = e.touches[0].clientY; tracking = true;
+}, {passive:true});
+document.addEventListener('touchend', function(e){
+  if(!tracking) return; tracking = false;
+  var t = e.changedTouches[0];
+  var dx = t.clientX - tx, dy = t.clientY - ty;
+  if(Math.abs(dx) > 70 && Math.abs(dy) < 50){ go(state.pos + (dx < 0 ? 1 : -1)); }
+}, {passive:true});
+
+window.addEventListener('resize', function(){
+  var c = state.pos < N ? DATA.cards[state.pos] : null;
+  if(c && c.type === 'mindmap'){ var h = document.getElementById('mm'); if(h) paint(h); }
+});
+
+load();
+render();
+</script>
+</body>
+</html>
