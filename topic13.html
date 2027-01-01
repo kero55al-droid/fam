@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF5EC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>FAM 551 · Topic 13 · Traveller medicine</title>
+<style>
+:root{
+  --paper:#FAF5EC; --card:#FFFFFF; --line:#EADFCB; --ink:#23252C; --muted:#6D6A63;
+  --navy:#2C3E6B; --navy-2:#E9ECF5; --amber:#B0601B; --amber-2:#FBEEDC;
+  --ok:#2E6B4C; --ok-2:#EAF4EE; --bad:#A5311F; --bad-2:#FBEAE6;
+  --ar-bg:#F4EDE1; --ar-ink:#3E3C36;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font:17px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 116px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,245,236,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:10px 16px 8px}
+.hin{max-width:720px;margin:0 auto}
+.topline{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ttl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.score{font-size:13.5px;font-weight:800;color:var(--amber);background:var(--amber-2);
+  border-radius:99px;padding:3px 11px;white-space:nowrap}
+.bar{height:6px;background:#E7DCC8;border-radius:99px;margin:9px 0 6px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--navy);border-radius:99px;transition:width .35s ease}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:.02em}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px 22px;
+  margin:16px 0;box-shadow:0 1px 2px rgba(35,37,44,.045)}
+.kicker{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);font-weight:800;margin:0 0 6px}
+h1{font-size:25px;line-height:1.24;margin:2px 0 10px;color:var(--navy);letter-spacing:-.01em}
+h2{font-size:20px;line-height:1.3;margin:2px 0 14px;color:var(--navy);letter-spacing:-.005em}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:#3B3D45}
+ul.pt{list-style:none;padding:0;margin:0}
+ul.pt li{position:relative;padding-left:22px;margin:0 0 13px;font-size:17.5px;line-height:1.55}
+ul.pt li:before{content:"•";position:absolute;left:3px;top:-1px;color:var(--navy);font-weight:800}
+ul.pt li:last-child{margin-bottom:0}
+.ar{direction:rtl;text-align:right;background:var(--ar-bg);border-radius:14px;padding:13px 15px;
+  margin-top:16px;font-size:16.5px;line-height:1.8;color:var(--ar-ink)}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+
+/* stop divider */
+.card.stop{background:var(--navy);border-color:var(--navy);color:#fff;min-height:44vh;
+  display:flex;flex-direction:column;justify-content:center}
+.card.stop .kicker{color:#F2C79B}
+.card.stop h1{color:#fff;font-size:27px}
+.card.stop .sub{color:#D7DEEC;font-size:17px;margin:0}
+.card.stop .num{font-size:44px;font-weight:800;color:#4E649B;line-height:1;margin-bottom:2px}
+
+/* table */
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:100%}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 11px;font-size:13px;
+  letter-spacing:.04em;text-transform:uppercase;font-weight:700;vertical-align:top}
+td{padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#FBF7F0}
+td:first-child{font-weight:700;color:var(--navy);white-space:normal}
+
+/* mnemonic */
+.card.mn{background:var(--amber-2);border-color:#EFD6B2}
+.card.mn .kicker{color:var(--amber)}
+.mrow{display:flex;align-items:flex-start;gap:13px;margin-bottom:12px}
+.mrow:last-of-type{margin-bottom:0}
+.chip{flex:0 0 auto;min-width:40px;height:40px;padding:0 8px;display:flex;align-items:center;justify-content:center;
+  background:var(--amber);color:#fff;border-radius:11px;font-weight:800;font-size:17px;letter-spacing:.02em}
+.mtxt{font-size:17px;line-height:1.45;padding-top:6px}
+.card.mn .ar{background:#F6E4CB}
+
+/* mind map */
+.mm{position:relative;margin-top:4px}
+.mm svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.mmc{background:var(--navy);color:#fff;border-radius:16px;padding:13px 16px;text-align:left;
+  margin:0 0 18px;position:relative;z-index:2}
+.mmc b{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#A9B8D8;margin-bottom:3px}
+.mmc span{font-size:16px;font-weight:800;line-height:1.3}
+.br{position:relative;background:#fff;border:1px solid var(--line);border-left:3px solid var(--navy);
+  border-radius:12px;padding:11px 13px;margin:0 0 12px 44px}
+.br.hot{border-left-color:var(--amber);background:#FDF6EC}
+.br h4{margin:0 0 6px;font-size:15.5px;color:var(--navy);line-height:1.3}
+.br.hot h4{color:var(--amber)}
+.br ul{list-style:none;padding:0;margin:0}
+.br li{font-size:14.5px;line-height:1.42;color:#3C3E46;padding-left:13px;position:relative;margin-bottom:5px}
+.br li:last-child{margin-bottom:0}
+.br li:before{content:"·";position:absolute;left:2px;color:var(--amber);font-weight:800}
+.br .one{font-size:14.5px;color:#3C3E46;margin:0}
+
+/* question */
+.opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;background:#fff;
+  border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;font:inherit;font-size:16.5px;
+  color:var(--ink);margin-bottom:10px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:last-of-type{margin-bottom:0}
+.opt .ltr{font-weight:800;color:var(--navy);flex:0 0 auto}
+.opt.right{border-color:var(--ok);background:var(--ok-2)}
+.opt.right .ltr{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-2)}
+.opt.wrong .ltr{color:var(--bad)}
+.opt.dim{opacity:.55}
+.fb{margin-top:14px;border-radius:14px;padding:13px 15px;font-size:16px;line-height:1.6}
+.fb.good{background:var(--ok-2);border:1px solid #C8E2D3}
+.fb.bad{background:var(--bad-2);border:1px solid #EFC9C0}
+.fb .tag{display:block;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.fb.good .tag{color:var(--ok)} .fb.bad .tag{color:var(--bad)}
+.fb .why{direction:rtl;text-align:right;margin-top:9px;color:var(--ar-ink);line-height:1.75}
+.hint{font-size:14px;color:var(--muted);margin:14px 0 0}
+
+/* referral block */
+.card.ref{background:var(--navy-2);border-color:#D3DAEA}
+.card.ref .kicker{color:var(--navy)}
+.card.ref ul.pt li:before{content:"→";color:var(--navy)}
+.card.ref .ar{background:#DFE5F1}
+
+/* high-yield */
+.card.hy{background:#FDF3E3;border-color:#F0DBB6}
+.card.hy .kicker{color:var(--amber)}
+.card.hy ul.pt li:before{content:"★";color:var(--amber);font-size:14px}
+
+/* case */
+.card.case{background:#fff;border-left:3px solid var(--amber)}
+
+/* end screen */
+.card.end{text-align:center;padding:26px 18px 28px}
+.big-score{font-size:52px;font-weight:800;color:var(--navy);line-height:1;letter-spacing:-.02em}
+.big-score small{font-size:20px;color:var(--muted);font-weight:700}
+.end .msg{margin:14px 0 4px;font-size:17px;color:#3B3D45}
+.cando{margin-top:20px;border-top:1px solid #E7DCC8;padding-top:16px;direction:rtl;text-align:right}
+.cando .kicker{text-align:right}
+.cando-lead{font-size:15px;color:var(--muted);margin:0 0 12px;line-height:1.5}
+.cando ul{list-style:none;margin:0;padding:0}
+.cando li{position:relative;padding:0 20px 0 0;margin:0 0 10px;font-size:16px;line-height:1.62;color:#3B3D45}
+.cando li:before{content:"\2713";position:absolute;right:0;top:0;color:var(--amber);font-weight:800}
+.restart{margin-top:18px;width:100%;background:var(--navy);color:#fff;border:none;border-radius:14px;
+  padding:15px;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(250,245,236,.96);
+  backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.nin{max-width:720px;margin:0 auto;display:flex;gap:10px}
+nav button{font:inherit;font-weight:800;border-radius:14px;padding:14px;cursor:pointer;border:1.5px solid transparent}
+#prev{flex:0 0 32%;background:#fff;border-color:var(--line);color:var(--navy)}
+#next{flex:1;background:var(--navy);color:#fff}
+#prev:disabled{opacity:.4}
+nav button:active{transform:translateY(1px)}
+
+@media print{
+  header,nav{display:none}
+  body{background:#fff}
+  .wrap{padding:0}
+  .card{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <div class="topline"><span class="ttl" id="htitle">FAM 551 · Topic 13</span><span class="score" id="score">0 / 140</span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="meta"><span id="pos">1 / 1</span><span id="part">Travel</span></div>
+  </div>
+</header>
+<div class="wrap"><main id="app"></main></div>
+<nav><div class="nin">
+  <button id="prev" type="button">السابق</button>
+  <button id="next" type="button">التالي</button>
+</div></nav>
+
+<script>
+const DATA = {"cards": [{"type": "intro", "kicker": "Family medicine · topic 13", "title": "Topic 13: Traveller Medicine", "sub": "The six weeks before the flight, what to eat and what to refuse, the vaccines that are compulsory, and the two illnesses that will find him anyway", "ar": "طب المسافر: الست أسابيع اللي قبل الطيارة، وتاكل إيه وترفض إيه، والتطعيمات الإجبارية، والمرضين اللي هيلاقوه على أي حال", "meta": "Book pages 74 to 76. 14 questions, 140 points. Paper: 10 January.", "stops": ["Stop 1 · The pre-travel consultation: timing, and the four things you establish", "Stop 2 · Health education: food, water, insects, medicines, and the flight itself", "Stop 3 · Vaccines, and travelling while pregnant", "Stop 4 · Traveller's diarrhoea and malaria: the numbers, the drugs, and the schedules", "Then the exam lines, one case, and fourteen questions you score yourself"], "hint": "The first question comes before any teaching on purpose: answer it, and if you get it wrong the Arabic why will tell you what this whole topic is for. Every question after it is the same shape. Your place and your score are kept on this device.", "stopsTitle": "Four stops, then the exam", "stopsAr": "أربع محطات: استشارة ما قبل السفر، والتوعية (أكل ومية وناموس ودوا ورحلة)، والتطعيمات والحمل، والإسهال والملاريا. وبعدهم السطور الامتحانية، وكيس، وأربعتاشر سؤال بدرجات."}, {"type": "q", "id": 1, "kind": "check", "kicker": "BEFORE WE START", "title": "The traveller who comes too late", "q": "A man flies to Nigeria in 5 days and asks what he needs. What is the honest answer?", "options": ["Nothing can be done now", "The consultation is ideally 4 to 6 weeks before departure, but it can still be done closer to travel, and some drugs are chosen precisely for last-minute travellers", "He must postpone the trip", "He needs only a yellow fever vaccine"], "answer": 1, "explain": "الاستشارة عادة ٤-٦ أسابيع قبل السفر، لكن الكتاب بيقول ينفع أقرب من كده لو لازم. وفيه أدوية وقاية ملاريا مخصوصة للمسافر المتأخر والرحلات القصيرة (atovaquone/proguanil و doxycycline و primaquine)، فالإجابة مش \"مفيش حاجة تتعمل\".", "answerText": "The consultation is ideally 4 to 6 weeks before departure, but it can still be done closer to travel, and some drugs are chosen precisely for last-minute travellers"}, {"type": "stop", "n": 1, "of": 4, "title": "The Pre-Travel Consultation", "sub": "When it happens, and the four things you have to know before you prescribe anything", "ar": "المحطة الأولى: استشارة ما قبل السفر — إمتى، والأربع حاجات اللي لازم تعرفها قبل أي وصفة"}, {"type": "teach", "kicker": "TIMING", "title": "Six weeks, and why", "bullets": ["The pre-travel consultation typically happens 4 to 6 weeks before departure", "It can be done closer to travel if necessary", "Travel carries morbidity and even mortality from infectious sources, from modes of transport, from environmental exposures, and from illnesses unrelated to travel"], "ar": "الاستشارة عادة ٤-٦ أسابيع قبل السفر، وينفع أقرب لو لازم. والسفر فيه مرض وربما وفاة من مصادر معدية، ومن وسائل النقل، ومن التعرض البيئي، ومن أمراض مستقلة عن السفر نفسه. الست أسابيع دي عشان التطعيمات تاخد وقتها."}, {"type": "teach", "kicker": "THE FOUR COMPONENTS", "title": "What the consultation must establish", "bullets": ["The patient's health status: infants, the elderly, pregnant women, and those with chronic illness or underlying conditions", "Potential medical needs: allergy to vaccine components, medication use, immunosuppression", "The itinerary: planned destinations, climate and altitude, rural or urban, duration of stay, accommodation, purpose of travel", "Vaccination and preventive medications, based on the destination's risks, such as malaria prophylaxis"], "ar": "أربع حاجات: الحالة الصحية (أطفال، مسنين، حوامل، أمراض مزمنة)، والاحتياجات الطبية (حساسية لمكونات التطعيم، أدوية، كبت مناعة)، وخط السفر (الأماكن والمناخ والارتفاع وريفي أو حضري ومدة الإقامة والسكن والغرض)، والتطعيمات والأدوية الوقائية حسب خطر المكان زي وقاية الملاريا. الخط هو اللي بيحدد كل حاجة بعده."}, {"type": "q", "id": 2, "kind": "check", "kicker": "QUICK CHECK", "title": "Itinerary", "q": "Which detail of the itinerary changes what you recommend?", "options": ["Only the destination country", "Rural or urban, altitude, season and duration, because each changes the exposure", "Only the duration", "None: the vaccine list is the same for everyone"], "answer": 1, "explain": "الخط مش اسم بلد وبس: ريف أو مدينة، وارتفاع، ومناخ، ومدة، وسكن، وغرض السفر، كلهم بيغيروا التعرض. ونفس البلد ممكن يحتاج توصية مختلفة لو المسافر هيفضل في المدينة أو هيدخل مناطق ريفية.", "answerText": "Rural or urban, altitude, season and duration, because each changes the exposure"}, {"type": "stop", "n": 2, "of": 4, "title": "Health Education", "sub": "Food, water, insects, medicines, and the two problems of the flight itself", "ar": "المحطة التانية: التوعية — أكل ومية وناموس ودوا، ومشكلتين في الطيارة نفسها"}, {"type": "teach", "kicker": "FOOD AND WATER", "title": "What is safe, in one line each", "bullets": ["Fruit is safe only when peeled", "Vegetables need to be fully cooked", "Avoid unpasteurised dairy products", "Avoid inadequately cooked fish or meat", "Water is safe only after it has been boiled", "Avoid ice cubes"], "ar": "الفاكهة آمنة بس لو مقشرة، والخضار لازم مستوية تمامًا، وابعد عن الألبان غير المبسترة والسمك واللحم غير المستويين، والمية آمنة بس بعد الغليان، وابعد عن مكعبات التلج. القاعدة اللي بتتسأل: مقشر أو مطبوخ أو مغلي."}, {"type": "teach", "kicker": "INSECTS", "title": "DEET and permethrin, with the numbers", "bullets": ["Use at least 20% DEET on clothing and exposed skin, to prevent mosquito-borne infections such as malaria, yellow fever and dengue", "Protection lasts several hours, but is reduced by swimming, washing, sweating, wiping and rain", "Clothing and bed netting can be treated with permethrin, which repels mosquitoes effectively for more than a week, even with washing"], "ar": "استخدم ٢٠٪ DEET على الأقل على الهدوم والجلد المكشوف لمنع الأمراض المنقولة بالناموس زي الملاريا والحمة الصفراء وحمى الضنك. والحماية بتدوم كام ساعة لكن بتقل بالسباحة والغسيل والعرق والمسح والمطر. والهدوم والناموسية ممكن تتغطى بالبيرمثرين، وبيطرد الناموس أكتر من أسبوع حتى مع الغسيل. النسبتين ٢٠٪ وأسبوع بيتسألوا."}, {"type": "teach", "kicker": "MEDICINES AND THE FLIGHT", "title": "Two things about the journey itself", "bullets": ["Travellers should bring adequate supplies of regularly used medications, because equivalent drugs may not be available at the destination", "Prolonged immobilisation in flight may cause venous thrombosis in people with existing thrombotic or venous disease", "So all travellers maintain hydration and move the lower extremities periodically, and compression stockings and loose clothing may help", "Travellers with upper respiratory infections may get ear or sinus pain from pressure differences through blocked eustachian tubes, relieved by decongestants", "Jet lag shows as impaired alertness during the desired wake time, and difficulty sleeping at the destination's sleep time"], "ar": "المسافر يجيب كمية كافية من أدويته المنتظمة لأن مثيلها ممكن مش موجود في المكان. والجلوس الطويل في الطيارة ممكن يعمل جلطات وريدية عند اللي عنده مرض وريدي أو جلطات سابقة، فكل المسافرين يشربوا مية ويتحركوا في الأطراف السفلية بشكل دوري، والجوارب الضاغطة والهدوم الواسعة بتساعد. واللي عنده التهاب تنفسي علوي ممكن يحس بوجع في الودن أو الجيوب من فرق الضغط، والـ decongestants بترتاح. والـ jet lag بيبان كضعف تركيز في وقت اليقظة وصعوبة نوم في وقت النوم بتاع المكان."}, {"type": "stop", "n": 3, "of": 4, "title": "Vaccines and Pregnancy", "sub": "Routine, required, recommended: three words that decide the whole list", "ar": "المحطة التالتة: التطعيمات والحمل — تلات كلمات بيقروا القائمة كلها"}, {"type": "table", "kicker": "THE THREE WORDS", "title": "Vaccines, by category", "cols": ["Category", "What is in it"], "rows": [["Routine", "Review the childhood programme and age-appropriate updates, regardless of travel"], ["Required, obligatory", "Yellow fever for parts of sub-Saharan Africa and tropical South America; meningococcal for Saudi Arabia during the Hajj, required by the Saudi government; COVID-19 should be offered"], ["Recommended", "Hepatitis A, hepatitis B, typhoid, meningococcal meningitis, Japanese encephalitis, rabies, tick-borne encephalitis, depending on trip risk"]], "ar": "التلات كلمات: روتيني (راجع برنامج الطفولة والتحديثات المناسبة للسن بغض النظر عن السفر)، ومطلوب إجباري (الحمة الصفراء لأجزاء من أفريقيا جنوب الصحراء وأمريكا الجنوبية المدارية، والمكورات السحائية للسعودية في الحج وهي مطلوبة من الحكومة السعودية، وكوفيد لازم يتعرض)، وموصى بيه (التهاب كبد A و B، والتيفويد، والمكورات السحائية، والتهاب الدماغ الياباني، وداء الكلب، والتهاب الدماغ المنقول بالقراد، حسب خطر الرحلة)."}, {"type": "teach", "kicker": "PREGNANCY", "title": "Flying, and the limits", "bullets": ["Most airlines allow women to fly up to 37 weeks of gestation, though individual policies vary", "Commercial airline travel is generally safe for women with uncomplicated pregnancies", "Women with complicated pregnancies that may be worsened by flight conditions, or that may need emergency care, should avoid air travel"], "ar": "أغلب شركات الطيران بتسمح بالسفر لحد ٣٧ أسبوع، لكن كل شركة سياستها. والسفر آمن عمومًا للحمل غير المعقد. والحمل المعقد اللي ممكن يسوء بظروف الطيارة أو يحتاج رعاية طارئة يمنع السفر. الرقم ٣٧ بيتسأل، والشرط هو تعقيد الحمل مش مجرد الحمل."}, {"type": "q", "id": 3, "kind": "check", "kicker": "QUICK CHECK", "title": "Required vaccines", "q": "Which vaccine is required, not just recommended, for a specific destination?", "options": ["Typhoid for India", "Yellow fever for parts of sub-Saharan Africa and tropical South America", "Rabies for Thailand", "Hepatitis A for Egypt"], "answer": 1, "explain": "الحمة الصفراء مطلوبة لأجزاء من أفريقيا جنوب الصحراء وأمريكا الجنوبية المدارية، والمكورات السحائية مطلوبة للسعودية في الحج. التيفويد وداء الكلب والتهاب كبد A موصى بيهم حسب الخطر، مش إجباريين.", "answerText": "Yellow fever for parts of sub-Saharan Africa and tropical South America"}, {"type": "stop", "n": 4, "of": 4, "title": "Diarrhoea and Malaria", "sub": "Forty to sixty percent, and the five drugs with five different schedules", "ar": "المحطة الرابعة: الإسهال والملاريا — ٤٠-٦٠٪، وخمس أدوية بخمس جداول مختلفة"}, {"type": "teach", "kicker": "THE NUMBERS", "title": "Traveller's diarrhoea: how common, and how it looks", "bullets": ["About 40% to 60% of travellers to developing countries develop diarrhoea", "Malaise, anorexia, nausea, vomiting and abdominal cramps", "Followed by sudden onset of watery diarrhoea 4 to 14 days after arrival", "Symptoms last 1 to 5 days"], "ar": "حوالي ٤٠-٦٠٪ من المسافرين للبلاد النامية بيعملوا إسهال. الأعراض: توعك وقلة شهية وغثيان وقيء ومغص، وبعدها إسهال مائي مفاجئ بعد ٤-١٤ يوم من الوصول، وبيستمر ١-٥ أيام. الأرقام دي بيتسأل عليها مباشرة."}, {"type": "table", "kicker": "PREVENTION", "title": "What works, and what does not", "cols": ["Measure", "The detail"], "rows": [["Traditional advice", "Avoid street food, tap water, raw foods and ice"], ["Hand washing", "Reduces risk by 30%"], ["Alcohol-based hand sanitizer", "Significantly reduces risk as well"], ["Prophylactic antibiotics", "Not routinely recommended"], ["Bismuth subsalicylate", "For particularly high-risk patients: 2 tablets four times daily for the trip, reduces risk by 50% to 65%"]], "ar": "النصيحة التقليدية: ابعد عن أكل الشارع ومية الحنفية والأكل النيء والتلج. وغسل الإيدين بيقلل الخطر ٣٠٪، والجيل الكحولي بيقلله كمان بفرق معنوي. والمضاد الحيوي الوقائي مش موصى بيه روتينيًا. والبزموت سبساليسيلات للمرضى عاليي الخطر: قرصين ٤ مرات يوميًا طول الرحلة، وبيقلل الخطر ٥٠-٦٥٪."}, {"type": "teach", "kicker": "TREATMENT", "title": "Fluids first, and when the antibiotic comes in", "bullets": ["Replace fluids: the first and most important treatment, replacing both volume and electrolytes", "Antibiotics for moderate to severe diarrhoea: more than 4 unformed stools daily, fever, or blood, pus or mucus in the stool", "Do not use antimotility agents for mild to moderate cases, and use them only in severe cases together with antibiotics", "Bismuth subsalicylate has antisecretory and antimicrobial properties, and reduces stool frequency and shortens illness: 15 mL or 2 tablets every 30 minutes for up to 8 doses", "Seek medical care with high fever, severe abdominal pain, bloody diarrhoea, vomiting, or when antibiotics have not helped"], "ar": "السوائل أول وأهم علاج، وتعيد الحجم والأملاح مع بعض. والمضاد الحيوي للمتوسط والشديد: أكتر من ٤ مرات براز غير متشكل يوميًا، أو حمى، أو دم أو صديد أو مخاط في البراز. ومضادات الحركة ممنوعة في الخفيف والمتوسط، وتستخدم في الشديد بس مع المضاد الحيوي. والبزموت بيقلل عدد المرات ويقصّر المرض: ١٥ مل أو قرصين كل ٣٠ دقيقة لحد ٨ جرعات. وتلتمس رعاية طبية مع حمى عالية أو وجع بطن شديد أو إسهال دموي أو قيء أو مضاد حيوي مش نافع."}, {"type": "q", "id": 4, "kind": "check", "kicker": "QUICK CHECK", "title": "Antibiotic or not", "q": "A traveller has 3 loose stools a day, no fever, no blood. What does the book advise?", "options": ["Start an antibiotic now", "Fluids, and no antibiotic: antibiotics are for more than 4 unformed stools daily, fever, or blood, pus or mucus", "Loperamide alone for a week", "Stop eating for 24 hours"], "answer": 1, "explain": "تلات مرات في اليوم بدون حمى ولا دم = خفيف. السوائل أول وأهم، والمضاد الحيوي للمتوسط والشديد: أكتر من ٤ مرات، أو حمى، أو دم/صديد/مخاط. ومضاد الحركة مش للخفيف والمتوسط.", "answerText": "Fluids, and no antibiotic: antibiotics are for more than 4 unformed stools daily, fever, or blood, pus or mucus"}, {"type": "teach", "kicker": "MALARIA", "title": "How it shows, and how you prevent it", "bullets": ["Initial manifestations are similar to flu-like symptoms in all malaria species", "The classic symptom is the paroxysm: cyclical sudden coldness, then shivering, then fever and sweating", "Prevention: clothing, insect repellent, and mosquito netting", "Travellers to endemic regions receive chemoprophylaxis", "The choice depends on whether the area has chloroquine-sensitive or chloroquine-resistant malaria"], "ar": "الأعراض الأولية شبيهة بالإنفلونزا في كل أنواع الملاريا. والعرض الكلاسيكي هو الـ paroxysm: برودة مفاجئة دورية، وبعدها رجفة، وبعدها حمى وعرق. والوقاية: هدوم وطارد حشرات وناموسية. والمسافرين للمناطق الموبوءة بياخدوا وقاية دوائية، واختيار الدواء بيعتمد على إن المنطقة حساسة للكلوروكين أو مقاومة ليه."}, {"type": "table", "kicker": "CHEMOPROPHYLAXIS", "title": "Five drugs, two schedules", "cols": ["Drug", "Schedule and best use"], "rows": [["Atovaquone/proguanil", "Daily; start 1 to 2 days before, continue during, and for 7 days after. Good for last-minute travellers and short trips"], ["Chloroquine", "Weekly; start 1 to 2 weeks before, weekly during, and for 4 weeks after. Good for long trips"], ["Doxycycline", "Daily; start 1 to 2 days before, during, and for 4 weeks after. Good for last-minute travellers"], ["Mefloquine", "Weekly; start 1 to 2 weeks before, weekly during, and for 4 weeks after. Good for long trips"], ["Primaquine", "Daily; start 1 to 2 days before, during, and for 7 days after. Good for last-minute travellers and short trips"], ["In pregnancy", "Chloroquine and mefloquine"]], "ar": "خمس أدوية بجدولين: الـ daily (أتوفاكوون/بروجوانيل ودوكسيسيكلين وپريماكين) بيبدأ ١-٢ يوم قبل، والدوكسيسيكلين بيكمل ٤ أسابيع بعد، والتانيين ٧ أيام بعد. والـ weekly (كلوروكين وميفلوكين) بيبدأ ١-٢ أسبوع قبل ويكمل ٤ أسابيع بعد، وهو الأنسب للرحلات الطويلة لأنه مرة في الأسبوع. والحوامل: كلوروكين وميفلوكين بس."}, {"type": "q", "id": 5, "kind": "check", "kicker": "QUICK CHECK", "title": "Prophylaxis choice", "q": "A traveller leaves in 2 days for a 10-day trip to a chloroquine-resistant area. Which prophylaxis fits best?", "options": ["Chloroquine weekly", "Atovaquone/proguanil daily, starting 1 to 2 days before and continuing 7 days after", "Mefloquine weekly starting 2 weeks before", "No prophylaxis for a short trip"], "answer": 1, "explain": "الرحلات القصيرة والمتأخرة تناسب atovaquone/proguanil (يومي، يبدأ ١-٢ يوم قبل، ويكمل ٧ أيام بعد). والكلوروكين والميفلوكين محتاجين بداية قبل السفر بأسبوع-اتنين ومش مناسبين لمسافر بعد يومين، والمنطقة مقاومة للكلوروكين أصلًا.", "answerText": "Atovaquone/proguanil daily, starting 1 to 2 days before and continuing 7 days after"}, {"type": "ref", "kicker": "THE PITFALLS", "title": "Seven ways this topic gets answered wrong", "bullets": ["Telling a last-minute traveller nothing can be done", "Saying \"drink bottled water\" and leaving the ice cubes alone", "Giving a prophylactic antibiotic for traveller's diarrhoea as routine", "Giving an antimotility drug alone in a severe case", "Giving chloroquine prophylaxis in a chloroquine-resistant area", "Starting mefloquine two days before departure", "Clearing a woman with a complicated pregnancy to fly because she is under 37 weeks"], "ar": "سبع غلطات: تقول للمسافر المتأخر مفيش حاجة تتعمل. أو تقول \"اشرب مية معلبة\" وتسيب التلج. أو تدي مضاد حيوي وقائي للإسهال روتينيًا. أو تدي مضاد حركة لوحده في حالة شديدة. أو تدي كلوروكين في منطقة مقاومة. أو تبدأ ميفلوكين يومين قبل السفر (لازم أسبوع-اتنين). أو تسمح بحمل معقد بالسفر لمجرد إنها تحت ٣٧ أسبوع."}, {"type": "hy", "kicker": "HIGH-YIELD", "title": "The lines that get asked", "bullets": ["Consultation 4 to 6 weeks before departure", "Food: peeled fruit, fully cooked vegetables; water: boiled, no ice", "DEET at least 20%; permethrin on clothes and nets for more than a week", "Yellow fever required for sub-Saharan Africa and tropical South America; meningococcal for Hajj", "Flying up to 37 weeks in uncomplicated pregnancy", "Traveller's diarrhoea in 40% to 60%; hand washing cuts 30%; bismuth cuts 50% to 65%", "Antibiotics if more than 4 stools a day, fever, or blood, pus or mucus", "Bismuth treatment: 15 mL or 2 tablets every 30 minutes, up to 8 doses", "Malaria: daily drugs start 1 to 2 days before; weekly drugs 1 to 2 weeks before, 4 weeks after", "Pregnancy prophylaxis: chloroquine and mefloquine"], "ar": "السطور اللي بتتسأل: الاستشارة ٤-٦ أسابيع قبل السفر. والأكل: فاكهة مقشرة وخضار مستوية، والمية مغلية ومن غير تلج. و DEET ٢٠٪ على الأقل، وبيرمثرين للهدوم والناموسية أكتر من أسبوع. والحمة الصفراء مطلوبة لأفريقيا جنوب الصحراء وأمريكا الجنوبية المدارية، والمكورات السحائية للحج. والسفر لحد ٣٧ أسبوع في الحمل غير المعقد. والإسهال في ٤٠-٦٠٪، وغسل الإيدين بيقلل ٣٠٪، والبزموت ٥٠-٦٥٪. والمضاد الحيوي لو أكتر من ٤ مرات أو حمى أو دم/صديد/مخاط. والبزموت ١٥ مل أو قرصين كل ٣٠ دقيقة لحد ٨ جرعات. والملاريا: الأدوية اليومية تبدأ ١-٢ يوم قبل، والأسبوعية ١-٢ أسبوع قبل و٤ أسابيع بعد. والحوامل: كلوروكين وميفلوكين."}, {"type": "case", "kicker": "ONE CASE", "title": "A family of four, three weeks before", "bullets": ["Father 45, mother 34 and pregnant 20 weeks, two children aged 6 and 9", "Two weeks in rural Kenya, then five days in Mombasa, then home", "The father asks whether he can just take antibiotics daily to avoid diarrhoea", "The mother asks whether she can fly and what she can take for malaria"], "ar": "أسرة من أربعة، تلات أسابيع قبل السفر: أب ٤٥ سنة، وأم ٣٤ حامل في الأسبوع ٢٠، وطفلين ٦ و٩ سنين. أسبوعين في ريف كينيا، وبعدهم ٥ أيام في مومباسا، وبعدها البيت. الأب بيسأل ينفع ياخد مضاد حيوي يومي عشان ما يعملش إسهال، والأم بتسأل تنفع تسافر وتاخد إيه للملاريا."}, {"type": "q", "id": 6, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "The father's daily antibiotic for diarrhoea prevention:", "options": ["Yes, that is the standard advice", "No: prophylactic antibiotics are not routinely recommended; hand washing and, for high risk, bismuth subsalicylate are the prevention", "Yes, but only for the children", "Only if he takes probiotics too"], "answer": 1, "explain": "المضاد الحيوي الوقائي مش موصى بيه روتينيًا. الوقاية: نصيحة الأكل والمية، وغسل الإيدين بيقلل ٣٠٪، والجيل الكحولي كمان، والبزموت لعاليي الخطر بيقلل ٥٠-٦٥٪.", "answerText": "No: prophylactic antibiotics are not routinely recommended; hand washing and, for high risk, bismuth subsalicylate are the prevention"}, {"type": "q", "id": 7, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "The pregnant mother and malaria:", "options": ["No prophylaxis in pregnancy", "Chloroquine or mefloquine are the options in pregnancy", "Doxycycline is safest", "Primaquine"], "answer": 1, "explain": "الوقاية في الحمل: كلوروكين وميفلوكين. والدوكسيسيكلين والپريماكين مش الخيار في الحمل حسب الكتاب، والوقاية مطلوبة في منطقة موبوءة زي كينيا.", "answerText": "Chloroquine or mefloquine are the options in pregnancy"}, {"type": "q", "id": 8, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "For the children in rural Kenya, the insect advice is:", "options": ["Any repellent at any strength", "At least 20% DEET on skin and clothing, plus treated bed nets", "Only long sleeves", "Vitamin B tablets"], "answer": 1, "explain": "٢٠٪ DEET على الأقل على الجلد المكشوف والهدوم، مع ناموسية معالجة بالبيرمثرين، والهدوم المغطية. الحماية بتقل بالسباحة والغسل والعرق والمطر، فلازم إعادة الاستخدام.", "answerText": "At least 20% DEET on skin and clothing, plus treated bed nets"}, {"type": "q", "id": 9, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "The mother, at 20 weeks with an uncomplicated pregnancy:", "options": ["Cannot fly at all", "Can fly: most airlines allow up to 37 weeks, and travel is generally safe in uncomplicated pregnancy", "Needs a doctor on board", "Should fly only in the first trimester"], "answer": 1, "explain": "حمل غير معقد: السفر آمن وأغلب الشركات بتسمح لحد ٣٧ أسبوع. الحمل المعقد اللي ممكن يسوء بظروف الطيارة أو يحتاج رعاية طارئة هو اللي يمنع السفر.", "answerText": "Can fly: most airlines allow up to 37 weeks, and travel is generally safe in uncomplicated pregnancy"}, {"type": "q", "id": 10, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Traveller's diarrhoea develops in what proportion of travellers to developing countries?", "options": ["5% to 10%", "40% to 60%", "80% to 90%", "Under 1%"], "answer": 1, "explain": "٤٠-٦٠٪، والأعراض بتبدأ بعد ٤-١٤ يوم من الوصول وبتستمر ١-٥ أيام. الرقم ده بيتسأل زي ما هو.", "answerText": "40% to 60%"}, {"type": "q", "id": 11, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Which is the first and most important treatment for traveller's diarrhoea?", "options": ["An antibiotic", "Fluid and electrolyte replacement", "An antimotility agent", "Bismuth only"], "answer": 1, "explain": "تعويض السوائل والأملاح هو الأول والأهم. والمضاد الحيوي للمتوسط والشديد، ومضاد الحركة في الشديد بس مع المضاد الحيوي.", "answerText": "Fluid and electrolyte replacement"}, {"type": "q", "id": 12, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "The classic malaria paroxysm is:", "options": ["Sudden coldness, then shivering, then fever and sweating", "A dry cough followed by rash", "Painful joints only", "Diarrhoea for a week"], "answer": 0, "explain": "الـ paroxysm: برودة مفاجئة، وبعدها رجفة، وبعدها حمى وعرق، وده العرض الكلاسيكي. والأعراض الأولية شبيهة بالإنفلونزا في كل الأنواع.", "answerText": "Sudden coldness, then shivering, then fever and sweating"}, {"type": "q", "id": 13, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Chloroquine prophylaxis is started:", "options": ["1 to 2 days before travel", "1 to 2 weeks before travel, and continued 4 weeks after leaving", "On the day of arrival", "Only after a positive blood film"], "answer": 1, "explain": "الكلوروكين أسبوعي: يبدأ ١-٢ أسبوع قبل، ويكمل أسبوعيًا أثناء السفر، و٤ أسابيع بعد المغادرة. والبداية القصيرة ١-٢ يوم للأدوية اليومية زي الأتوفاكوون/بروجوانيل والدوكسيسيكلين.", "answerText": "1 to 2 weeks before travel, and continued 4 weeks after leaving"}, {"type": "q", "id": 14, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Prolonged immobilisation in flight is a risk mainly for:", "options": ["Dehydration only", "Venous thrombosis in people with existing thrombotic or venous disease", "Hearing loss", "Jet lag"], "answer": 1, "explain": "الجلوس الطويل خطر جلطات وريدية عند اللي عنده مرض وريدي أو جلطات سابقة، ولذلك الترطيب وتحريك الأطراف والجوارب الضاغطة. وفرق الضغط خطر تاني للودن والجيوب، والـ jet lag حاجة تالتة.", "answerText": "Venous thrombosis in people with existing thrombotic or venous disease"}, {"type": "mindmap", "kicker": "One page  ·  the whole topic", "title": "Topic 13 as a single picture", "center": "TOPIC 13\nTravel", "branches": [{"label": "Before", "leaves": ["4-6 weeks", "health status", "itinerary", "vaccines + prophylaxis"]}, {"label": "Food and water", "leaves": ["peel it, cook it, boil it", "no ice", "no unpasteurised dairy"]}, {"label": "Insects", "leaves": ["DEET 20%+", "permethrin > 1 week", "net + clothing"]}, {"label": "Vaccines", "leaves": ["routine", "required: yellow fever, Hajj meningococcal", "recommended: A, B, typhoid, JE, rabies"], "color": "coral"}, {"label": "Flight", "leaves": ["37 weeks", "hydration, move legs", "decongestant for ears"]}, {"label": "Diarrhoea", "leaves": ["40-60%", "fluids first", "abx if >4 or fever or blood", "bismuth 8 doses"], "color": "coral"}, {"label": "Malaria", "leaves": ["daily 1-2 days before", "weekly 1-2 weeks before", "4 weeks after", "pregnancy: chloroquine, mefloquine"], "color": "coral"}], "foot": "(+) marks an addition not in the book: the pitfalls list. Redraw this from memory the night before."}], "total": 140, "questions": 14, "label": "Travel", "canDo": ["تدي نصيحة الأكل والمية والناموس بأرقامها الصح قبل السفر", "تفرّق التطعيم الإجباري من الموصى بيه وتقول كل واحد لمين", "تشرح لمريض الإسهال: إمتى سوائل بس، وإمتى مضاد حيوي، وليه مضاد الحركة مش لكل حد", "تحسب نسبة الإسهال في المسافرين وتشرح دور غسل الإيدين والـ bismuth", "تختار الـ chemoprophylaxis للملاريا بالجدول والفرق بين الـ daily والـ weekly", "تعرف مين ممنوع يسافر بالطيارة ومين ينفع، ومين ياخد وقاية الملاريا من الحوامل"]};
+
+var KEY = 'fam551-topic13-v1';
+var state = {pos:0, ans:{}};
+var N = DATA.cards.length;
+var END = N; // the end screen is one past the last card
+
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){ var s = JSON.parse(raw); if(s && typeof s.pos === 'number'){ state.pos = Math.min(s.pos, END); state.ans = s.ans || {}; } }
+  }catch(e){}
+  var h = (location.hash || '').replace('#','');
+  var m = h.match(/c=(\d+)/);
+  if(m){ state.pos = Math.max(0, Math.min(END, parseInt(m[1],10)-1)); }
+  var p = h.match(/pick=(\d+)/);
+  if(p && state.pos < N){ var c = DATA.cards[state.pos]; if(c.type==='q'){ state.ans[c.id] = parseInt(p[1],10); } }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+function score(){
+  var n = 0;
+  DATA.cards.forEach(function(c){ if(c.type==='q' && state.ans[c.id] === c.answer) n++; });
+  return n*10;
+}
+function answered(){
+  var n = 0;
+  DATA.cards.forEach(function(c){ if(c.type==='q' && typeof state.ans[c.id] === 'number') n++; });
+  return n;
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function arBlock(t){ return t ? '<div class="ar">'+esc(t)+'</div>' : ''; }
+
+function list(items, cls){
+  return '<ul class="'+(cls||'pt')+'">'+items.map(function(b){ return '<li>'+esc(b)+'</li>'; }).join('')+'</ul>';
+}
+
+function cardHTML(c){
+  var k = c.kicker ? '<p class="kicker">'+esc(c.kicker)+'</p>' : '';
+  switch(c.type){
+    case 'intro':
+      return '<div class="card">'+
+        '<p class="kicker">'+esc(c.kicker)+'</p>'+
+        '<h1>'+esc(c.title)+'</h1>'+
+        '<p class="lead">'+esc(c.sub)+'</p>'+
+        arBlock(c.ar)+
+        '<p class="note">'+esc(c.meta)+'</p>'+
+        '</div>'+
+        '<div class="card">'+
+        '<p class="kicker">How it runs</p>'+
+        '<h2>'+esc(c.stopsTitle)+'</h2>'+
+        list(c.stops)+
+        '<div class="ar">'+esc(c.stopsAr)+'</div>'+
+        '<p class="hint">'+esc(c.hint)+'</p>'+
+        '</div>';
+
+    case 'stop':
+      return '<div class="card stop">'+
+        '<div class="num">'+c.n+'</div>'+
+        '<p class="kicker">Stop '+c.n+' of '+c.of+'</p>'+
+        '<h1>'+esc(c.title)+'</h1>'+
+        '<p class="sub">'+esc(c.sub)+'</p>'+
+        (c.ar ? '<div class="ar" style="background:rgba(255,255,255,.09);color:#E4E9F4">'+esc(c.ar)+'</div>' : '')+
+        '</div>';
+    case 'teach':
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'case':
+      return '<div class="card case">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'ref':
+      return '<div class="card ref">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'hy':
+      return '<div class="card hy">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'table':
+      var head = '<tr>'+c.cols.map(function(h){ return '<th>'+esc(h)+'</th>'; }).join('')+'</tr>';
+      var body = c.rows.map(function(r){ return '<tr>'+r.map(function(x){ return '<td>'+esc(x)+'</td>'; }).join('')+'</tr>'; }).join('');
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2><div class="tbl"><table><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'+arBlock(c.ar)+'</div>';
+    case 'mnemonic':
+      var rows = c.items.map(function(it){
+        return '<div class="mrow"><span class="chip">'+esc(it.chip)+'</span><span class="mtxt">'+esc(it.text)+'</span></div>';
+      }).join('');
+      return '<div class="card mn">'+k+'<h2>'+esc(c.title)+'</h2>'+rows+arBlock(c.ar)+'</div>';
+    case 'mindmap':
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2><div class="mm" id="mm"></div>'+
+             (c.foot ? '<p class="note">'+esc(c.foot)+'</p>' : '')+'</div>';
+    case 'q':
+      return questionHTML(c);
+    case 'end':
+      return endHTML();
+  }
+  return '';
+}
+
+function questionHTML(c){
+  var picked = state.ans[c.id];
+  var has = typeof picked === 'number';
+  var opts = c.options.map(function(o,i){
+    var cls = 'opt';
+    if(has){
+      if(i === c.answer) cls += ' right';
+      else if(i === picked) cls += ' wrong';
+      else cls += ' dim';
+    }
+    return '<button type="button" class="'+cls+'" data-i="'+i+'"'+(has?' disabled':'')+'>'+
+      '<span class="ltr">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span></button>';
+  }).join('');
+  var fb = '';
+  if(has){
+    var ok = picked === c.answer;
+    fb = '<div class="fb '+(ok?'good':'bad')+'">'+
+      '<span class="tag">'+(ok?'Right · +10 points':'Not this one · the answer is '+'ABCD'[c.answer])+'</span>'+
+      (ok ? esc(c.answerText) : '<b>'+esc(c.answerText)+'</b>')+
+      '<div class="why">'+esc(c.explain)+'</div></div>';
+  }
+  return '<div class="card">'+
+    '<p class="kicker">'+esc(c.kicker)+'</p>'+
+    '<h2>'+esc(c.title)+'</h2>'+
+    '<p style="font-size:18.5px;line-height:1.5;margin-bottom:16px">'+esc(c.q)+'</p>'+
+    opts+fb+
+    (has?'':'<p class="hint">Tap one answer. You cannot change it after, so decide first.</p>')+
+    '</div>';
+}
+
+function endHTML(){
+  var pts = score();
+  var q = answered();
+  var msg;
+  if(pts === DATA.total) msg = 'كل الأسئلة صح. الموضوع ده خلص فعلاً، مش شبه خلص.';
+  else if(pts >= DATA.total*0.8) msg = 'قوي جدًا. راجع الأسئلة اللي غلطت فيها مرة واحدة وكفاية.';
+  else if(pts >= DATA.total*0.5) msg = 'نص الطريق. أعِد الجزء اللي جبت فيه الغلط، وبعدها ارجع للأسئلة.';
+  else msg = 'لسه محتاج لفة تانية على الموضوع. ابدأ من الأول، وهتلاقي الأسئلة سهلة بعدها.';
+  var can = '';
+  if(DATA.canDo && DATA.canDo.length){
+    can = '<div class="cando">'+
+      '<p class="kicker">قبل ما تقفل</p>'+
+      '<p class="cando-lead">لو الموضوع قعد في دماغك، تقدر تعمل دول من غير ما تبص:</p>'+
+      '<ul>'+DATA.canDo.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
+      '</div>';
+  }
+  return '<div class="card end">'+
+    '<p class="kicker">'+esc(DATA.label)+' done</p>'+
+    '<div class="big-score">'+pts+'<small> / '+DATA.total+'</small></div>'+
+    '<p class="msg">'+esc(msg)+'</p>'+
+    '<p class="note">جاوبت '+q+' من '+DATA.questions+' · '+pts/10+' صح · '+(DATA.questions-q)+' لسه</p>'+
+    can+
+    '<button class="restart" type="button" id="restart">أعد الموضوع من الأول</button>'+
+    '</div>';
+}
+
+function render(){
+  var app = document.getElementById('app');
+  var c = state.pos < N ? DATA.cards[state.pos] : {type:'end'};
+  app.innerHTML = cardHTML(c);
+  // header
+  var total = END + 1;
+  document.getElementById('bar').style.width = Math.round(((state.pos+1)/total)*100) + '%';
+  document.getElementById('pos').textContent = (state.pos+1) + ' / ' + total;
+  var part = DATA.label;
+  for(var j=0;j<=Math.min(state.pos,N-1);j++){
+    var cc = DATA.cards[j];
+    if(cc.type === 'stop') part = 'Stop ' + cc.n + ' of ' + cc.of;
+  }
+  document.getElementById('part').textContent = part;
+  document.getElementById('score').textContent = score() + ' / ' + DATA.total;
+  document.getElementById('prev').disabled = state.pos === 0;
+  var nx = document.getElementById('next');
+  nx.textContent = state.pos === END-1 ? 'النتيجة' : 'التالي';
+  nx.style.display = state.pos >= END ? 'none' : 'block';
+  document.getElementById('prev').style.flex = state.pos >= END ? '1' : '0 0 32%';
+  window.scrollTo(0,0);
+  if(c.type === 'mindmap') drawMindmap(c);
+}
+
+/* ---- mind map: centre node, spine, curved branches ---- */
+function drawMindmap(c){
+  var host = document.getElementById('mm');
+  if(!host) return;
+  var lines = String(c.center).split('\n');
+  var tag = lines.length > 1 ? lines[0] : '';
+  var name = lines.length > 1 ? lines.slice(1).join(' ') : lines[0];
+  var html = '<div class="mmc"><b>'+esc(tag)+'</b><span>'+esc(name)+'</span></div>';
+  html += '<div class="mml">' + c.branches.map(function(b){
+    var hot = b.color === 'coral' ? ' hot' : '';
+    var inner = b.leaves.length > 1
+      ? '<ul>' + b.leaves.map(function(l){ return '<li>'+esc(l)+'</li>'; }).join('') + '</ul>'
+      : '<p class="one">'+esc(b.leaves[0])+'</p>';
+    return '<div class="br'+hot+'"><h4>'+esc(b.label)+'</h4>'+inner+'</div>';
+  }).join('') + '</div>';
+  html += '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>';
+  host.innerHTML = html;
+  requestAnimationFrame(function(){ paint(host); });
+}
+function paint(host){
+  var svg = host.querySelector('svg');
+  if(!svg) return;
+  var box = host.getBoundingClientRect();
+  var node = host.querySelector('.mmc');
+  var brs = [].slice.call(host.querySelectorAll('.br'));
+  if(!node || !brs.length) return;
+  var nb = node.getBoundingClientRect();
+  var sx = 18; // spine x
+  var top = nb.bottom - box.top - 6;
+  var last = brs[brs.length-1].getBoundingClientRect();
+  var bottom = last.top - box.top + 22;
+  svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+  svg.setAttribute('width', box.width); svg.setAttribute('height', box.height);
+  var d = 'M ' + sx + ' ' + top + ' L ' + sx + ' ' + bottom;
+  brs.forEach(function(b){
+    var r = b.getBoundingClientRect();
+    var y = r.top - box.top + 20;
+    var x = r.left - box.left;
+    d += ' M ' + sx + ' ' + y + ' L ' + (x - 10) + ' ' + y + ' Q ' + x + ' ' + y + ' ' + x + ' ' + y;
+  });
+  svg.innerHTML = '<path d="'+d+'" fill="none" stroke="#2C3E6B" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>';
+}
+
+/* ---- navigation ---- */
+function go(n){
+  state.pos = Math.max(0, Math.min(END, n));
+  save();
+  if(history.replaceState){ history.replaceState(null,'','#c='+(state.pos+1)); }
+  render();
+}
+document.getElementById('next').addEventListener('click', function(){ go(state.pos+1); });
+document.getElementById('prev').addEventListener('click', function(){ go(state.pos-1); });
+
+document.getElementById('app').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.opt') : null;
+  if(b && !b.disabled){
+    var c = DATA.cards[state.pos];
+    if(c && c.type === 'q' && typeof state.ans[c.id] !== 'number'){
+      state.ans[c.id] = parseInt(b.getAttribute('data-i'),10);
+      save(); render();
+      var fb = document.querySelector('.fb');
+      if(fb && fb.scrollIntoView){ fb.scrollIntoView({behavior:'smooth', block:'center'}); }
+      return;
+    }
+  }
+  if(e.target && e.target.id === 'restart'){
+    state = {pos:0, ans:{}};
+    save(); go(0);
+  }
+});
+
+/* swipe */
+var tx=0, ty=0, tracking=false;
+document.addEventListener('touchstart', function(e){
+  if(e.touches.length!==1) return;
+  tx = e.touches[0].clientX; ty = e.touches[0].clientY; tracking = true;
+}, {passive:true});
+document.addEventListener('touchend', function(e){
+  if(!tracking) return; tracking = false;
+  var t = e.changedTouches[0];
+  var dx = t.clientX - tx, dy = t.clientY - ty;
+  if(Math.abs(dx) > 70 && Math.abs(dy) < 50){ go(state.pos + (dx < 0 ? 1 : -1)); }
+}, {passive:true});
+
+window.addEventListener('resize', function(){
+  var c = state.pos < N ? DATA.cards[state.pos] : null;
+  if(c && c.type === 'mindmap'){ var h = document.getElementById('mm'); if(h) paint(h); }
+});
+
+load();
+render();
+</script>
+</body>
+</html>
