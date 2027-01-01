@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF5EC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>FAM 551 · Topic 7 · Common child problems</title>
+<style>
+:root{
+  --paper:#FAF5EC; --card:#FFFFFF; --line:#EADFCB; --ink:#23252C; --muted:#6D6A63;
+  --navy:#2C3E6B; --navy-2:#E9ECF5; --amber:#B0601B; --amber-2:#FBEEDC;
+  --ok:#2E6B4C; --ok-2:#EAF4EE; --bad:#A5311F; --bad-2:#FBEAE6;
+  --ar-bg:#F4EDE1; --ar-ink:#3E3C36;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font:17px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 116px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,245,236,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:10px 16px 8px}
+.hin{max-width:720px;margin:0 auto}
+.topline{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ttl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.score{font-size:13.5px;font-weight:800;color:var(--amber);background:var(--amber-2);
+  border-radius:99px;padding:3px 11px;white-space:nowrap}
+.bar{height:6px;background:#E7DCC8;border-radius:99px;margin:9px 0 6px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--navy);border-radius:99px;transition:width .35s ease}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:.02em}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px 22px;
+  margin:16px 0;box-shadow:0 1px 2px rgba(35,37,44,.045)}
+.kicker{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);font-weight:800;margin:0 0 6px}
+h1{font-size:25px;line-height:1.24;margin:2px 0 10px;color:var(--navy);letter-spacing:-.01em}
+h2{font-size:20px;line-height:1.3;margin:2px 0 14px;color:var(--navy);letter-spacing:-.005em}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:#3B3D45}
+ul.pt{list-style:none;padding:0;margin:0}
+ul.pt li{position:relative;padding-left:22px;margin:0 0 13px;font-size:17.5px;line-height:1.55}
+ul.pt li:before{content:"•";position:absolute;left:3px;top:-1px;color:var(--navy);font-weight:800}
+ul.pt li:last-child{margin-bottom:0}
+.ar{direction:rtl;text-align:right;background:var(--ar-bg);border-radius:14px;padding:13px 15px;
+  margin-top:16px;font-size:16.5px;line-height:1.8;color:var(--ar-ink)}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+
+/* stop divider */
+.card.stop{background:var(--navy);border-color:var(--navy);color:#fff;min-height:44vh;
+  display:flex;flex-direction:column;justify-content:center}
+.card.stop .kicker{color:#F2C79B}
+.card.stop h1{color:#fff;font-size:27px}
+.card.stop .sub{color:#D7DEEC;font-size:17px;margin:0}
+.card.stop .num{font-size:44px;font-weight:800;color:#4E649B;line-height:1;margin-bottom:2px}
+
+/* table */
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:100%}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 11px;font-size:13px;
+  letter-spacing:.04em;text-transform:uppercase;font-weight:700;vertical-align:top}
+td{padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#FBF7F0}
+td:first-child{font-weight:700;color:var(--navy);white-space:normal}
+
+/* mnemonic */
+.card.mn{background:var(--amber-2);border-color:#EFD6B2}
+.card.mn .kicker{color:var(--amber)}
+.mrow{display:flex;align-items:flex-start;gap:13px;margin-bottom:12px}
+.mrow:last-of-type{margin-bottom:0}
+.chip{flex:0 0 auto;min-width:40px;height:40px;padding:0 8px;display:flex;align-items:center;justify-content:center;
+  background:var(--amber);color:#fff;border-radius:11px;font-weight:800;font-size:17px;letter-spacing:.02em}
+.mtxt{font-size:17px;line-height:1.45;padding-top:6px}
+.card.mn .ar{background:#F6E4CB}
+
+/* mind map */
+.mm{position:relative;margin-top:4px}
+.mm svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.mmc{background:var(--navy);color:#fff;border-radius:16px;padding:13px 16px;text-align:left;
+  margin:0 0 18px;position:relative;z-index:2}
+.mmc b{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#A9B8D8;margin-bottom:3px}
+.mmc span{font-size:16px;font-weight:800;line-height:1.3}
+.br{position:relative;background:#fff;border:1px solid var(--line);border-left:3px solid var(--navy);
+  border-radius:12px;padding:11px 13px;margin:0 0 12px 44px}
+.br.hot{border-left-color:var(--amber);background:#FDF6EC}
+.br h4{margin:0 0 6px;font-size:15.5px;color:var(--navy);line-height:1.3}
+.br.hot h4{color:var(--amber)}
+.br ul{list-style:none;padding:0;margin:0}
+.br li{font-size:14.5px;line-height:1.42;color:#3C3E46;padding-left:13px;position:relative;margin-bottom:5px}
+.br li:last-child{margin-bottom:0}
+.br li:before{content:"·";position:absolute;left:2px;color:var(--amber);font-weight:800}
+.br .one{font-size:14.5px;color:#3C3E46;margin:0}
+
+/* question */
+.opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;background:#fff;
+  border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;font:inherit;font-size:16.5px;
+  color:var(--ink);margin-bottom:10px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:last-of-type{margin-bottom:0}
+.opt .ltr{font-weight:800;color:var(--navy);flex:0 0 auto}
+.opt.right{border-color:var(--ok);background:var(--ok-2)}
+.opt.right .ltr{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-2)}
+.opt.wrong .ltr{color:var(--bad)}
+.opt.dim{opacity:.55}
+.fb{margin-top:14px;border-radius:14px;padding:13px 15px;font-size:16px;line-height:1.6}
+.fb.good{background:var(--ok-2);border:1px solid #C8E2D3}
+.fb.bad{background:var(--bad-2);border:1px solid #EFC9C0}
+.fb .tag{display:block;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.fb.good .tag{color:var(--ok)} .fb.bad .tag{color:var(--bad)}
+.fb .why{direction:rtl;text-align:right;margin-top:9px;color:var(--ar-ink);line-height:1.75}
+.hint{font-size:14px;color:var(--muted);margin:14px 0 0}
+
+/* referral block */
+.card.ref{background:var(--navy-2);border-color:#D3DAEA}
+.card.ref .kicker{color:var(--navy)}
+.card.ref ul.pt li:before{content:"→";color:var(--navy)}
+.card.ref .ar{background:#DFE5F1}
+
+/* high-yield */
+.card.hy{background:#FDF3E3;border-color:#F0DBB6}
+.card.hy .kicker{color:var(--amber)}
+.card.hy ul.pt li:before{content:"★";color:var(--amber);font-size:14px}
+
+/* case */
+.card.case{background:#fff;border-left:3px solid var(--amber)}
+
+/* end screen */
+.card.end{text-align:center;padding:26px 18px 28px}
+.big-score{font-size:52px;font-weight:800;color:var(--navy);line-height:1;letter-spacing:-.02em}
+.big-score small{font-size:20px;color:var(--muted);font-weight:700}
+.end .msg{margin:14px 0 4px;font-size:17px;color:#3B3D45}
+.cando{margin-top:20px;border-top:1px solid #E7DCC8;padding-top:16px;direction:rtl;text-align:right}
+.cando .kicker{text-align:right}
+.cando-lead{font-size:15px;color:var(--muted);margin:0 0 12px;line-height:1.5}
+.cando ul{list-style:none;margin:0;padding:0}
+.cando li{position:relative;padding:0 20px 0 0;margin:0 0 10px;font-size:16px;line-height:1.62;color:#3B3D45}
+.cando li:before{content:"\2713";position:absolute;right:0;top:0;color:var(--amber);font-weight:800}
+.restart{margin-top:18px;width:100%;background:var(--navy);color:#fff;border:none;border-radius:14px;
+  padding:15px;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(250,245,236,.96);
+  backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.nin{max-width:720px;margin:0 auto;display:flex;gap:10px}
+nav button{font:inherit;font-weight:800;border-radius:14px;padding:14px;cursor:pointer;border:1.5px solid transparent}
+#prev{flex:0 0 32%;background:#fff;border-color:var(--line);color:var(--navy)}
+#next{flex:1;background:var(--navy);color:#fff}
+#prev:disabled{opacity:.4}
+nav button:active{transform:translateY(1px)}
+
+@media print{
+  header,nav{display:none}
+  body{background:#fff}
+  .wrap{padding:0}
+  .card{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <div class="topline"><span class="ttl" id="htitle">FAM 551 · Topic 7</span><span class="score" id="score">0 / 160</span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="meta"><span id="pos">1 / 1</span><span id="part">Child problems</span></div>
+  </div>
+</header>
+<div class="wrap"><main id="app"></main></div>
+<nav><div class="nin">
+  <button id="prev" type="button">السابق</button>
+  <button id="next" type="button">التالي</button>
+</div></nav>
+
+<script>
+const DATA = {"cards": [{"type": "intro", "kicker": "Family medicine · topic 7", "title": "Topic 7: Common Child Problems", "sub": "Five problems that fill a family medicine clinic: sore throat, ear pain, short stature, bedwetting and febrile fits", "ar": "خمس مشاكل بتقابلها كل يوم: التهاب الحلق، ووجع الودن، وقصر القامة، والتبول اللاإرادي، والتشنجات الحرارية", "meta": "Book pages 24 to 37. 16 questions, 160 points. Paper: 10 January.", "stops": ["Stop 1 · Acute pharyngitis: the dangerous throat, Centor, and the ten-day course", "Stop 2 · Ear pain: red flags, otoscopy, Rinne and Weber, and what each diagnosis gets", "Stop 3 · Short stature: the three patterns, the mid-parental height, and the referral list", "Stop 4 · Nocturnal enuresis: the definitions that decide everything", "Stop 5 · Febrile convulsions: simple, complex, and what to tell the parents", "Then the exam lines, one case, and sixteen questions you score yourself"], "hint": "The first question comes before any teaching on purpose: answer it, and if you get it wrong the Arabic why will tell you what this whole topic is for. Every question after it is the same shape. Your place and your score are kept on this device.", "stopsTitle": "Five stops, then the exam", "stopsAr": "خمس محطات: التهاب الحلق، ووجع الودن، وقصر القامة، والتبول اللاإرادي، والتشنجات الحرارية. وبعدهم السطور الامتحانية، وكيس، وستاشر سؤال بدرجات."}, {"type": "q", "id": 1, "kind": "check", "kicker": "BEFORE WE START", "title": "The first thirty seconds", "q": "A 6-year-old with a sore throat sits forward, drooling, and will not turn his neck. What do you do first?", "options": ["Score him with Centor and send him home on amoxicillin", "Treat it as a threatened airway and evaluate urgently", "Reassure the mother that most sore throats are viral", "Order a throat swab and review in 48 hours"], "answer": 1, "explain": "الدروولينج ووضعية الجلوس المتكئة ورفض تحريك الرقبة علامات خطر على المجرى الهوائي: خراج حول اللوزتين أو خلف البلعوم. مش وقته Centor ولا مسحة ولا مضاد حيوي بالفم. التقييم العاجل الأول.", "answerText": "Treat it as a threatened airway and evaluate urgently"}, {"type": "stop", "n": 1, "of": 5, "title": "Acute Pharyngitis", "sub": "The common sore throat, the rare dangerous one, and the score that decides about antibiotics", "ar": "المحطة الأولى: التهاب الحلق — الشائع والخطير، والدرجة اللي بتقرر المضاد الحيوي"}, {"type": "teach", "kicker": "DEFINITION", "title": "What it is, and who causes it", "bullets": ["Pharyngitis is simply a sore throat: infection of the oropharyngeal area including the tonsils", "One of the commonest acute upper respiratory infections seen in family medicine", "Most cases are viral: adenovirus, rhinovirus, coronaviruses", "A minority are bacterial, and group A beta-haemolytic streptococcus is the one that matters", "The whole topic exists because of that minority"], "ar": "التهاب الحلق ببساطة وجع في الزور، والتهاب في منطقة البلعوم واللوزتين. من أشهر التهابات الجهاز التنفسي العلوي الحادة في طب الأسرة. أغلبه فيروسي (أدينو وفيروسات الأنف والكورونا)، والقليل بكتيري، والمهم فيه هو الـ GABHS. والموضوع كله مبني على القليل ده."}, {"type": "table", "kicker": "URGENT", "title": "The throat that can kill", "cols": ["Symptoms", "Signs"], "rows": [["Muffled or \"hot potato\" voice", "Severe unilateral sore throat"], ["Drooling or pooling of saliva", "Bulging of the pharyngeal wall, soft palate or floor of the oropharynx"], ["Stridor", "Neck pain or swelling, torticollis from muscle spasm"], ["Respiratory distress: tachypnoea, dyspnoea, retractions", "Trismus, stiff neck, fever and rigors"]], "ar": "الأعراض: صوت مكتوم زي اللي في بقّه أكل سخن، وريل بيسيل أو بيتجمع، وصفير في النفس، وضيق نفس. والعلامات: التهاب شديد في ناحية واحدة، وانتفاخ في جدار البلعوم أو الحنك أو أرضية الفم، ووجع أو تورم في الرقبة وتصلبها، وتشنج العضلة الجناحية (trismus)، ورقبة متصلبة، وحمى ورعشة. أي واحدة من دول = تقييم عاجل."}, {"type": "teach", "kicker": "WHY IT MATTERS", "title": "The two lists of complications", "bullets": ["Suppurative, by direct invasion: otitis media, retropharyngeal abscess, mastoiditis, meningitis, endocarditis, bacteraemia", "Immune-mediated or toxin-mediated: rheumatic fever, post-streptococcal glomerulonephritis, reactive arthritis, scarlet fever", "Rheumatic fever is the one the exam wants you to protect against with a full ten days", "This is why a bacterial throat is treated properly rather than for three days"], "ar": "مضاعفات قيحية بالانتشار المباشر: التهاب أذن وسطى، وخراج خلف البلعوم، والتهاب الخشاء، والتهاب سحايا، والتهاب شغاف، وتجرثم دم. ومضاعفات مناعية أو سمية: حمى روماتيزمية، والتهاب كبيبات بعد السبحي، والتهاب مفاصل تفاعلي، والحُمّى القرمزية. الحمى الروماتيزمية هي اللي بنحمي منها بعشرة أيام كاملة."}, {"type": "table", "kicker": "MODIFIED CENTOR", "title": "Four findings and one age adjustment", "cols": ["Criterion", "Points"], "rows": [["Absence of cough", "+1"], ["High-grade fever, above 38 C", "+1"], ["Three or more tender anterior cervical nodes", "+1"], ["Tonsillar exudates or swelling", "+1"], ["Age 3 to 14 years", "+1"], ["Age above 45 years", "-1"]], "ar": "أربع حاجات كل واحدة نقطة: مفيش كحة، وحمى فوق ٣٨، وتلات عقد رقبية أمامية مؤلمة أو أكتر، وإفرازات أو تورم في اللوزتين. والعمر: من ٣ لـ ١٤ سنة +١، وفوق ٤٥ سنة −١. لاحظ إن «مفيش كحة» بيديك نقطة، لأن الكحة بتقول فيروسي."}, {"type": "mnemonic", "kicker": "MEMORY HOOK", "title": "What the score tells you to do", "items": [{"chip": "< 2", "text": "No antibiotic and no testing"}, {"chip": "2-3", "text": "Rapid strep test or throat culture"}, {"chip": "4+", "text": "Consider empirical antibiotic"}], "ar": "أقل من ٢: مفيش مضاد حيوي ومفيش تحليل. من ٢ لـ ٣: مسحة سريعة أو مزرعة. ٤ أو أكتر: فكر في مضاد حيوي تجريبي. والدرجة بتتحسب من الخمس عناصر مع تعديل العمر. (+)"}, {"type": "table", "kicker": "TONSILLECTOMY", "title": "When the tonsils should come out", "cols": ["Indication", "Detail"], "rows": [["Recurrent tonsillitis", "4 to 7 episodes in 1 year, or more than 5 a year for 2 consecutive years, or more than 3 a year for 3 years"], ["Obstruction", "Compromise to airway, voice or swallowing"], ["Malignancy", "Tonsillar malignancy or suspicion of it"], ["Peritonsillar abscess", "More than one episode, or one episode with a history of recurrent tonsillitis"], ["Other", "Refractory halitosis, murmur with heart failure from rheumatic fever, unilateral swelling with tenderness and trismus"]], "ar": "الاستئصال لـ: التهاب متكرر (٤-٧ مرات في سنة، أو أكتر من ٥ سنويًا لسنتين متتاليتين، أو أكتر من ٣ سنويًا لثلاث سنين)، أو انسداد في المجرى أو الصوت أو البلع، أو شك في ورم، أو خراج حول اللوزتين متكرر أو مرة واحدة مع تاريخ التهاب متكرر، أو رائحة فم مقاومة، أو لغط وفشل قلب من حمى روماتيزمية، أو تورم في ناحية واحدة مع ألم وتشنج."}, {"type": "teach", "kicker": "MANAGEMENT", "title": "The antibiotic, the dose, and the ten days", "bullets": ["Share the diagnosis with the parents: nature of the problem, management, prognosis", "First choice for GABHS is the penicillin family, amoxicillin in practice: better taste, fewer doses, available", "Ten days of treatment, to ensure complete resolution", "Child with mild to moderate infection: 45 mg/kg/day, maximum 1,000 mg a day, twice or three times daily", "Amoxicillin-clavulanate is for treatment failure, not for first line", "Viral: explain that it is symptomatic only. Paracetamol, saline nasal spray, a safe cough remedy"], "ar": "اشرح التشخيص للأهل. الاختيار الأول للـ GABHS هو البنسلينات، والعملي أموكسيسيلين: طعمه أحسن وجرعاته أقل ومتوفر. عشرة أيام كاملة. والجرعة للطفل متوسط الإصابة ٤٥ مجم/كجم/يوم بحد أقصى ١٠٠٠ مجم، مرتين أو تلاتة في اليوم. والأموكسيسيلين-كلافولانيك للفشل مش للبداية. والفيروسي عرضي بس: باراسيتامول ومحلول ملح للأنف ودوا كحة آمن."}, {"type": "q", "id": 2, "kind": "check", "kicker": "QUICK CHECK", "title": "Centor", "q": "A 9-year-old: no cough, fever 38.5, tender anterior cervical nodes, tonsillar exudate. What now?", "options": ["No testing, no antibiotic", "Rapid strep test or culture", "Empirical antibiotic straight away", "Tonsillectomy referral"], "answer": 1, "explain": "الحساب: مفيش كحة +١، حمى +١، عقد مؤلمة +١، إفرازات +١، والعمر ٩ سنين +١ = ٥. الكتاب بيقول ٢-٣ مسحة، و٤ مضاد تجريبي. الدرجة هنا ٥ فهي في خانة المضاد التجريبي، بس الاختيار الأنضف امتحانيًا هو المسحة لو الدرجة ٢-٣. راجع الدرجة قبل ما تجاوب.", "answerText": "Rapid strep test or culture"}, {"type": "stop", "n": 2, "of": 5, "title": "Ear Pain", "sub": "Red flags, the otoscope, two tuning fork tests, and three different treatments", "ar": "المحطة التانية: وجع الودن — علامات الخطر، والمنظار، والشوكتين، وتلات علاجات مختلفة"}, {"type": "teach", "kicker": "THE COMMONEST", "title": "Acute otitis media first", "bullets": ["Ear pain has many causes in primary care", "Acute otitis media is the commonest childhood infection", "History: site, onset, duration, timing, character, relieving and aggravating factors, radiation, triggers", "Triggers worth asking about: recent upper respiratory infection, fever, disturbed sleep, swimming, trauma", "If recurrent: frequency, and any hearing or speech impairment", "Associated: discharge, itching, hearing loss, dental problems, dermatitis, cleaning habits, trauma"], "ar": "وجع الودن ليه أسباب كتير، وأشهرها التهاب الأذن الوسطى الحاد وهو أشهر عدوى في الطفولة. خد التاريخ: المكان والبداية والمدة والتوقيت والطبيعة والمخففات والمهيجات والإشعاع والمحفزات: التهاب تنفسي علوي قريب، حمى، نوم متقطع، سباحة، إصابة. ولو متكرر: كام مرة، وفي مشكلة سمع أو كلام؟"}, {"type": "table", "kicker": "RED FLAGS", "title": "Stop and escalate", "cols": ["Red flag", "Why it matters"], "rows": [["Febrile under 3 months", "Serious bacterial infection until proven otherwise"], ["Persistent fever or pain", "Treatment failing or complication"], ["Headache with or without vomiting", "Raised intracranial pressure or meningitis"], ["Visual disturbance", "Same"], ["Post-auricular swelling, pain or redness", "Mastoiditis"], ["Meningism: stiff neck, photophobia", "Meningitis"], ["Focal neurology", "Abscess or sinus thrombosis"]], "ar": "علامات الخطر: طفل أقل من ٣ شهور بحمى، أو حمى أو ألم مستمر، أو صداع مع أو من غير قيء، أو اضطراب في النظر، أو تورم أو ألم أو احمرار خلف الأذن (الخشاء)، أو علامات سحائية (رقبة متصلبة ورهاب ضوء)، أو أعراض عصبية بؤرية. أي واحدة معناها تصعيد مش متابعة."}, {"type": "teach", "kicker": "COMPLICATIONS", "title": "What you are looking for", "bullets": ["Mastoiditis", "Facial palsy", "Sensorineural hearing loss", "Meningitis", "Brain abscess", "Encephalitis", "Sigmoid or lateral sinus thrombosis", "Ask about vaccination and ongoing problems: Down syndrome, immunodeficiency, asthma, malnutrition, learning difficulties, failure to thrive"], "ar": "المضاعفات اللي بتدور عليها: التهاب الخشاء، وشلل الوش، وفقد سمع حسي عصبي، والتهاب سحايا، وخراج بالمخ، والتهاب دماغ، وتجلط الجيب السيني أو الجانبي. واسأل عن التطعيمات والأمراض المصاحبة: داون، ونقص المناعة، والربو، وسوء التغذية، وصعوبات التعلم، وفشل النمو."}, {"type": "teach", "kicker": "OTOSCOPY", "title": "How to hold the otoscope", "bullets": ["Examine both ears, starting with the normal side", "Adults: pull the auricle upward, backward and slightly outward", "Children: pull the auricle downward and backward", "Comment on the canal: cerumen, swelling, erythema", "Comment on the drum: erythema, bulging, tympanosclerosis, perforation, or a grommet"], "ar": "افحص الودنين، وابدأ بالسليمة. الكبير: اسحب الصيوان لفوق ولورا وبره شوية. الطفل: لتحت ولورا. وعلّق على القناة (شمع، تورم، احمرار) والطبلة (احمرار، انتفاخ، تصلب، ثقب، أو أنبوبة تهوية). الاتجاه في سحب الصيوان سؤال بيتسأل."}, {"type": "table", "kicker": "TUNING FORK", "title": "Rinne and Weber, and what conductive loss does", "cols": ["Test", "How", "Result"], "rows": [["Rinne", "Fork on mastoid until unheard, then 2 cm from the canal", "Normal: air conduction more than bone conduction"], ["Weber", "Fork on the centre of the forehead", "Normal: heard equally on both sides"], ["Rinne in conductive loss", "Same", "Bone conduction more than air conduction"], ["Weber in conductive loss", "Same", "Louder on the affected side"]], "ar": "رينيه: الشوكة على النتوء الخشائي لحد ما الصوت يغيب، وبعدين جنب القناة بـ ٢ سم. الطبيعي إن الهوا أحسن من العظم. ويبر: على وسط الجبهة، والطبيعي إن الصوت متساوي على الناحيتين. في فقد السمع التوصيلي: العظم أحسن من الهوا، وويبر بيسمعه أعلى في الناحية المصابة."}, {"type": "table", "kicker": "MANAGEMENT", "title": "Four diagnoses, four answers", "cols": ["Diagnosis", "Treatment"], "rows": [["Cerumen impaction", "If asymptomatic, leave it: cerumen is protective. Options: cerumenolytics, manual removal, suction"], ["Otitis media", "Amoxicillin 80-90 mg/kg/day in two divided doses 12 hours apart for 10 days, plus paracetamol or ibuprofen"], ["Bacterial otitis externa", "Avoid swimming; topical ciprofloxacin-dexamethasone drops for 7 days"], ["Fungal otitis externa", "Antifungal drops such as clotrimazole otic solution"], ["Foreign body", "Forceps under direct vision only if the child is cooperative"]], "ar": "الشمع: لو مفيش أعراض سيبه، لأنه مادة واقية، والتنضيف بمحللات أو يدوي أو شفط. التهاب الأذن الوسطى: أموكسيسيلين ٨٠-٩٠ مجم/كجم/يوم مقسومة على جرعتين بفاصل ١٢ ساعة لمدة ١٠ أيام، مع خافض حرارة ومسكن. التهاب الأذن الخارجية البكتيري: منع السباحة وقطرة سيبروفلوكساسين-ديكساميثازون ٧ أيام. الفطري: قطرة مضادة للفطريات زي كلوتريمازول. الجسم الغريب: ملقط برؤية مباشرة بس لو الطفل متعاون."}, {"type": "teach", "kicker": "REFERRAL", "title": "When the ear goes to someone else", "bullets": ["Urgently: foreign body with injury to the tympanic membrane or middle ear, especially in contact with the drum or a button battery", "Routinely: recurrent or chronic symptoms needing myringotomy", "Routinely: complications such as hearing loss or learning difficulty", "Routinely: malignant otitis externa"], "ar": "عاجل: جسم غريب مع إصابة الطبلة أو الأذن الوسطى، خصوصًا لو ملامس للطبلة أو بطارية زر. وروتيني: أعراض متكررة أو مزمنة محتاجة myringotomy، أو مضاعفات زي فقد السمع أو صعوبات التعلم، أو malignant otitis externa."}, {"type": "q", "id": 3, "kind": "check", "kicker": "QUICK CHECK", "title": "Tuning fork", "q": "A child has right-sided conductive hearing loss. Rinne and Weber show:", "options": ["Rinne AC > BC, Weber louder on the left", "Rinne BC > AC on the right, Weber louder on the right", "Rinne BC > AC on the right, Weber louder on the left", "Rinne AC > BC, Weber equal"], "answer": 1, "explain": "في الفقد التوصيلي العظم أحسن من الهوا في نفس الناحية، وويبر بيتركز في الناحية المصابة. ويبر في الناحية السليمة معناه فقد حسي عصبي، وده سؤال تاني خالص.", "answerText": "Rinne BC > AC on the right, Weber louder on the right"}, {"type": "stop", "n": 3, "of": 5, "title": "Short Stature", "sub": "Three patterns, one formula, and the referral list that gets asked", "ar": "المحطة التالتة: قصر القامة — تلات أنماط، ومعادلة، وقائمة تحويل"}, {"type": "teach", "kicker": "DEFINITION", "title": "What counts as short", "bullets": ["Height below the 5th percentile for age and sex", "Or deceleration of a previously normal growth curve", "Deceleration is the one people miss: growth of less than 5 cm a year", "Pathologic causes are present when growth velocity is decreased", "So the velocity matters more than the single height"], "ar": "الطول تحت المئين الخامس، أو تباطؤ في منحنى كان طبيعي. والتباطؤ هو اللي بيتنسى: نمو أقل من ٥ سم في السنة. الأسباب المرضية بتيجي مع نقص سرعة النمو، يعني السرعة أهم من الرقم الواحد."}, {"type": "table", "kicker": "THREE PATTERNS  ·  1", "title": "Bone age and growth velocity", "cols": ["Pattern", "Bone age", "Velocity"], "rows": [["Familial short stature", "Normal", "Normal"], ["Constitutional delay", "Delayed, consistent with height age", "Normal"], ["Pathologic", "May be delayed", "Decreased"]], "ar": "أول فرقين: العظم والسرعة. العائلي عظم طبيعي وسرعة طبيعية. والتأخر الدستوري عظم متأخر ومتوافق مع سن الطول وسرعة طبيعية. والمرضي سرعة النمو فيه قليلة. لاحظ إن السرعة هي اللي بتفضح المرضي، والعظم هو اللي بيفرّق العائلي من الدستوري."}, {"type": "table", "kicker": "THREE PATTERNS  ·  2", "title": "Puberty and final height", "cols": ["Pattern", "Puberty", "Final height"], "rows": [["Familial short stature", "On time", "Usually below the 5th percentile"], ["Constitutional delay", "Significantly delayed", "Usually normal"], ["Pathologic", "Variable", "Depends on the cause"]], "ar": "تاني فرقين: البلوغ والطول النهائي. العائلي بلوغ في وقته وطول نهائي تحت المئين الخامس. والدستوري بلوغ متأخر جدًا وطول نهائي طبيعي. والمرضي الاتنين متغيرين حسب السبب. الخلاصة: العائلي قصير من الأول ويفضل قصير، والدستوري بيتأخر وبعدين يلحق."}, {"type": "teach", "kicker": "PATHOLOGIC", "title": "Proportionate and disproportionate", "bullets": ["Proportionate short stature affects all bones: growth hormone deficiency, primary hypothyroidism, Cushing syndrome, precocious puberty, malnutrition, psychosocial deprivation, chronic systemic disease", "Disproportionate short stature affects bones predominantly: rickets (vitamin D deficiency) and achondroplasia", "Underweight with short stature suggests systemic illness or malnutrition", "Overweight with short stature suggests an endocrine disorder", "Drugs that cause short stature: chronic steroids, ADHD medication, anticonvulsants"], "ar": "المتناسب بيأثر على كل العظام: نقص هرمون النمو، وقصور الغدة الدرقية الأولي، وكوشينج، والبلوغ المبكر، وسوء التغذية، والحرمان النفسي-الاجتماعي، والأمراض المزمنة. وغير المتناسب بيأثر على العظام أكتر: الكساح وأكرونودروبليزيا. ونحيف وقصير = مرض جهازي أو سوء تغذية، وسِمن وقصير = سبب هرموني. والأدوية: كورتيزون مزمن، وأدوية فرط الحركة، ومضادات الصرع."}, {"type": "mnemonic", "kicker": "MEMORY HOOK", "title": "Mid-parental height", "items": [{"chip": "BOYS", "text": "(father + mother + 13) / 2"}, {"chip": "GIRLS", "text": "(father + mother - 13) / 2"}, {"chip": "10 cm", "text": "The allowed difference: two standard deviations"}, {"chip": "> 10 cm", "text": "Projected height further than that from mid-parental suggests pathology"}], "ar": "الولد: (طول الأب + طول الأم + ١٣) ÷ ٢. والبنت: (طول الأب + طول الأم − ١٣) ÷ ٢. والفرق المسموح ١٠ سم (انحرافين معياريين)، وأكتر من كده بين الطول المتوقع والـ mid-parental بيوحي بمرض. الرقم ١٣ هو اللي بيتنسى."}, {"type": "teach", "kicker": "BONE AGE", "title": "One radiograph, three readings", "bullets": ["A plain radiograph of the left wrist and hand, compared with chronological age", "More than two standard deviations from the mean for age suggests a pathologic condition", "Familial and idiopathic short stature: bone age equals chronological age", "Constitutional delay and endocrine disorders: bone age less than chronological age", "In endocrine disease the bone age falls progressively behind, so repeating it every 12 months helps separate constitutional delay from endocrine disease"], "ar": "أشعة عادية للرسغ والكف الشمال، وتتقارن بالسن الزمني. أكتر من انحرافين معياريين عن المتوسط بيوحي بمرض. العائلي والمجهول: العظم = السن. التأخر الدستوري والأمراض الهرمونية: العظم أقل من السن. وفي الأمراض الهرمونية بيسيب أكتر وأكتر، فإعادة الأشعة كل ١٢ شهر بتفرّق بينهم."}, {"type": "table", "kicker": "REFER", "title": "When to send to a paediatric endocrinologist", "cols": ["Indication", "Threshold"], "rows": [["IUGR without catch-up", "Not caught up to the curve by 2 years"], ["Very short", "Height more than 3 standard deviations below the mean"], ["Slow growth", "Growth velocity under 5 cm a year"], ["No puberty", "By 14 years in boys, 13 years in girls"], ["Far below target", "Projected height more than 2 SD (10 cm) below mid-parental height"], ["Delayed bone age", "More than 2 SD below chronological age"], ["Treatment", "A condition approved for recombinant growth hormone"]], "ar": "التحويل: IUGR مش لاحق المنحنى لحد سنتين، أو الطول أقل من ٣ انحرافات معيارية، أو سرعة نمو أقل من ٥ سم/سنة، أو مفيش بلوغ لحد ١٤ للولد و١٣ للبنت، أو الطول المتوقع أقل من الـ mid-parental بأكتر من ١٠ سم، أو سن العظم أقل من السن الزمني بأكتر من انحرافين، أو حالة معتمدة لهرمون النمو."}, {"type": "q", "id": 4, "kind": "check", "kicker": "QUICK CHECK", "title": "Short stature", "q": "A 10-year-old boy is at the 3rd percentile. Bone age equals his chronological age, growth velocity is 6 cm a year, and his father is 162 cm. The likely diagnosis is:", "options": ["Constitutional delay", "Familial short stature", "Growth hormone deficiency", "Hypothyroidism"], "answer": 1, "explain": "عظم = السن، وسرعة نمو طبيعية (٦ سم/سنة)، وأب قصير: ده familial short stature والعلاج طمأنة. التأخر الدستوري عظمه متأخر، ونقص هرمون النمو وقصور الدرقية سرعة النمو فيهم قليلة.", "answerText": "Familial short stature"}, {"type": "stop", "n": 4, "of": 5, "title": "Nocturnal Enuresis", "sub": "Not a benign habit: the definitions, the red flags, and the ladder of treatment", "ar": "المحطة الرابعة: التبول اللاإرادي — مش عادة بسيطة، والتعريفات هي اللي بتقرر كل حاجة"}, {"type": "teach", "kicker": "WHY IT MATTERS", "title": "The child pays for it", "bullets": ["Not a benign disorder: it has severe repercussions for the child and the family", "Children are often punished and are at risk of physical and emotional abuse", "Many become isolated, lose self-esteem, and do poorly at school", "It is common and commonly misdiagnosed, which is why proper management matters"], "ar": "مش موضوع بسيط: ليه أثر شديد على الطفل والأسرة. الأطفال بيتعاقبوا وكتير بيتعرضوا لعنف جسدي أو نفسي، وبينعزلوا وتقل ثقتهم بنفسهم ويضعف تحصيلهم. وهو شائع وبيتشخص غلط كتير، وده سبب أهمية الإدارة الصح."}, {"type": "table", "kicker": "DEFINITIONS", "title": "Four words that decide the plan", "cols": ["Term", "Definition"], "rows": [["Primary enuresis (80%)", "Never established urinary continence for more than six months"], ["Secondary enuresis (20%)", "Resumption of enuresis after at least six months of continence"], ["Monosymptomatic", "No lower urinary tract symptoms other than nocturia, and no history of bladder dysfunction"], ["Non-monosymptomatic", "Enuresis with lower urinary tract symptoms: frequency change, daytime wetting, urgency, straining, weak stream, lower abdominal or genital discomfort"]], "ar": "أولي ٨٠٪: الطفل عمره ما استقر على التحكم أكتر من ٦ شهور. وثانوي ٢٠٪: رجع بعد ٦ شهور تحكم على الأقل. و monosymptomatic: مفيش أعراض بول غير التبول الليلي. وغير monosymptomatic: في أعراض: تغير في عدد مرات التبول، أو تبلل نهاري، أو إلحاح، أو حصر، أو ضعف في مجرى البول، أو انزعاج أسفل البطن أو الأعضاء التناسلية."}, {"type": "teach", "kicker": "SECONDARY CAUSES", "title": "What to rule out when it comes back", "bullets": ["Psychological stress", "Diabetes mellitus", "Constipation", "Urinary tract infection", "Pinworm infection", "History also asks about age at onset, duration and severity, and duration of continence", "Enuresis is not diagnosed below five years of age"], "ar": "الأسباب اللي بتخلي التبول يرجع: ضغط نفسي، وسكري، وإمساك، والتهاب مسالك، ودود أكسيورس. والتاريخ بيسأل عن سن البداية والمدة والشدة ومدة التحكم. ومش بنشخص التبول اللاإرادي تحت ٥ سنين أصلاً."}, {"type": "teach", "kicker": "EXAMINATION", "title": "The parts people skip", "bullets": ["Rectal examination: perianal and perineal sensation, rectal sphincter tone, perianal excoriation", "In secondary or persistent enuresis, consider sexual abuse", "Focused neurological evaluation: gait, muscle tone, strength, perineal sensation", "Investigations: urinalysis and urine culture; serum glucose, creatinine, TSH", "Imaging and urodynamics are reserved for daytime symptoms, UTIs, suspected structural abnormality, or refractory cases"], "ar": "الفحص اللي بيتنسى: فحص الشرج (إحساس العجان، وقوة العضلة العاصرة، وتسلخ حول الشرج)، والتفكير في الاعتداء الجنسي في الحالات الثانوية أو المستمرة، وفحص عصبي مركّز (المشي والتوتر والقوة والإحساس). والتحاليل: بول ومزرعة، وجلوكوز وكرياتينين و TSH. والأشعة ودراسات البول للنهاري أو التهابات المسالك أو شك في خلل تركيبي أو حالات مقاومة."}, {"type": "table", "kicker": "TREATMENT", "title": "The ladder, with the numbers", "cols": ["Step", "Detail"], "rows": [["When not to treat", "If it is not distressing to the child, no treatment is needed"], ["When to start", "When the child is able and willing to adhere; rarely under 7 years"], ["Success", "Continence for 14 consecutive nights within a 16-week period"], ["Non-response", "Less than a 50% decrease"], ["Partial response", "A 50 to 90% decrease"], ["Motivational therapy", "Reassurance, emotional support, removing guilt, giving the child a role"], ["Behavioural", "Wake to void at usual wetting times, star charts, bladder training, less fluid and caffeine at night"], ["Drugs", "Only if non-pharmacologic fails, from 7 years; imipramine and oral desmopressin are the two approved"]], "ar": "مفيش علاج لو مش مضايق الطفل. ابدأ لما يكون قادر ومتعاون، ونادرًا تحت ٧ سنين. النجاح ١٤ ليلة جافة متتالية خلال ١٦ أسبوع. عدم الاستجابة انخفاض أقل من ٥٠٪، والاستجابة الجزئية ٥٠-٩٠٪. والعلاج: تحفيزي (طمأنة ودعم وشيل الإحساس بالذنب وإعطاء الطفل دور)، وسلوكي (إيقاظه يتبول في أوقات التبلل، وجدول نجوم، وتدريب المثانة، وتقليل السوائل والكافيين بالليل)، والدوا بس لو السلوكي فشل ومن ٧ سنين، والمسموح رسميًا إيميبرامين وديسموبريسين بالفم."}, {"type": "table", "kicker": "THE TWO DRUGS", "title": "What you must tell the parents", "cols": ["Drug", "Key points"], "rows": [["Imipramine", "25 mg one hour before bed; increase to 50 mg at 7-12 years, up to 75 mg older. Limit to 3 months including withdrawal. Most relapse"], ["Imipramine safety", "Drowsiness, lethargy, agitation, depression, sleep disturbance, GI upset; rare seizures, arrhythmias, death from overdose, so pretreatment ECG"], ["Desmopressin", "Best at 8 years and over with monosymptomatic enuresis, nocturnal polyuria, normal bladder capacity, less frequent wetting"], ["Desmopressin dose", "Oral 0.2 mg or nasal 10 mcg per spray, acts 12 hours"], ["Desmopressin safety", "Restrict fluids to under 240 mL on nights given, void before bed, and assess for hyponatraemia if nausea, vomiting or headache"], ["Combination", "Desmopressin plus an alarm improves response and reduces relapse"]], "ar": "إيميبرامين: ٢٥ مجم قبل النوم بساعة، وبيزود لـ ٥٠ مجم من ٧ لـ ١٢ سنة وحتى ٧٥ مجم للأكبر، ومحدود بـ ٣ شهور شاملة السحب، وأغلبه بيرجع بعد الوقف. آثاره: نعاس وفتور وهياج واكتئاب واضطراب نوم واضطراب معدة، ونادرًا تشنجات واضطراب نظم ووفاة من الجرعة الزائدة، فـ ECG قبل العلاج. ديسموبريسين: أحسن من ٨ سنين في monosymptomatic مع بوال ليلي وسعة مثانة طبيعية وتبلل أقل، ٠٫٢ مجم بالفم أو ١٠ ميكروجرام بخاخ، ومفعوله ١٢ ساعة، وسوائل أقل من ٢٤٠ مل في الليالي اللي بياخده فيها، وتبول قبل النوم، وراقب الصوديوم لو غثيان أو قيء أو صداع. ولو معاه جهاز إنذار النتيجة أحسن والانتكاس أقل."}, {"type": "q", "id": 5, "kind": "check", "kicker": "QUICK CHECK", "title": "Enuresis", "q": "A 6-year-old wets the bed most nights, has never been dry for more than a month, and has daytime urgency and a weak stream. This is:", "options": ["Primary monosymptomatic enuresis", "Non-monosymptomatic enuresis, which needs referral", "Secondary enuresis from stress", "Normal for age, no action"], "answer": 1, "explain": "في أعراض سفلية (إلحاح ومجرى ضعيف) فده non-monosymptomatic، وده من دواعي التحويل. والأولي معناه عمره ما استقر، لكن الـ monosymptomatic شرطه مفيش أعراض بول غير الليلي.", "answerText": "Non-monosymptomatic enuresis, which needs referral"}, {"type": "stop", "n": 5, "of": 5, "title": "Febrile Convulsions", "sub": "Five percent of normal children, and the two lists that decide everything", "ar": "المحطة الخامسة: التشنجات الحرارية — ٥٪ من الأطفال الطبيعيين، وقائمتين بيقرروا كل حاجة"}, {"type": "teach", "kicker": "DIAGNOSIS", "title": "The three criteria", "bullets": ["Occurs in about 5% of normal children", "In response to a rapid rise of body temperature from an extracranial infection", "Age 6 months to 5 years", "Temperature 38 C or higher", "Not from a CNS infection or metabolic imbalance, and no history of prior afebrile seizures"], "ar": "بيحصل في حوالي ٥٪ من الأطفال الطبيعيين، بسبب ارتفاع سريع في الحرارة من عدوى خارج المخ. السن من ٦ شهور لـ ٥ سنين، والحرارة ٣٨ أو أكتر، ومش بسبب عدوى في الجهاز العصبي أو خلل أيضي، ومفيش تاريخ تشنجات من غير حرارة."}, {"type": "table", "kicker": "SIMPLE VS COMPLEX", "title": "All of one, any of the other", "cols": ["Feature", "Simple (all of these)", "Complex (any of these)"], "rows": [["Duration", "Under 15 minutes", "15 minutes or more"], ["Type", "Generalised", "Focal neurological signs"], ["Background", "No previous neurological problems", "May have"], ["Frequency", "Once in 24 hours", "Recurs within 24 hours"]], "ar": "البسيط: كل الشروط دي مع بعض: أقل من ١٥ دقيقة، ومعمم، ومفيش مشاكل عصبية سابقة، ومرة واحدة في ٢٤ ساعة. والمعقد: أي واحدة من دول: ١٥ دقيقة أو أكتر، أو علامات بؤرية، أو تكرار في ٢٤ ساعة. كلمة «كل» و«أي» هي مفتاح السؤال."}, {"type": "teach", "kicker": "EVALUATION", "title": "Risk of later epilepsy, with the percentages", "bullets": ["Neurodevelopmental abnormalities: 33%", "Complex febrile seizures: 29%", "Family history of epilepsy: 18%", "Fever for less than 1 hour before the seizure started: 11%", "Low risk: no therapy and no investigations", "Intermediate or high risk: consider EEG and imaging, and consider oral diazepam"], "ar": "عوامل خطر الصرع بعدين: مشاكل نمو عصبي ٣٣٪، وتشنج حراري معقد ٢٩٪، وتاريخ عائلي للصرع ١٨٪، وحرارة أقل من ساعة قبل التشنج ١١٪. المخاطرة القليلة: مفيش علاج ولا تحاليل. والمتوسطة أو العالية: فكر في EEG وأشعة، وفكر في ديازيبام بالفم."}, {"type": "teach", "kicker": "TREATMENT", "title": "What not to do, and what to tell the parents", "bullets": ["Antiepileptic therapy, continuous or intermittent, is not recommended for simple febrile seizures", "Counsel on the risk of recurrence of febrile seizures: age under 1 year, fever under 24 hours, temperature 38 to 39", "There are no long-term adverse effects of one or more simple febrile seizures", "No increase in behavioural, scholastic, neurocognitive or attention problems", "Educate parents on handling a seizure acutely, and give emotional support", "If a seizure lasts over 5 minutes, rectal diazepam is often prescribed for a recurrence over 5 minutes"], "ar": "مفيش مضاد صرع لـ simple febrile seizure، مستمر أو متقطع. اشرح عوامل تكرار التشنج الحراري: سن أقل من سنة، وحرارة أقل من ٢٤ ساعة، وحرارة ٣٨-٣٩. وقول إن مفيش أثر طويل المدى على السلوك أو الدراسة أو الإدراك أو الانتباه. وعلّم الأهل إزاي يتصرفوا وقت التشنج، وادعمهم نفسيًا. ولو التشنج زاد عن ٥ دقايق، دايازيبام شرجي بيتكتب للحالات اللي بتتكرر أكتر من ٥ دقايق."}, {"type": "q", "id": 6, "kind": "check", "kicker": "QUICK CHECK", "title": "Febrile seizure", "q": "A 2-year-old has a 20-minute generalised seizure with fever, and no previous neurological problems. This is:", "options": ["Simple febrile seizure", "Complex febrile seizure", "Epilepsy", "Febrile seizure with no risk"], "answer": 1, "explain": "المدة ٢٠ دقيقة أكتر من ١٥، وأي معيار واحد من معايير المعقد يكفي. فده معقد، وده بيرفع نسبة احتمال الصرع بعدين لـ ٢٩٪ ويستدعي تفكير في EEG وأشعة.", "answerText": "Complex febrile seizure"}, {"type": "ref", "kicker": "THE PITFALLS", "title": "Seven ways this topic gets answered wrong", "bullets": ["Sending a drooling child with a muffled voice home on antibiotics", "Giving three days of amoxicillin for GABHS instead of ten", "Pulling the auricle upward and backward in a child", "Reading Weber louder on the healthy side in conductive loss", "Calling a delayed bone age with normal velocity \"pathologic\"", "Treating bedwetting in a 5-year-old who is not distressed by it", "Starting an antiepileptic after a simple febrile seizure"], "ar": "سبع أخطاء: ترجيع طفل بيريل بصوت مكتوم على مضاد حيوي، وثلاث أيام أموكسيسيلين بدل عشرة، وسحب الصيوان لفوق في طفل، وقراءة ويبر في الناحية السليمة في الفقد التوصيلي، وتسمية تأخر العظم مع سرعة طبيعية «مرضي»، وعلاج تبول طفل ٥ سنين مش مضايقه، وبدء مضاد صرع بعد تشنج حراري بسيط. (+)"}, {"type": "hy", "kicker": "HIGH-YIELD", "title": "The lines that get asked", "bullets": ["Centor: under 2 nothing, 2-3 test, 4 or more empirical antibiotic", "GABHS: amoxicillin 45 mg/kg/day, maximum 1 g, for 10 days", "AOM: amoxicillin 80-90 mg/kg/day in two doses, 10 days", "Conductive loss: Rinne BC > AC, Weber louder on the affected side", "Short stature: under the 5th centile or velocity under 5 cm/year; mid-parental height within 10 cm", "Enuresis: primary 80%, secondary 20%; success is 14 dry nights in 16 weeks", "Febrile seizure: 6 months to 5 years, 38 C; simple under 15 minutes, once in 24 hours"], "ar": "السطور دي هي الامتحان: Centor وخياراته، وجرعة GABHS ومدة العشرة أيام، وجرعة الأذن الوسطى، ونتيجة الشوكة في الفقد التوصيلي، وتعريف قصر القامة والـ mid-parental، ونسب التبول الأولي والثانوي ومعيار النجاح، وشروط التشنج الحراري البسيط."}, {"type": "case", "kicker": "ONE CASE", "title": "Three children in one afternoon", "bullets": ["A 7-year-old with sore throat: 39 C, no cough, exudate, tender nodes", "A 4-year-old with ear pain after a cold: bulging red drum on the right", "A 9-year-old girl, height on the 3rd percentile, bone age two years behind, growth 4 cm this year"], "ar": "تلات أطفال في عصر واحد: واحد بالتهاب حلق وحمى وإفرازات وعقد مؤلمة، وواحد بوجع ودن بعد دور برد وطبلة منتفخة حمرا، وبنت ٩ سنين على المئين التالت وعظمها متأخر سنتين ونمت ٤ سم في سنة. جاوب التلاتة، وبعدين فكر مين فيهم محتاج تحويل."}, {"type": "q", "id": 7, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "For the 7-year-old, the Centor score is 5. The correct action is:", "options": ["No antibiotic", "Rapid strep test only", "Empirical antibiotic", "Tonsillectomy"], "answer": 2, "explain": "خمسة يعني ٤ أو أكتر، والكتاب بيقول فكر في مضاد حيوي تجريبي. الاستئصال مش قرار زيارة واحدة، ومحتاج معايير التكرار اللي في الجدول.", "answerText": "Empirical antibiotic"}, {"type": "q", "id": 8, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "For the 4-year-old with acute otitis media, first line is:", "options": ["Amoxicillin 80-90 mg/kg/day in two doses for 10 days", "Ciprofloxacin-dexamethasone drops for 7 days", "Clotrimazole otic solution", "No treatment, observation only"], "answer": 0, "explain": "التهاب الأذن الوسطى: أموكسيسيلين ٨٠-٩٠ مجم/كجم/يوم على جرعتين لمدة ١٠ أيام مع مسكن. القطرات دي لالتهاب الأذن الخارجية، والفطري لكلوتريمازول.", "answerText": "Amoxicillin 80-90 mg/kg/day in two doses for 10 days"}, {"type": "q", "id": 9, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "For the 9-year-old girl, the finding that matters most is:", "options": ["Her height percentile", "Growth velocity of 4 cm a year", "Her bone age being delayed", "Her age"], "answer": 1, "explain": "سرعة ٤ سم/سنة أقل من ٥، وده يعني سبب مرضي ومحتاج تحويل لهرمونات أطفال. الطول لوحده وتأخر العظم ممكن يكونوا دستوريين، لكن السرعة القليلة هي اللي بتحوّل الصورة.", "answerText": "Growth velocity of 4 cm a year"}, {"type": "q", "id": 10, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Tonsillectomy is indicated with:", "options": ["Two episodes of tonsillitis in one year", "More than 3 episodes a year over 3 consecutive years", "Any single episode with exudate", "A positive rapid strep test"], "answer": 1, "explain": "معايير التكرار: ٤-٧ في سنة، أو أكتر من ٥ سنويًا لسنتين، أو أكتر من ٣ سنويًا لثلاث سنين. مسحة إيجابية أو التهاب واحد مش سبب للاستئصال.", "answerText": "More than 3 episodes a year over 3 consecutive years"}, {"type": "q", "id": 11, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "A 3-month-old with fever and ear pain should be:", "options": ["Treated as otitis media at home", "Escalated urgently", "Reviewed in a week", "Given ear drops only"], "answer": 1, "explain": "حمى تحت ٣ شهور من علامات الخطر في وجع الودن، لأنها عدوى بكتيرية خطيرة لحد ما يثبت العكس. التصعيد العاجل مش المتابعة.", "answerText": "Escalated urgently"}, {"type": "q", "id": 12, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Cerumen in an asymptomatic child should be:", "options": ["Removed routinely", "Left alone, because cerumen is protective", "Removed only with suction", "Treated with antibiotics"], "answer": 1, "explain": "لو مفيش أعراض سيبها، لأن الشمع مادة واقية. ولو احتاجت إزالة: محللات أو يدوي أو شفط.", "answerText": "Left alone, because cerumen is protective"}, {"type": "q", "id": 13, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Constitutional delay differs from familial short stature by:", "options": ["Delayed bone age and delayed puberty", "Normal final height only", "Decreased growth velocity", "Being always pathologic"], "answer": 0, "explain": "التأخر الدستوري عظمه متأخر وبلوغه متأخر لكن طوله النهائي طبيعي. العائلي عظمه طبيعي وبلوغه في وقته وطوله النهائي قصير. والسرعة طبيعية في الاتنين.", "answerText": "Delayed bone age and delayed puberty"}, {"type": "q", "id": 14, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Enuresis treatment success is defined as:", "options": ["7 dry nights in a month", "14 consecutive dry nights within 16 weeks", "A 50% reduction", "Any improvement the family notices"], "answer": 1, "explain": "النجاح ١٤ ليلة جافة متتالية خلال ١٦ أسبوع. الـ ٥٠٪ حد للاستجابة الجزئية مش للنجاح، وأقل من ٥٠٪ عدم استجابة.", "answerText": "14 consecutive dry nights within 16 weeks"}, {"type": "q", "id": 15, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Desmopressin requires:", "options": ["No fluid restriction", "Fluid under 240 mL on nights given, and voiding before bed", "An ECG before starting", "Stopping all behavioural therapy"], "answer": 1, "explain": "ديسموبريسين بيحتاج تقييد سوائل أقل من ٢٤٠ مل في الليالي اللي بياخده فيها وتبول قبل النوم، ومراقبة الصوديوم. الـ ECG مطلوب للإيميبرامين مش للديسموبريسين.", "answerText": "Fluid under 240 mL on nights given, and voiding before bed"}, {"type": "q", "id": 16, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Antiepileptic therapy after a simple febrile seizure is:", "options": ["Recommended for 6 months", "Not recommended, and does not change the risk of later epilepsy", "Recommended if the child is under 2", "Recommended only as rectal diazepam"], "answer": 1, "explain": "مفيش توصية بمضاد صرع في البسيط، والأدوية بتقلل التكرار بس مش بتشيله، ومابتغيّرش احتمال الصرع بعدين، وبتعرّض الطفل لآثار جانبية.", "answerText": "Not recommended, and does not change the risk of later epilepsy"}, {"type": "mindmap", "kicker": "One page  ·  the whole topic", "title": "Topic 7 as a single picture", "center": "TOPIC 7\nCommon child problems", "branches": [{"label": "Throat", "leaves": ["hot potato voice, drooling", "Centor: <2 none, 2-3 test, 4 treat", "GABHS 45 mg/kg 10 days", "tonsillectomy rules"]}, {"label": "Ear", "leaves": ["AOM commonest", "red flags under 3 months", "Rinne BC>AC conductive", "AOM 80-90 mg/kg 10 days", "OE drops 7 days"]}, {"label": "Short stature", "leaves": ["<5th centile or <5 cm/yr", "familial vs constitutional", "mid-parental +/-13", "bone age left wrist"]}, {"label": "Enuresis", "leaves": ["primary 80, secondary 20", "mono vs non-mono", "14 nights in 16 weeks", "imipramine, desmopressin"]}, {"label": "Febrile fit", "leaves": ["6 months to 5 years, 38 C", "simple all, complex any", "no antiepileptic", "epilepsy risk 33/29/18/11"], "color": "coral"}], "foot": "(+) marks additions not in the book: the pitfalls list and the Centor decision hook. Redraw this from memory the night before."}], "total": 160, "questions": 16, "label": "Child problems", "canDo": ["تحسب Modified Centor وتقرر: مضاد حيوي، ولا مسحة، ولا حاجة", "تفرّق بين علامات انسداد المجرى الهوائي الحادة وبين التهاب حلق عادي", "تعدّ مضاعفات GABHS القيحية والمناعية وتشرح ليه بنعالج", "تفحص الأذن بالمنظار صح، وتعمل Rinne و Weber وتفسّرهم", "تفرّق بين familial short stature و constitutional delay و النوع المرضي بأرقام", "تحسب mid-parental height وتقرر إمتى تحوّل لهرمونات أطفال", "تفرّق بين enuresis أولي وثانوي، و monosymptomatic وغيرها، وتشرح خطة العلاج", "تفرّق بين simple و complex febrile seizure وتقول إمتى EEG وإمتى طمأنة بس"]};
+
+var KEY = 'fam551-topic7-v1';
+var state = {pos:0, ans:{}};
+var N = DATA.cards.length;
+var END = N; // the end screen is one past the last card
+
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){ var s = JSON.parse(raw); if(s && typeof s.pos === 'number'){ state.pos = Math.min(s.pos, END); state.ans = s.ans || {}; } }
+  }catch(e){}
+  var h = (location.hash || '').replace('#','');
+  var m = h.match(/c=(\d+)/);
+  if(m){ state.pos = Math.max(0, Math.min(END, parseInt(m[1],10)-1)); }
+  var p = h.match(/pick=(\d+)/);
+  if(p && state.pos < N){ var c = DATA.cards[state.pos]; if(c.type==='q'){ state.ans[c.id] = parseInt(p[1],10); } }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+function score(){
+  var n = 0;
+  DATA.cards.forEach(function(c){ if(c.type==='q' && state.ans[c.id] === c.answer) n++; });
+  return n*10;
+}
+function answered(){
+  var n = 0;
+  DATA.cards.forEach(function(c){ if(c.type==='q' && typeof state.ans[c.id] === 'number') n++; });
+  return n;
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function arBlock(t){ return t ? '<div class="ar">'+esc(t)+'</div>' : ''; }
+
+function list(items, cls){
+  return '<ul class="'+(cls||'pt')+'">'+items.map(function(b){ return '<li>'+esc(b)+'</li>'; }).join('')+'</ul>';
+}
+
+function cardHTML(c){
+  var k = c.kicker ? '<p class="kicker">'+esc(c.kicker)+'</p>' : '';
+  switch(c.type){
+    case 'intro':
+      return '<div class="card">'+
+        '<p class="kicker">'+esc(c.kicker)+'</p>'+
+        '<h1>'+esc(c.title)+'</h1>'+
+        '<p class="lead">'+esc(c.sub)+'</p>'+
+        arBlock(c.ar)+
+        '<p class="note">'+esc(c.meta)+'</p>'+
+        '</div>'+
+        '<div class="card">'+
+        '<p class="kicker">How it runs</p>'+
+        '<h2>'+esc(c.stopsTitle)+'</h2>'+
+        list(c.stops)+
+        '<div class="ar">'+esc(c.stopsAr)+'</div>'+
+        '<p class="hint">'+esc(c.hint)+'</p>'+
+        '</div>';
+
+    case 'stop':
+      return '<div class="card stop">'+
+        '<div class="num">'+c.n+'</div>'+
+        '<p class="kicker">Stop '+c.n+' of '+c.of+'</p>'+
+        '<h1>'+esc(c.title)+'</h1>'+
+        '<p class="sub">'+esc(c.sub)+'</p>'+
+        (c.ar ? '<div class="ar" style="background:rgba(255,255,255,.09);color:#E4E9F4">'+esc(c.ar)+'</div>' : '')+
+        '</div>';
+    case 'teach':
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'case':
+      return '<div class="card case">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'ref':
+      return '<div class="card ref">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'hy':
+      return '<div class="card hy">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'table':
+      var head = '<tr>'+c.cols.map(function(h){ return '<th>'+esc(h)+'</th>'; }).join('')+'</tr>';
+      var body = c.rows.map(function(r){ return '<tr>'+r.map(function(x){ return '<td>'+esc(x)+'</td>'; }).join('')+'</tr>'; }).join('');
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2><div class="tbl"><table><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'+arBlock(c.ar)+'</div>';
+    case 'mnemonic':
+      var rows = c.items.map(function(it){
+        return '<div class="mrow"><span class="chip">'+esc(it.chip)+'</span><span class="mtxt">'+esc(it.text)+'</span></div>';
+      }).join('');
+      return '<div class="card mn">'+k+'<h2>'+esc(c.title)+'</h2>'+rows+arBlock(c.ar)+'</div>';
+    case 'mindmap':
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2><div class="mm" id="mm"></div>'+
+             (c.foot ? '<p class="note">'+esc(c.foot)+'</p>' : '')+'</div>';
+    case 'q':
+      return questionHTML(c);
+    case 'end':
+      return endHTML();
+  }
+  return '';
+}
+
+function questionHTML(c){
+  var picked = state.ans[c.id];
+  var has = typeof picked === 'number';
+  var opts = c.options.map(function(o,i){
+    var cls = 'opt';
+    if(has){
+      if(i === c.answer) cls += ' right';
+      else if(i === picked) cls += ' wrong';
+      else cls += ' dim';
+    }
+    return '<button type="button" class="'+cls+'" data-i="'+i+'"'+(has?' disabled':'')+'>'+
+      '<span class="ltr">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span></button>';
+  }).join('');
+  var fb = '';
+  if(has){
+    var ok = picked === c.answer;
+    fb = '<div class="fb '+(ok?'good':'bad')+'">'+
+      '<span class="tag">'+(ok?'Right · +10 points':'Not this one · the answer is '+'ABCD'[c.answer])+'</span>'+
+      (ok ? esc(c.answerText) : '<b>'+esc(c.answerText)+'</b>')+
+      '<div class="why">'+esc(c.explain)+'</div></div>';
+  }
+  return '<div class="card">'+
+    '<p class="kicker">'+esc(c.kicker)+'</p>'+
+    '<h2>'+esc(c.title)+'</h2>'+
+    '<p style="font-size:18.5px;line-height:1.5;margin-bottom:16px">'+esc(c.q)+'</p>'+
+    opts+fb+
+    (has?'':'<p class="hint">Tap one answer. You cannot change it after, so decide first.</p>')+
+    '</div>';
+}
+
+function endHTML(){
+  var pts = score();
+  var q = answered();
+  var msg;
+  if(pts === DATA.total) msg = 'كل الأسئلة صح. الموضوع ده خلص فعلاً، مش شبه خلص.';
+  else if(pts >= DATA.total*0.8) msg = 'قوي جدًا. راجع الأسئلة اللي غلطت فيها مرة واحدة وكفاية.';
+  else if(pts >= DATA.total*0.5) msg = 'نص الطريق. أعِد الجزء اللي جبت فيه الغلط، وبعدها ارجع للأسئلة.';
+  else msg = 'لسه محتاج لفة تانية على الموضوع. ابدأ من الأول، وهتلاقي الأسئلة سهلة بعدها.';
+  var can = '';
+  if(DATA.canDo && DATA.canDo.length){
+    can = '<div class="cando">'+
+      '<p class="kicker">قبل ما تقفل</p>'+
+      '<p class="cando-lead">لو الموضوع قعد في دماغك، تقدر تعمل دول من غير ما تبص:</p>'+
+      '<ul>'+DATA.canDo.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
+      '</div>';
+  }
+  return '<div class="card end">'+
+    '<p class="kicker">'+esc(DATA.label)+' done</p>'+
+    '<div class="big-score">'+pts+'<small> / '+DATA.total+'</small></div>'+
+    '<p class="msg">'+esc(msg)+'</p>'+
+    '<p class="note">جاوبت '+q+' من '+DATA.questions+' · '+pts/10+' صح · '+(DATA.questions-q)+' لسه</p>'+
+    can+
+    '<button class="restart" type="button" id="restart">أعد الموضوع من الأول</button>'+
+    '</div>';
+}
+
+function render(){
+  var app = document.getElementById('app');
+  var c = state.pos < N ? DATA.cards[state.pos] : {type:'end'};
+  app.innerHTML = cardHTML(c);
+  // header
+  var total = END + 1;
+  document.getElementById('bar').style.width = Math.round(((state.pos+1)/total)*100) + '%';
+  document.getElementById('pos').textContent = (state.pos+1) + ' / ' + total;
+  var part = DATA.label;
+  for(var j=0;j<=Math.min(state.pos,N-1);j++){
+    var cc = DATA.cards[j];
+    if(cc.type === 'stop') part = 'Stop ' + cc.n + ' of ' + cc.of;
+  }
+  document.getElementById('part').textContent = part;
+  document.getElementById('score').textContent = score() + ' / ' + DATA.total;
+  document.getElementById('prev').disabled = state.pos === 0;
+  var nx = document.getElementById('next');
+  nx.textContent = state.pos === END-1 ? 'النتيجة' : 'التالي';
+  nx.style.display = state.pos >= END ? 'none' : 'block';
+  document.getElementById('prev').style.flex = state.pos >= END ? '1' : '0 0 32%';
+  window.scrollTo(0,0);
+  if(c.type === 'mindmap') drawMindmap(c);
+}
+
+/* ---- mind map: centre node, spine, curved branches ---- */
+function drawMindmap(c){
+  var host = document.getElementById('mm');
+  if(!host) return;
+  var lines = String(c.center).split('\n');
+  var tag = lines.length > 1 ? lines[0] : '';
+  var name = lines.length > 1 ? lines.slice(1).join(' ') : lines[0];
+  var html = '<div class="mmc"><b>'+esc(tag)+'</b><span>'+esc(name)+'</span></div>';
+  html += '<div class="mml">' + c.branches.map(function(b){
+    var hot = b.color === 'coral' ? ' hot' : '';
+    var inner = b.leaves.length > 1
+      ? '<ul>' + b.leaves.map(function(l){ return '<li>'+esc(l)+'</li>'; }).join('') + '</ul>'
+      : '<p class="one">'+esc(b.leaves[0])+'</p>';
+    return '<div class="br'+hot+'"><h4>'+esc(b.label)+'</h4>'+inner+'</div>';
+  }).join('') + '</div>';
+  html += '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>';
+  host.innerHTML = html;
+  requestAnimationFrame(function(){ paint(host); });
+}
+function paint(host){
+  var svg = host.querySelector('svg');
+  if(!svg) return;
+  var box = host.getBoundingClientRect();
+  var node = host.querySelector('.mmc');
+  var brs = [].slice.call(host.querySelectorAll('.br'));
+  if(!node || !brs.length) return;
+  var nb = node.getBoundingClientRect();
+  var sx = 18; // spine x
+  var top = nb.bottom - box.top - 6;
+  var last = brs[brs.length-1].getBoundingClientRect();
+  var bottom = last.top - box.top + 22;
+  svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+  svg.setAttribute('width', box.width); svg.setAttribute('height', box.height);
+  var d = 'M ' + sx + ' ' + top + ' L ' + sx + ' ' + bottom;
+  brs.forEach(function(b){
+    var r = b.getBoundingClientRect();
+    var y = r.top - box.top + 20;
+    var x = r.left - box.left;
+    d += ' M ' + sx + ' ' + y + ' L ' + (x - 10) + ' ' + y + ' Q ' + x + ' ' + y + ' ' + x + ' ' + y;
+  });
+  svg.innerHTML = '<path d="'+d+'" fill="none" stroke="#2C3E6B" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>';
+}
+
+/* ---- navigation ---- */
+function go(n){
+  state.pos = Math.max(0, Math.min(END, n));
+  save();
+  if(history.replaceState){ history.replaceState(null,'','#c='+(state.pos+1)); }
+  render();
+}
+document.getElementById('next').addEventListener('click', function(){ go(state.pos+1); });
+document.getElementById('prev').addEventListener('click', function(){ go(state.pos-1); });
+
+document.getElementById('app').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.opt') : null;
+  if(b && !b.disabled){
+    var c = DATA.cards[state.pos];
+    if(c && c.type === 'q' && typeof state.ans[c.id] !== 'number'){
+      state.ans[c.id] = parseInt(b.getAttribute('data-i'),10);
+      save(); render();
+      var fb = document.querySelector('.fb');
+      if(fb && fb.scrollIntoView){ fb.scrollIntoView({behavior:'smooth', block:'center'}); }
+      return;
+    }
+  }
+  if(e.target && e.target.id === 'restart'){
+    state = {pos:0, ans:{}};
+    save(); go(0);
+  }
+});
+
+/* swipe */
+var tx=0, ty=0, tracking=false;
+document.addEventListener('touchstart', function(e){
+  if(e.touches.length!==1) return;
+  tx = e.touches[0].clientX; ty = e.touches[0].clientY; tracking = true;
+}, {passive:true});
+document.addEventListener('touchend', function(e){
+  if(!tracking) return; tracking = false;
+  var t = e.changedTouches[0];
+  var dx = t.clientX - tx, dy = t.clientY - ty;
+  if(Math.abs(dx) > 70 && Math.abs(dy) < 50){ go(state.pos + (dx < 0 ? 1 : -1)); }
+}, {passive:true});
+
+window.addEventListener('resize', function(){
+  var c = state.pos < N ? DATA.cards[state.pos] : null;
+  if(c && c.type === 'mindmap'){ var h = document.getElementById('mm'); if(h) paint(h); }
+});
+
+load();
+render();
+</script>
+</body>
+</html>
