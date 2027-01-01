@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF5EC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>FAM 551 · Topic 5 · Care across the life cycle</title>
+<style>
+:root{
+  --paper:#FAF5EC; --card:#FFFFFF; --line:#EADFCB; --ink:#23252C; --muted:#6D6A63;
+  --navy:#2C3E6B; --navy-2:#E9ECF5; --amber:#B0601B; --amber-2:#FBEEDC;
+  --ok:#2E6B4C; --ok-2:#EAF4EE; --bad:#A5311F; --bad-2:#FBEAE6;
+  --ar-bg:#F4EDE1; --ar-ink:#3E3C36;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font:17px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 116px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,245,236,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:10px 16px 8px}
+.hin{max-width:720px;margin:0 auto}
+.topline{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ttl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.score{font-size:13.5px;font-weight:800;color:var(--amber);background:var(--amber-2);
+  border-radius:99px;padding:3px 11px;white-space:nowrap}
+.bar{height:6px;background:#E7DCC8;border-radius:99px;margin:9px 0 6px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--navy);border-radius:99px;transition:width .35s ease}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:.02em}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px 22px;
+  margin:16px 0;box-shadow:0 1px 2px rgba(35,37,44,.045)}
+.kicker{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);font-weight:800;margin:0 0 6px}
+h1{font-size:25px;line-height:1.24;margin:2px 0 10px;color:var(--navy);letter-spacing:-.01em}
+h2{font-size:20px;line-height:1.3;margin:2px 0 14px;color:var(--navy);letter-spacing:-.005em}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:#3B3D45}
+ul.pt{list-style:none;padding:0;margin:0}
+ul.pt li{position:relative;padding-left:22px;margin:0 0 13px;font-size:17.5px;line-height:1.55}
+ul.pt li:before{content:"•";position:absolute;left:3px;top:-1px;color:var(--navy);font-weight:800}
+ul.pt li:last-child{margin-bottom:0}
+.ar{direction:rtl;text-align:right;background:var(--ar-bg);border-radius:14px;padding:13px 15px;
+  margin-top:16px;font-size:16.5px;line-height:1.8;color:var(--ar-ink)}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+
+/* stop divider */
+.card.stop{background:var(--navy);border-color:var(--navy);color:#fff;min-height:44vh;
+  display:flex;flex-direction:column;justify-content:center}
+.card.stop .kicker{color:#F2C79B}
+.card.stop h1{color:#fff;font-size:27px}
+.card.stop .sub{color:#D7DEEC;font-size:17px;margin:0}
+.card.stop .num{font-size:44px;font-weight:800;color:#4E649B;line-height:1;margin-bottom:2px}
+
+/* table */
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:100%}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 11px;font-size:13px;
+  letter-spacing:.04em;text-transform:uppercase;font-weight:700;vertical-align:top}
+td{padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#FBF7F0}
+td:first-child{font-weight:700;color:var(--navy);white-space:normal}
+
+/* mnemonic */
+.card.mn{background:var(--amber-2);border-color:#EFD6B2}
+.card.mn .kicker{color:var(--amber)}
+.mrow{display:flex;align-items:flex-start;gap:13px;margin-bottom:12px}
+.mrow:last-of-type{margin-bottom:0}
+.chip{flex:0 0 auto;min-width:40px;height:40px;padding:0 8px;display:flex;align-items:center;justify-content:center;
+  background:var(--amber);color:#fff;border-radius:11px;font-weight:800;font-size:17px;letter-spacing:.02em}
+.mtxt{font-size:17px;line-height:1.45;padding-top:6px}
+.card.mn .ar{background:#F6E4CB}
+
+/* mind map */
+.mm{position:relative;margin-top:4px}
+.mm svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.mmc{background:var(--navy);color:#fff;border-radius:16px;padding:13px 16px;text-align:left;
+  margin:0 0 18px;position:relative;z-index:2}
+.mmc b{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#A9B8D8;margin-bottom:3px}
+.mmc span{font-size:16px;font-weight:800;line-height:1.3}
+.br{position:relative;background:#fff;border:1px solid var(--line);border-left:3px solid var(--navy);
+  border-radius:12px;padding:11px 13px;margin:0 0 12px 44px}
+.br.hot{border-left-color:var(--amber);background:#FDF6EC}
+.br h4{margin:0 0 6px;font-size:15.5px;color:var(--navy);line-height:1.3}
+.br.hot h4{color:var(--amber)}
+.br ul{list-style:none;padding:0;margin:0}
+.br li{font-size:14.5px;line-height:1.42;color:#3C3E46;padding-left:13px;position:relative;margin-bottom:5px}
+.br li:last-child{margin-bottom:0}
+.br li:before{content:"·";position:absolute;left:2px;color:var(--amber);font-weight:800}
+.br .one{font-size:14.5px;color:#3C3E46;margin:0}
+
+/* question */
+.opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;background:#fff;
+  border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;font:inherit;font-size:16.5px;
+  color:var(--ink);margin-bottom:10px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:last-of-type{margin-bottom:0}
+.opt .ltr{font-weight:800;color:var(--navy);flex:0 0 auto}
+.opt.right{border-color:var(--ok);background:var(--ok-2)}
+.opt.right .ltr{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-2)}
+.opt.wrong .ltr{color:var(--bad)}
+.opt.dim{opacity:.55}
+.fb{margin-top:14px;border-radius:14px;padding:13px 15px;font-size:16px;line-height:1.6}
+.fb.good{background:var(--ok-2);border:1px solid #C8E2D3}
+.fb.bad{background:var(--bad-2);border:1px solid #EFC9C0}
+.fb .tag{display:block;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.fb.good .tag{color:var(--ok)} .fb.bad .tag{color:var(--bad)}
+.fb .why{direction:rtl;text-align:right;margin-top:9px;color:var(--ar-ink);line-height:1.75}
+.hint{font-size:14px;color:var(--muted);margin:14px 0 0}
+
+/* referral block */
+.card.ref{background:var(--navy-2);border-color:#D3DAEA}
+.card.ref .kicker{color:var(--navy)}
+.card.ref ul.pt li:before{content:"→";color:var(--navy)}
+.card.ref .ar{background:#DFE5F1}
+
+/* high-yield */
+.card.hy{background:#FDF3E3;border-color:#F0DBB6}
+.card.hy .kicker{color:var(--amber)}
+.card.hy ul.pt li:before{content:"★";color:var(--amber);font-size:14px}
+
+/* case */
+.card.case{background:#fff;border-left:3px solid var(--amber)}
+
+/* end screen */
+.card.end{text-align:center;padding:26px 18px 28px}
+.big-score{font-size:52px;font-weight:800;color:var(--navy);line-height:1;letter-spacing:-.02em}
+.big-score small{font-size:20px;color:var(--muted);font-weight:700}
+.end .msg{margin:14px 0 4px;font-size:17px;color:#3B3D45}
+.cando{margin-top:20px;border-top:1px solid #E7DCC8;padding-top:16px;direction:rtl;text-align:right}
+.cando .kicker{text-align:right}
+.cando-lead{font-size:15px;color:var(--muted);margin:0 0 12px;line-height:1.5}
+.cando ul{list-style:none;margin:0;padding:0}
+.cando li{position:relative;padding:0 20px 0 0;margin:0 0 10px;font-size:16px;line-height:1.62;color:#3B3D45}
+.cando li:before{content:"\2713";position:absolute;right:0;top:0;color:var(--amber);font-weight:800}
+.restart{margin-top:18px;width:100%;background:var(--navy);color:#fff;border:none;border-radius:14px;
+  padding:15px;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(250,245,236,.96);
+  backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.nin{max-width:720px;margin:0 auto;display:flex;gap:10px}
+nav button{font:inherit;font-weight:800;border-radius:14px;padding:14px;cursor:pointer;border:1.5px solid transparent}
+#prev{flex:0 0 32%;background:#fff;border-color:var(--line);color:var(--navy)}
+#next{flex:1;background:var(--navy);color:#fff}
+#prev:disabled{opacity:.4}
+nav button:active{transform:translateY(1px)}
+
+@media print{
+  header,nav{display:none}
+  body{background:#fff}
+  .wrap{padding:0}
+  .card{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <div class="topline"><span class="ttl" id="htitle">FAM 551 · Topic 5</span><span class="score" id="score">0 / 110</span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="meta"><span id="pos">1 / 1</span><span id="part">Life cycle</span></div>
+  </div>
+</header>
+<div class="wrap"><main id="app"></main></div>
+<nav><div class="nin">
+  <button id="prev" type="button">السابق</button>
+  <button id="next" type="button">التالي</button>
+</div></nav>
+
+<script>
+const DATA = {"cards": [{"type": "intro", "kicker": "Family medicine · topic 5", "title": "Topic 5: Care Across the Life Cycle", "sub": "The partnership that runs for years, the screening that is worth doing, and the stages the whole book is built on", "ar": "الموضوع اللي الكتاب كله مبني عليه: علاقة طويلة مع المريض، وفحص مبكر يستاهل، ومراحل النمو اللي كل فصل جاي هيقف عليها", "meta": "Book page 16. 11 questions, 110 points. Paper: 10 January.", "stops": ["Stop 1 · The partnership: why the family physician is not a gatekeeper who hands over", "Stop 2 · What a screening is for, and the four things that decide whether it is worth doing", "Stop 3 · The stages: prenatal then postnatal, with the numbers that get asked", "Stop 4 · The rest of the book as one map: child, adolescent, adult, geriatric", "Then the exam lines, one case, and eleven questions you score yourself"], "hint": "The first question comes before any teaching on purpose: answer it, and if you get it wrong the Arabic why will tell you what this whole topic is for. Every question after it is the same shape. Your place and your score are kept on this device.", "stopsTitle": "Four stops, then the exam", "stopsAr": "أربع محطات: شراكة طويلة المدى، ومعنى الـ screening وإمتى يستاهل، ومراحل النمو بالأرقام، وخريطة الكتاب كله. وبعدهم السطور الامتحانية، وكيس، وحداشر سؤال بدرجات."}, {"type": "q", "id": 1, "kind": "check", "kicker": "BEFORE WE START", "title": "The first thirty seconds", "q": "A 68-year-old man attends with no complaint at all. What is the point of the visit?", "options": ["Nothing: a visit without a complaint has no clinical value", "Prevention and screening appropriate to his age and his risk", "Only to renew his prescriptions", "To refer him to a specialist before something happens"], "answer": 1, "explain": "ده بالظبط شغل طب الأسرة: الزيارة من غير شكوى هي المكان اللي بيتعمل فيه الفحص المبكر والتطعيم والنصيحة. المريض اللي بيجي وهو كويس هو الفرصة، مش الزيارة الفاضية.", "answerText": "Prevention and screening appropriate to his age and his risk"}, {"type": "stop", "n": 1, "of": 4, "title": "The Partnership", "sub": "One clinician, one patient, years of follow-up, and what that buys you", "ar": "المحطة الأولى: الشراكة — دكتور واحد ومريض واحد وسنين متابعة"}, {"type": "teach", "kicker": "THE CORE", "title": "What the family physician actually does", "bullets": ["The primary care clinician follows the patient throughout their medical journey", "The tool is a partnership: discuss, plan and achieve the patient's optimal health together", "Rapport, trust and partnership are capital you spend to discuss health and goals clearly and transparently", "Evidence-based guidelines such as the USPSTF guide the conversation and the overall care", "The target is optimal health in the physical and the psychosocial domains, not just the physical one"], "ar": "دكتور الأسرة بيمشي مع المريض في رحلته كلها. الأداة هي شراكة: تتناقش، وتخطط، وتوصلوا سوا لأحسن صحة. والثقة والـ rapport رأس مال بتصرفه عشان تتكلم في الأهداف بوضوح. والدليل هو USPSTF، والهدف صحة جسدية ونفسية-اجتماعية مش جسم بس."}, {"type": "teach", "kicker": "WHY IT MATTERS", "title": "The advantage of the long relationship", "bullets": ["The clinician already knows the baseline: what is normal for this patient", "Change is what gets noticed, and change is only visible against a known baseline", "The patient is more likely to disclose what is really worrying them", "Advice lands better from someone who has been right before", "The relationship is what makes continuity worth more than a series of one-off visits"], "ar": "الميزة الحقيقية إن الدكتور عارف «الطبيعي» بتاع المريض ده، فالتغير هو اللي بيلفت نظره. والمريض بيقول اللي مخوفه بسهولة أكتر، والنصيحة بتوصل من حد كان صح معاه قبل كده. الاستمرارية دي هي الفرق بين متابعة وزيارات متفرقة."}, {"type": "stop", "n": 2, "of": 4, "title": "What a Screening Is For", "sub": "Early disease, better outcome, and four things that decide if it is worth it", "ar": "المحطة التانية: الفحص المبكر — مرض بدري ونتيجة أحسن، وأربع حاجات بتقرر يستاهل ولا لأ"}, {"type": "teach", "kicker": "DEFINITION", "title": "The test has to earn its place", "bullets": ["Screening means looking for early-stage disease in people who do not yet have symptoms", "It is justified only where early identification and early treatment have been shown to improve outcomes", "The test itself is not the benefit: the outcome is", "Sensitive and specific screening tools guide the decision and the differential", "A test that finds something you cannot treat better early is harm with a number attached"], "ar": "الفحص المبكر بيدور على مرض في مرحلة بدري عند ناس لسه ماعندهاش أعراض. ويستاهل بس لو إثبت إن اكتشافه وعلاجه بدري بيحسّن النتيجة. الاختبار نفسه مش هو الفايدة، النتيجة هي الفايدة. واختبار بيلاقي حاجة مش هتقدر تعملها حاجة أحسن بدري ده ضرر بأرقام."}, {"type": "table", "kicker": "THE FOUR", "title": "Before you screen, answer these", "cols": ["Consideration", "The question it asks"], "rows": [["Safety", "Can this test harm the person it is done to?"], ["Risk", "What happens to the many who test positive and turn out well?"], ["Cost-effectiveness", "Is the money and the follow-up worth the outcome gained?"], ["Predictive value", "In this population, does a positive result actually mean disease?"], ["Population", "Which screening, in which population, at what interval?"]], "ar": "قبل أي فحص اسأل: هل الاختبار ده ممكن يأذي؟ وإيه اللي يحصل للناس اللي تطلع إيجابية وهي سليمة؟ وهل التكلفة والمتابعة تستاهل النتيجة؟ وهل في الفئة دي النتيجة الإيجابية معناها مرض فعلاً؟ والكتاب بيجمعهم في جملة واحدة: السلامة والمخاطر وفعالية التكلفة والقيمة التنبؤية."}, {"type": "q", "id": 2, "kind": "check", "kicker": "QUICK CHECK", "title": "The four considerations", "q": "A new blood test detects a cancer ten years before symptoms. There is no treatment that works better when it is caught that early. What is the main problem?", "options": ["The test is not sensitive enough", "Early identification has not been shown to improve outcomes, so the screening is not justified", "It is too expensive", "It will replace the physical examination"], "answer": 1, "explain": "شرط الكتاب إن الاكتشاف المبكر والعلاج المبكر يبقوا محسّنين للنتيجة. لو مفيش علاج أحسن بدري، الفحص بيجيب قلق وتحاليل ومتابعة من غير فايدة، وده ضرر مش فايدة.", "answerText": "Early identification has not been shown to improve outcomes, so the screening is not justified"}, {"type": "stop", "n": 3, "of": 4, "title": "The Stages, With Numbers", "sub": "Prenatal first, then postnatal, and the boundaries that get asked", "ar": "المحطة التالتة: المراحل بالأرقام — قبل الولادة وبعدها"}, {"type": "table", "kicker": "STAGES", "title": "The book's own list, in order", "cols": ["Stage", "Boundary"], "rows": [["Embryonic period", "First 8 weeks (prenatal)"], ["Fetal period", "9 to 40 weeks (prenatal)"], ["Neonatal period", "First 28 days"], ["Infant", "Up to 2 years"], ["Early childhood", "2 to 6 years"], ["Late childhood", "6 to 10 years"], ["Adolescent", "10 to 19 years"]], "ar": "الجدول ده هو اللي بيتسأل عليه حرفيًا: embryonic أول ٨ أسابيع، وfetal من ٩ لـ ٤٠ أسبوع، وبعد الولادة neonatal أول ٢٨ يوم، وinfant لحد سنتين، وearly childhood ٢-٦، وlate childhood ٦-١٠، والمراهق ١٠-١٩."}, {"type": "mnemonic", "kicker": "MEMORY HOOK", "title": "Two halves, seven numbers", "items": [{"chip": "8", "text": "Embryonic: the first 8 weeks"}, {"chip": "40", "text": "Fetal: 9 to 40 weeks"}, {"chip": "28", "text": "Neonatal: 28 days"}, {"chip": "2", "text": "Infant: up to 2 years"}, {"chip": "6", "text": "Early childhood: 2 to 6"}, {"chip": "10", "text": "Late childhood: 6 to 10"}, {"chip": "19", "text": "Adolescent: 10 to 19"}], "ar": "افتكر السبعة أرقام: ٨ و٤٠ قبل الولادة، وبعدها ٢٨ يوم و٢ و٦ و١٠ و١٩. لو حفظت السلسلة دي بالترتيب تقدر تجاوب أي سؤال عن حدود المراحل."}, {"type": "teach", "kicker": "WHY THE BOUNDARIES MATTER", "title": "Each stage changes what you look for", "bullets": ["The same visit has a different job at each stage", "The newborn: examination, screening tests, immunisation, eye prophylaxis", "The infant and child: growth, development, anticipatory guidance, safety", "The adolescent: the risk behaviours that replace the nappy-and-vaccine agenda", "The adult and the older adult: chronic disease, screening by risk, function and independence"], "ar": "نفس الزيارة شغلها بيتغير مع المرحلة: المولود فحص وتحاليل وتطعيم ووقاية للعين، والطفل نمو وتطور ونصيحة وسلامة، والمراهق سلوكيات خطر، والكبير والأكبر سنًا أمراض مزمنة وفحص حسب المخاطر ووظيفة واستقلالية."}, {"type": "stop", "n": 4, "of": 4, "title": "The Book as One Map", "sub": "Where each remaining chapter sits on the life cycle", "ar": "المحطة الرابعة: الكتاب كله على خريطة واحدة"}, {"type": "table", "kicker": "THE MAP", "title": "The rest of the book, in life-cycle order", "cols": ["Block", "What it covers"], "rows": [["Child", "Health maintenance, then common child problems"], ["Adolescent", "Health maintenance, then common adolescent problems"], ["Adult", "Health maintenance and screening by risk"], ["Older adult", "Geriatric health maintenance, then common geriatric problems"], ["Across ages", "Traveler medicine, women's health, acute and undifferentiated problems"], ["Behaviour and systems", "Health education, behaviour modification, emergency care, IMCI"]], "ar": "الخريطة دي بتخليك تعرف إنت فين في المذاكرة: الطفل، وبعده المراهق، وبعده الكبير، وبعده المسن، وبينهم مواضيع بتمشي على كل الأعمار زي السفر وصحة المرأة والمشاكل الحادة غير المتمايزة، وفي الآخر التثقيف الصحي وتعديل السلوك والطوارئ و IMCI."}, {"type": "ref", "kicker": "THE PITFALLS", "title": "Five ways this topic gets answered wrong", "bullets": ["Describing the family physician as a gatekeeper who passes the patient on", "Saying screening is justified because it finds disease early, without the outcome clause", "Mixing the prenatal and postnatal stages, or giving the adolescent range as 10 to 18", "Treating the four screening considerations as a list to memorise rather than questions to answer", "Forgetting that the target includes the psychosocial domain"], "ar": "خمس أخطاء: تسمية دكتور الأسرة «بواب» بيحول وبس، وتبرير الفحص المبكر بمجرد إنه بيكتشف بدري من غير شرط النتيجة، وخلط المراحل، وحفظ الأربع حاجات كقائمة بدل أسئلة، ونسيان الجانب النفسي-الاجتماعي. (+)"}, {"type": "hy", "kicker": "HIGH-YIELD", "title": "The lines that get asked", "bullets": ["The partnership and continuity are the definition of the specialty", "Screening = early detection that has been shown to improve outcomes", "Four considerations: safety, risk, cost-effectiveness, predictive value", "USPSTF is the guideline body the book names", "Prenatal 8 and 40 weeks; postnatal 28 days, 2, 6, 10, 19 years"], "ar": "اللي بيتسأل: الشراكة والاستمرارية، وتعريف الفحص المبكر بشرط النتيجة، والأربع اعتبارات، و USPSTF، وأرقام المراحل. لو عرفت الخمسة دول تقدر تجاوب معظم أسئلة الموضوع."}, {"type": "case", "kicker": "ONE CASE", "title": "\"Doctor, I want all the tests\"", "bullets": ["A 52-year-old man with no symptoms, a desk job and a father who died of colon cancer at 60", "He has read about full-body scans and wants one today", "He smokes ten cigarettes a day and has not seen a doctor in four years", "He says: \"I just want to be sure I am fine\""], "ar": "عيان ٥٢ سنة، من غير أعراض، شغله مكتبي، وأبوه مات من سرطان القولون وهو ٦٠. قرأ عن الأشعة الشاملة وعايزها النهاردة، وبيشرب عشر سجاير في اليوم، ومشافش دكتور من أربع سنين. فكر في: إيه اللي يستاهل يتعمل فعلاً، وإزاي تشرح له ليه الاختبار اللي طلبه مش هو اللي محتاجه."}, {"type": "q", "id": 3, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "Which request is supported by evidence in this man?", "options": ["A full-body CT scan today", "Colorectal cancer screening appropriate to his age and family history", "No screening at all until he has symptoms", "An annual whole-body MRI"], "answer": 1, "explain": "فحص القولون هو اللي عنده دليل على إن الاكتشاف المبكر بيحسّن النتيجة، وتاريخ الأب بيغيّر التوقيت وطريقة الفحص. الأشعة الشاملة مش مدعومة بدليل وبتحمل أذى ونتايج إيجابية كدابة كتير.", "answerText": "Colorectal cancer screening appropriate to his age and family history"}, {"type": "q", "id": 4, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "His \"I just want to be sure I am fine\" is best answered by:", "options": ["Ordering everything he asked for so he feels heard", "Explaining what screening can and cannot tell him, then agreeing what is worth doing and when", "Telling him he is wasting the clinic time", "Referring him to a specialist to decide"], "answer": 1, "explain": "ده الـ shared decision making في الفحص: تشرح إيه اللي الفحص بيقوله وإيه اللي مش بيقوله، وتتفق على اللي يستاهل. الموافقة على كل حاجة مش طمأنة، والرفض الجاف بيكسر الثقة.", "answerText": "Explaining what screening can and cannot tell him, then agreeing what is worth doing and when"}, {"type": "q", "id": 5, "kind": "mcq", "kicker": "PRACTICE", "title": "Case question", "q": "The single strongest reason to add smoking advice to this visit is:", "options": ["It is part of the checklist", "He is in front of you, he has a risk factor, and the relationship makes the advice land", "It saves the clinic money", "He asked for tests"], "answer": 1, "explain": "الفرصة والعلاقة هما أدوات طب الأسرة. المريض اللي قصادك وعنده عامل خطر ونصيحة من حد بيثق فيه بتوصل، وده بالظبط معنى الاستمرارية مش مجرد تنفيذ قائمة.", "answerText": "He is in front of you, he has a risk factor, and the relationship makes the advice land"}, {"type": "q", "id": 6, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "Screening is justified when:", "options": ["A test exists that can detect the disease", "Early identification and treatment have been shown to improve outcomes", "The patient asks for it", "The disease is common in the population"], "answer": 1, "explain": "وجود اختبار أو شيوع المرض مش كفاية. الشرط هو إن الاكتشاف والعلاج بدري يبقوا محسّنين للنتيجة، وإلا يبقى عندك اكتشاف من غير فايدة.", "answerText": "Early identification and treatment have been shown to improve outcomes"}, {"type": "q", "id": 7, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "The four considerations named by the book are:", "options": ["Sensitivity, specificity, prevalence, incidence", "Safety, risk, cost-effectiveness, predictive value", "Cost, time, staff, equipment", "Age, sex, family history, symptoms"], "answer": 1, "explain": "الكتاب بيسمي الأربعة: السلامة، والمخاطر، وفعالية التكلفة، والقيمة التنبؤية. الحساسية والنوعية أدوات بتخدم القيمة التنبؤية، لكنهم مش القائمة نفسها.", "answerText": "Safety, risk, cost-effectiveness, predictive value"}, {"type": "q", "id": 8, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "The neonatal period is:", "options": ["The first 7 days", "The first 28 days", "The first 2 months", "The first year"], "answer": 1, "explain": "الـ neonatal أول ٢٨ يوم. أول ٧ أيام جزء منها، والسنتين هي الـ infant، فمتخلطش بينهم.", "answerText": "The first 28 days"}, {"type": "q", "id": 9, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "The fetal period runs from:", "options": ["Conception to 8 weeks", "9 to 40 weeks", "28 days to 2 years", "8 to 24 weeks"], "answer": 1, "explain": "من ٩ لـ ٤٠ أسبوع. أول ٨ أسابيع هي الـ embryonic period، والفرق بينهم سؤال متكرر.", "answerText": "9 to 40 weeks"}, {"type": "q", "id": 10, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "An adolescent, by this book's boundary, is:", "options": ["10 to 18 years", "10 to 19 years", "12 to 18 years", "13 to 19 years"], "answer": 1, "explain": "من ١٠ لـ ١٩ سنة. الفرق بين ١٨ و١٩ هو اللي بيتلعب عليه في الأسئلة، والكتاب بيقول ١٩.", "answerText": "10 to 19 years"}, {"type": "q", "id": 11, "kind": "mcq", "kicker": "PRACTICE", "title": "Exam question", "q": "The psychosocial domain matters because:", "options": ["It is a courtesy", "Optimal health is defined in the physical and psychosocial domains together", "It replaces the physical examination", "It only matters in psychiatry"], "answer": 1, "explain": "الهدف في الكتاب هو الصحة المثلى في الجانب الجسدي والنفسي-الاجتماعي مع بعض. مش مجاملة ولا بديل للفحص، وهو جزء من تعريف طب الأسرة نفسه.", "answerText": "Optimal health is defined in the physical and psychosocial domains together"}, {"type": "mindmap", "kicker": "One page  ·  the whole topic", "title": "Topic 5 as a single picture", "center": "TOPIC 5\nLife cycle care", "branches": [{"label": "Partnership", "leaves": ["follow the patient over years", "rapport, trust", "USPSTF guides", "physical + psychosocial"]}, {"label": "Screening", "leaves": ["early disease", "must improve outcome", "safety, risk", "cost, predictive value"]}, {"label": "Prenatal", "leaves": ["embryonic 8 weeks", "fetal 9-40 weeks"]}, {"label": "Postnatal", "leaves": ["neonatal 28 days", "infant to 2", "child 2-6, 6-10"]}, {"label": "The map", "leaves": ["child, adolescent", "adult, geriatric", "across ages topics"], "color": "coral"}], "foot": "(+) marks an addition not in the book: the pitfalls list. Redraw this from memory the night before."}], "total": 110, "questions": 11, "label": "Life cycle", "canDo": ["تشرح إيه اللي بيميز طب الأسرة عن أي تخصص تاني: إن الدكتور بيفضل مع المريض على المدى الطويل", "تقول إيه اللي بيخلي التحليل أو الفحص «screening» يستاهل يتعمل وإيه اللي بيخليه مضيعة", "تسمّي مراحل النمو بالترتيب، وتدي حدود كل مرحلة بالأرقام", "تفرّق بين embryonic و fetal، وبين neonatal و infant، من غير ما تخلط", "تعرف إن الدليل اللي بتمشي عليه هو USPSTF، وإن القرار بيتاخد على أساس المخاطر مش على أساس الطلب"]};
+
+var KEY = 'fam551-topic5-v1';
+var state = {pos:0, ans:{}};
+var N = DATA.cards.length;
+var END = N; // the end screen is one past the last card
+
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){ var s = JSON.parse(raw); if(s && typeof s.pos === 'number'){ state.pos = Math.min(s.pos, END); state.ans = s.ans || {}; } }
+  }catch(e){}
+  var h = (location.hash || '').replace('#','');
+  var m = h.match(/c=(\d+)/);
+  if(m){ state.pos = Math.max(0, Math.min(END, parseInt(m[1],10)-1)); }
+  var p = h.match(/pick=(\d+)/);
+  if(p && state.pos < N){ var c = DATA.cards[state.pos]; if(c.type==='q'){ state.ans[c.id] = parseInt(p[1],10); } }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+function score(){
+  var n = 0;
+  DATA.cards.forEach(function(c){ if(c.type==='q' && state.ans[c.id] === c.answer) n++; });
+  return n*10;
+}
+function answered(){
+  var n = 0;
+  DATA.cards.forEach(function(c){ if(c.type==='q' && typeof state.ans[c.id] === 'number') n++; });
+  return n;
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function arBlock(t){ return t ? '<div class="ar">'+esc(t)+'</div>' : ''; }
+
+function list(items, cls){
+  return '<ul class="'+(cls||'pt')+'">'+items.map(function(b){ return '<li>'+esc(b)+'</li>'; }).join('')+'</ul>';
+}
+
+function cardHTML(c){
+  var k = c.kicker ? '<p class="kicker">'+esc(c.kicker)+'</p>' : '';
+  switch(c.type){
+    case 'intro':
+      return '<div class="card">'+
+        '<p class="kicker">'+esc(c.kicker)+'</p>'+
+        '<h1>'+esc(c.title)+'</h1>'+
+        '<p class="lead">'+esc(c.sub)+'</p>'+
+        arBlock(c.ar)+
+        '<p class="note">'+esc(c.meta)+'</p>'+
+        '</div>'+
+        '<div class="card">'+
+        '<p class="kicker">How it runs</p>'+
+        '<h2>'+esc(c.stopsTitle)+'</h2>'+
+        list(c.stops)+
+        '<div class="ar">'+esc(c.stopsAr)+'</div>'+
+        '<p class="hint">'+esc(c.hint)+'</p>'+
+        '</div>';
+
+    case 'stop':
+      return '<div class="card stop">'+
+        '<div class="num">'+c.n+'</div>'+
+        '<p class="kicker">Stop '+c.n+' of '+c.of+'</p>'+
+        '<h1>'+esc(c.title)+'</h1>'+
+        '<p class="sub">'+esc(c.sub)+'</p>'+
+        (c.ar ? '<div class="ar" style="background:rgba(255,255,255,.09);color:#E4E9F4">'+esc(c.ar)+'</div>' : '')+
+        '</div>';
+    case 'teach':
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'case':
+      return '<div class="card case">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'ref':
+      return '<div class="card ref">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'hy':
+      return '<div class="card hy">'+k+'<h2>'+esc(c.title)+'</h2>'+list(c.bullets)+arBlock(c.ar)+'</div>';
+    case 'table':
+      var head = '<tr>'+c.cols.map(function(h){ return '<th>'+esc(h)+'</th>'; }).join('')+'</tr>';
+      var body = c.rows.map(function(r){ return '<tr>'+r.map(function(x){ return '<td>'+esc(x)+'</td>'; }).join('')+'</tr>'; }).join('');
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2><div class="tbl"><table><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'+arBlock(c.ar)+'</div>';
+    case 'mnemonic':
+      var rows = c.items.map(function(it){
+        return '<div class="mrow"><span class="chip">'+esc(it.chip)+'</span><span class="mtxt">'+esc(it.text)+'</span></div>';
+      }).join('');
+      return '<div class="card mn">'+k+'<h2>'+esc(c.title)+'</h2>'+rows+arBlock(c.ar)+'</div>';
+    case 'mindmap':
+      return '<div class="card">'+k+'<h2>'+esc(c.title)+'</h2><div class="mm" id="mm"></div>'+
+             (c.foot ? '<p class="note">'+esc(c.foot)+'</p>' : '')+'</div>';
+    case 'q':
+      return questionHTML(c);
+    case 'end':
+      return endHTML();
+  }
+  return '';
+}
+
+function questionHTML(c){
+  var picked = state.ans[c.id];
+  var has = typeof picked === 'number';
+  var opts = c.options.map(function(o,i){
+    var cls = 'opt';
+    if(has){
+      if(i === c.answer) cls += ' right';
+      else if(i === picked) cls += ' wrong';
+      else cls += ' dim';
+    }
+    return '<button type="button" class="'+cls+'" data-i="'+i+'"'+(has?' disabled':'')+'>'+
+      '<span class="ltr">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span></button>';
+  }).join('');
+  var fb = '';
+  if(has){
+    var ok = picked === c.answer;
+    fb = '<div class="fb '+(ok?'good':'bad')+'">'+
+      '<span class="tag">'+(ok?'Right · +10 points':'Not this one · the answer is '+'ABCD'[c.answer])+'</span>'+
+      (ok ? esc(c.answerText) : '<b>'+esc(c.answerText)+'</b>')+
+      '<div class="why">'+esc(c.explain)+'</div></div>';
+  }
+  return '<div class="card">'+
+    '<p class="kicker">'+esc(c.kicker)+'</p>'+
+    '<h2>'+esc(c.title)+'</h2>'+
+    '<p style="font-size:18.5px;line-height:1.5;margin-bottom:16px">'+esc(c.q)+'</p>'+
+    opts+fb+
+    (has?'':'<p class="hint">Tap one answer. You cannot change it after, so decide first.</p>')+
+    '</div>';
+}
+
+function endHTML(){
+  var pts = score();
+  var q = answered();
+  var msg;
+  if(pts === DATA.total) msg = 'كل الأسئلة صح. الموضوع ده خلص فعلاً، مش شبه خلص.';
+  else if(pts >= DATA.total*0.8) msg = 'قوي جدًا. راجع الأسئلة اللي غلطت فيها مرة واحدة وكفاية.';
+  else if(pts >= DATA.total*0.5) msg = 'نص الطريق. أعِد الجزء اللي جبت فيه الغلط، وبعدها ارجع للأسئلة.';
+  else msg = 'لسه محتاج لفة تانية على الموضوع. ابدأ من الأول، وهتلاقي الأسئلة سهلة بعدها.';
+  var can = '';
+  if(DATA.canDo && DATA.canDo.length){
+    can = '<div class="cando">'+
+      '<p class="kicker">قبل ما تقفل</p>'+
+      '<p class="cando-lead">لو الموضوع قعد في دماغك، تقدر تعمل دول من غير ما تبص:</p>'+
+      '<ul>'+DATA.canDo.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
+      '</div>';
+  }
+  return '<div class="card end">'+
+    '<p class="kicker">'+esc(DATA.label)+' done</p>'+
+    '<div class="big-score">'+pts+'<small> / '+DATA.total+'</small></div>'+
+    '<p class="msg">'+esc(msg)+'</p>'+
+    '<p class="note">جاوبت '+q+' من '+DATA.questions+' · '+pts/10+' صح · '+(DATA.questions-q)+' لسه</p>'+
+    can+
+    '<button class="restart" type="button" id="restart">أعد الموضوع من الأول</button>'+
+    '</div>';
+}
+
+function render(){
+  var app = document.getElementById('app');
+  var c = state.pos < N ? DATA.cards[state.pos] : {type:'end'};
+  app.innerHTML = cardHTML(c);
+  // header
+  var total = END + 1;
+  document.getElementById('bar').style.width = Math.round(((state.pos+1)/total)*100) + '%';
+  document.getElementById('pos').textContent = (state.pos+1) + ' / ' + total;
+  var part = DATA.label;
+  for(var j=0;j<=Math.min(state.pos,N-1);j++){
+    var cc = DATA.cards[j];
+    if(cc.type === 'stop') part = 'Stop ' + cc.n + ' of ' + cc.of;
+  }
+  document.getElementById('part').textContent = part;
+  document.getElementById('score').textContent = score() + ' / ' + DATA.total;
+  document.getElementById('prev').disabled = state.pos === 0;
+  var nx = document.getElementById('next');
+  nx.textContent = state.pos === END-1 ? 'النتيجة' : 'التالي';
+  nx.style.display = state.pos >= END ? 'none' : 'block';
+  document.getElementById('prev').style.flex = state.pos >= END ? '1' : '0 0 32%';
+  window.scrollTo(0,0);
+  if(c.type === 'mindmap') drawMindmap(c);
+}
+
+/* ---- mind map: centre node, spine, curved branches ---- */
+function drawMindmap(c){
+  var host = document.getElementById('mm');
+  if(!host) return;
+  var lines = String(c.center).split('\n');
+  var tag = lines.length > 1 ? lines[0] : '';
+  var name = lines.length > 1 ? lines.slice(1).join(' ') : lines[0];
+  var html = '<div class="mmc"><b>'+esc(tag)+'</b><span>'+esc(name)+'</span></div>';
+  html += '<div class="mml">' + c.branches.map(function(b){
+    var hot = b.color === 'coral' ? ' hot' : '';
+    var inner = b.leaves.length > 1
+      ? '<ul>' + b.leaves.map(function(l){ return '<li>'+esc(l)+'</li>'; }).join('') + '</ul>'
+      : '<p class="one">'+esc(b.leaves[0])+'</p>';
+    return '<div class="br'+hot+'"><h4>'+esc(b.label)+'</h4>'+inner+'</div>';
+  }).join('') + '</div>';
+  html += '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>';
+  host.innerHTML = html;
+  requestAnimationFrame(function(){ paint(host); });
+}
+function paint(host){
+  var svg = host.querySelector('svg');
+  if(!svg) return;
+  var box = host.getBoundingClientRect();
+  var node = host.querySelector('.mmc');
+  var brs = [].slice.call(host.querySelectorAll('.br'));
+  if(!node || !brs.length) return;
+  var nb = node.getBoundingClientRect();
+  var sx = 18; // spine x
+  var top = nb.bottom - box.top - 6;
+  var last = brs[brs.length-1].getBoundingClientRect();
+  var bottom = last.top - box.top + 22;
+  svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+  svg.setAttribute('width', box.width); svg.setAttribute('height', box.height);
+  var d = 'M ' + sx + ' ' + top + ' L ' + sx + ' ' + bottom;
+  brs.forEach(function(b){
+    var r = b.getBoundingClientRect();
+    var y = r.top - box.top + 20;
+    var x = r.left - box.left;
+    d += ' M ' + sx + ' ' + y + ' L ' + (x - 10) + ' ' + y + ' Q ' + x + ' ' + y + ' ' + x + ' ' + y;
+  });
+  svg.innerHTML = '<path d="'+d+'" fill="none" stroke="#2C3E6B" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>';
+}
+
+/* ---- navigation ---- */
+function go(n){
+  state.pos = Math.max(0, Math.min(END, n));
+  save();
+  if(history.replaceState){ history.replaceState(null,'','#c='+(state.pos+1)); }
+  render();
+}
+document.getElementById('next').addEventListener('click', function(){ go(state.pos+1); });
+document.getElementById('prev').addEventListener('click', function(){ go(state.pos-1); });
+
+document.getElementById('app').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.opt') : null;
+  if(b && !b.disabled){
+    var c = DATA.cards[state.pos];
+    if(c && c.type === 'q' && typeof state.ans[c.id] !== 'number'){
+      state.ans[c.id] = parseInt(b.getAttribute('data-i'),10);
+      save(); render();
+      var fb = document.querySelector('.fb');
+      if(fb && fb.scrollIntoView){ fb.scrollIntoView({behavior:'smooth', block:'center'}); }
+      return;
+    }
+  }
+  if(e.target && e.target.id === 'restart'){
+    state = {pos:0, ans:{}};
+    save(); go(0);
+  }
+});
+
+/* swipe */
+var tx=0, ty=0, tracking=false;
+document.addEventListener('touchstart', function(e){
+  if(e.touches.length!==1) return;
+  tx = e.touches[0].clientX; ty = e.touches[0].clientY; tracking = true;
+}, {passive:true});
+document.addEventListener('touchend', function(e){
+  if(!tracking) return; tracking = false;
+  var t = e.changedTouches[0];
+  var dx = t.clientX - tx, dy = t.clientY - ty;
+  if(Math.abs(dx) > 70 && Math.abs(dy) < 50){ go(state.pos + (dx < 0 ? 1 : -1)); }
+}, {passive:true});
+
+window.addEventListener('resize', function(){
+  var c = state.pos < N ? DATA.cards[state.pos] : null;
+  if(c && c.type === 'mindmap'){ var h = document.getElementById('mm'); if(h) paint(h); }
+});
+
+load();
+render();
+</script>
+</body>
+</html>
