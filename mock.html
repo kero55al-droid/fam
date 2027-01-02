@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF5EC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>FAM 551 · mock paper</title>
+<style>
+:root{--paper:#FAF5EC;--card:#FFFFFF;--line:#EADFCB;--ink:#23252C;--muted:#6D6A63;
+--navy:#2C3E6B;--navy-2:#E9ECF5;--amber:#B0601B;--amber-2:#FBEEDC;
+--ok:#2E6B4C;--ok-2:#EAF4EE;--bad:#A5311F;--bad-2:#FBEAE6;--ar-bg:#F4EDE1;--ar-ink:#3E3C36}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);
+ font:17px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ -webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 124px}
+header{position:sticky;top:0;z-index:20;background:rgba(250,245,236,.95);backdrop-filter:blur(10px);
+ border-bottom:1px solid var(--line);padding:10px 16px 8px}
+.hin{max-width:720px;margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ttl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.clock{font-size:13.5px;font-weight:800;color:var(--amber);background:var(--amber-2);
+ border-radius:99px;padding:3px 11px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.clock.low{color:#fff;background:var(--bad)}
+.bar{height:6px;background:#E7DCC8;border-radius:99px;margin:9px 0 6px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--navy);border-radius:99px;transition:width .3s ease}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:.02em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px 22px;
+ margin:16px 0;box-shadow:0 1px 2px rgba(35,37,44,.045)}
+.kicker{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);font-weight:800;margin:0 0 6px}
+h1{font-size:25px;line-height:1.28;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:19px;line-height:1.35;margin:0 0 8px}
+p{margin:0 0 12px}
+.qtext{font-size:18px;line-height:1.55;margin:2px 0 16px;font-weight:600}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);
+ border-radius:14px;padding:13px 14px;margin:0 0 10px;font:inherit;color:inherit;cursor:pointer;
+ -webkit-tap-highlight-color:transparent}
+.opt .k{font-weight:800;color:var(--muted);margin-right:8px}
+.opt.sel{border-color:var(--navy);background:var(--navy-2)}
+.opt.right{border-color:var(--ok);background:var(--ok-2)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-2)}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(250,245,236,.97);border-top:1px solid var(--line);
+ padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.nin{max-width:720px;margin:0 auto;display:flex;gap:10px}
+button.nav{flex:1;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 10px;
+ font:inherit;font-weight:800;color:var(--navy);cursor:pointer}
+button.nav.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+button.nav:disabled{opacity:.38}
+.ar{background:var(--ar-bg);border-radius:14px;padding:12px 14px;color:var(--ar-ink);direction:rtl;
+ text-align:right;font-size:15.5px;line-height:1.75;margin:10px 0 0}
+ul{margin:0 0 12px;padding-inline-start:20px}
+li{margin:0 0 6px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 0}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
+th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+td.n{font-variant-numeric:tabular-nums;font-weight:700}
+.big{font-size:46px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.sub{color:var(--muted);font-size:14px}
+.pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:800}
+.pill.ok{background:var(--ok-2);color:var(--ok)}
+.pill.bad{background:var(--bad-2);color:var(--bad)}
+a{color:var(--navy)}
+.rev{border-top:1px solid var(--line);padding:16px 0 4px}
+.rev .q{font-weight:600;margin:6px 0 10px}
+.ans{font-size:15px;margin:0 0 4px}
+.ans b{font-weight:800}
+.you-ok{color:var(--ok)}
+.you-bad{color:var(--bad)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header id="hdr" style="display:none">
+  <div class="hin">
+    <div class="topline">
+      <span class="ttl">FAM 551 · mock paper</span>
+      <span class="clock" id="clock">60:00</span>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="meta"><span id="pos">1 / 60</span><span id="answered">0 answered</span></div>
+  </div>
+</header>
+<div class="wrap"><main id="app"></main></div>
+<nav id="nav"></nav>
+<script>
+var D = {"minutes": 60, "questions": [{"n": 14, "t": "Women's Health", "q": "The two-step GDM screen proceeds to the 100 g test when the 50 g challenge is:", "o": ["180 mg/dL or more", "140 mg/dL or more", "145 mg/dL or more", "200 mg/dL or more"], "a": 2, "e": "حد ١٤٥: أقل منه طبيعي، و١٤٥ أو أكتر تكمل للـ ١٠٠ جم لثلاث ساعات. وحد ١٤٠ هو اللي بيتلخبط معاه، والكتاب بيقول ١٤٥.", "at": "145 mg/dL or more"}, {"n": 6, "t": "Child Health Maintenance", "q": "The single best clinical indicator of under- and overweight from age 2 is:", "o": ["BMI for age", "Weight for age", "Head circumference", "Height for age"], "a": 0, "e": "الـ BMI هو أحسن مؤشر سريري للنحافة والزيادة من سن سنتين، والكتاب بيستخدمه في الفحص من سنتين وطالع.", "at": "BMI for age"}, {"n": 19, "t": "Emergency Medical Care — Acute Abdominal Pain", "q": "Orthostatic hypotension as an early sign of shock in a patient on chronic steroids suggests:", "o": ["Adrenal insufficiency", "Septic shock only", "Simple dehydration only", "Diabetes"], "a": 0, "e": "الكورتيزون المزمن مع هبوط ضغط انتصابي كعلامة مبكرة للصدمة = قصور كظر. وده من الـ red flags اللي بتتسأل مع الحمل خارج الرحم في نفس الجدول.", "at": "Adrenal insufficiency"}, {"n": 21, "t": "Annex 2 — Caring for Patients with Dementia", "q": "Which is true about keeping control?", "o": ["The person should keep as much control in his life as possible, and do as much as possible when dressing or bathing", "Only medication can give control", "The carer should take over all tasks", "Control should be taken away for safety"], "a": 0, "e": "الكتاب بيقول سيبه يحتفظ بأكبر قدر من التحكم في حياته، وفي اللبس والحمام سيبه يعمل أكبر قدر ممكن. الاستقلالية بتقلل المقاومة والغضب.", "at": "The person should keep as much control in his life as possible, and do as much as possible when dressing or bathing"}, {"n": 17, "t": "Health Education for Chronic Disease", "q": "In the metered dose inhaler, after pressing the canister you breathe in for:", "o": ["3 to 5 seconds", "1 second", "Until empty", "10 seconds"], "a": 0, "e": "الشهيق البطيء مع الضغط يستمر ٣-٥ ثواني، وبعدها حبس النفس ١٠ ثواني. والفرق بين الرقمين بيتسأل.", "at": "3 to 5 seconds"}, {"n": 2, "t": "Referral in Primary Care", "q": "Which of these is the main goal of the referral system, as the book states it?", "o": ["To streamline communication among primary care physicians, specialists and the providers involved", "To reduce the number of investigations the family physician orders", "To shorten the patient's waiting time in the hospital", "To move the patient permanently to specialist care"], "a": 0, "e": "الهدف المعلن في الكتاب هو تنظيم التواصل بين الرعاية الأولية والأخصائيين وباقي مقدمي الخدمة. النقل الدائم مش إحالة، وتقليل التحاليل وتقصير الانتظار نتايج محتملة مش هدف.", "at": "To streamline communication among primary care physicians, specialists and the providers involved"}, {"n": 18, "t": "Behaviour Modification — Smoking Cessation", "q": "Which is the correct order of the 5 A's?", "o": ["Ask, Advise, Assess, Assist, Arrange", "Advise, Ask, Assist, Assess, Arrange", "Ask, Assess, Advise, Assist, Arrange", "Ask, Advise, Assist, Assess, Arrange"], "a": 0, "e": "الترتيب: اسأل، انصح، قيّم، ساعد، تابع. والـ Assess بييجي بعد النصيحة لأنه بيسأل عن الاستعداد بعد ما سمعت النصيحة.", "at": "Ask, Advise, Assess, Assist, Arrange"}, {"n": 1, "t": "Introduction to Family Medicine", "q": "The physician explains that no further specialist care is needed and stops the referrals. Which part of coordination of care is this?", "o": ["Requesting the referral", "Being aware of the services available", "Collecting and interpreting results", "Advising when additional care is not warranted"], "a": 3, "e": "التنسيق فيه أربع حاجات: تعرف الخدمات، وتطلب التحويل، وتجمع وتفسّر النتايج، وتقول إمتى مفيش حاجة زيادة محتاجة. الجملة اللي في السؤال هي الرابعة بالظبط.", "at": "Advising when additional care is not warranted"}, {"n": 11, "t": "Geriatric Health Maintenance", "q": "Nutritional assessment in the elderly is best done with:", "o": ["A food diary for one day", "A single albumin level", "BMI alone", "Serial weight measurements plus asking about changing appetite, with the MNA as a validated tool"], "a": 3, "e": "الكتاب بيقول إن أوزان متسلسلة في العيادة مع السؤال عن تغير الشهية هو أنفع طريقة، والـ MNA أداة معتمدة لقياس الخطر الغذائي. الألبومين لوحده مش كافي.", "at": "Serial weight measurements plus asking about changing appetite, with the MNA as a validated tool"}, {"n": 4, "t": "Breaking Bad News", "q": "Which opening sentence fits the protocol?", "o": ["\"The biopsy shows invasive ductal carcinoma.\"", "\"Do not worry, this is very treatable.\"", "\"I am afraid I have some bad news.\"", "\"Your sister should hear this too.\""], "a": 2, "e": "دي الـ warning shot، وبعدها سكوت. الجملة العلمية بتبدأ بالمصطلح من غير تحضير، والطمأنة الكدابة بتكسر الثقة، وجملة الأخت بتفرض حضور حد من غير استئذان.", "at": "\"I am afraid I have some bad news.\""}, {"n": 3, "t": "Consultation Skills", "q": "Which stage of the consultation does safety netting belong to?", "o": ["Initiating the session", "Gathering information", "Explanation and planning", "Closing the session"], "a": 3, "e": "الـ safety netting جزء من الختام، جنب الاتفاق على الخطوات الجاية والتلخيص. مش في الشرح ولا في جمع المعلومات.", "at": "Closing the session"}, {"n": 7, "t": "Common Child Problems", "q": "Constitutional delay differs from familial short stature by:", "o": ["Normal final height only", "Decreased growth velocity", "Being always pathologic", "Delayed bone age and delayed puberty"], "a": 3, "e": "التأخر الدستوري عظمه متأخر وبلوغه متأخر لكن طوله النهائي طبيعي. العائلي عظمه طبيعي وبلوغه في وقته وطوله النهائي قصير. والسرعة طبيعية في الاتنين.", "at": "Delayed bone age and delayed puberty"}, {"n": 12, "t": "Common Geriatric Problems", "q": "The most common causes of delirium are:", "o": ["Dementia and depression", "Stroke and tumour only", "Infections (PUS), medications, and dehydration with electrolyte abnormalities", "Alcohol withdrawal only"], "a": 2, "e": "الأشهر: العدوى وفكر PUS (رئة وبول وجلد)، وبعدها الأدوية حتى القديمة، وبعدها الجفاف واضطراب الأملاح. والسبب غالبًا متعدد فلازم تدور في كل اتجاه.", "at": "Infections (PUS), medications, and dehydration with electrolyte abnormalities"}, {"n": 6, "t": "Child Health Maintenance", "q": "The arm-spreading response to a sudden noise is normal at 4 months because:", "o": ["It is a sign of hearing loss", "It is the Babinski reflex", "Moro persists and is expected to fade around this age as purposeful movement begins", "It should have disappeared at 2 months"], "a": 2, "e": "ده مورو، وبيختفي أو يبدأ يختفي حوالي ٤ شهور مع بداية الحركة الإرادية. مش علامة مرض في السن ده، ومش بابينسكي (اللي في القدم وممكن يفضل لحد سنتين).", "at": "Moro persists and is expected to fade around this age as purposeful movement begins"}, {"n": 14, "t": "Women's Health", "q": "Which analgesic is preferred during breastfeeding?", "o": ["Codeine", "Ibuprofen or paracetamol", "Aspirin", "Diclofenac injections"], "a": 1, "e": "الإيبوبروفين والباراسيتامول هما المفضلين أثناء الرضاعة. والقاعدة العامة: أقل خطر على الطفل، وجرعة قبل أطول فترة نوم للطفل.", "at": "Ibuprofen or paracetamol"}, {"n": 15, "t": "Acute Medical Problems in Primary Care", "q": "Asymptomatic bacteriuria in pregnancy is defined as:", "o": ["More than 10 white cells", "A positive nitrite only", "Pure growth of more than 105 organisms/mL", "Any bacteria in the urine"], "a": 2, "e": "نمو نقي أكتر من ١٠٥ ميكروب/مل، في ٢-٥٪ من الحوامل، وواحدة من كل تلات هتعمل عدوى symptomatic لو ما اتعالجتش. والعلاج أسبوع على الأقل مع تحليل ومزرعة بعد العلاج.", "at": "Pure growth of more than 105 organisms/mL"}, {"n": 9, "t": "Common Adolescent Health Problems", "q": "Acne treatment should be reviewed at:", "o": ["6 months", "12 weeks", "4 weeks", "2 weeks"], "a": 1, "e": "المراجعة بعد ١٢ أسبوع: لو الأهداف اتحققت وقف المضادات وكمّل صيانة موضعية، ولو ما اتحققتش راجع الالتزام وبعدها بديل أو تحويل. والنتيجة نفسها بتاخد لحد ٨ أسابيع.", "at": "12 weeks"}, {"n": 5, "t": "Care Across the Life Cycle", "q": "The four considerations named by the book are:", "o": ["Sensitivity, specificity, prevalence, incidence", "Age, sex, family history, symptoms", "Safety, risk, cost-effectiveness, predictive value", "Cost, time, staff, equipment"], "a": 2, "e": "الكتاب بيسمي الأربعة: السلامة، والمخاطر، وفعالية التكلفة، والقيمة التنبؤية. الحساسية والنوعية أدوات بتخدم القيمة التنبؤية، لكنهم مش القائمة نفسها.", "at": "Safety, risk, cost-effectiveness, predictive value"}, {"n": 16, "t": "Undifferentiated Problems — Fatigue", "q": "Basic lab work for fatigue is recommended when:", "o": ["Only if the patient asks", "Symptoms last longer than one month without localising findings", "Only after 6 months", "On the first day"], "a": 1, "e": "أكتر من شهر ومن غير علامات موضعية. ولو فيه علامات موضعية أو أعراض مقلقة تطلب اللي يناسبها على طول بدل الانتظار.", "at": "Symptoms last longer than one month without localising findings"}, {"n": 6, "t": "Child Health Maintenance", "q": "Autism-specific screening with M-CHAT is recommended at:", "o": ["9 and 12 months", "Only if the parent asks", "18 and 24 months", "12 and 18 months"], "a": 2, "e": "الـ M-CHAT في ١٨ و٢٤ شهر. الكتاب بيقول إنه مفيش دليل كافي لفحص روتيني، بس بيسمع قلق الأهل وبيستخدم الأداة في التوقيتين دول.", "at": "18 and 24 months"}, {"n": 18, "t": "Behaviour Modification — Smoking Cessation", "q": "The Advise step should be:", "o": ["Written only", "Clear, strong and personalised", "Brief and general", "Left to the nurse"], "a": 1, "e": "واضحة وقوية وشخصية. والواضحة بتقول إن التقليل مش كفاية، والقوية بتقول إن الإقلاع أهم حاجة، والشخصية بتربط التدخين بالصحة والتكلفة والأطفال.", "at": "Clear, strong and personalised"}, {"n": 1, "t": "Introduction to Family Medicine", "q": "In which year was the specialty of family medicine created, according to the book?", "o": ["1960", "1823", "1972", "1923"], "a": 0, "e": "١٩٦٠ على توصية تلات تقارير لجان في أمريكا. ١٨٢٣ أول استخدام للمصطلح، ١٩٢٣ نداء بيبودي، ١٩٧٢ إنشاء WONCA.", "at": "1960"}, {"n": 12, "t": "Common Geriatric Problems", "q": "Which finding on examination supports osteoporosis?", "o": ["Height loss of more than 5 to 7 cm and a BMI below 20", "A BMI of 32", "A normal DEXA", "Hypertension"], "a": 0, "e": "حداب ونقص طول أكتر من ٥-٧ سم و BMI أقل من ٢٠ هي علامات الفحص. و٦٠٪ من النساء عندهم كسور انضغاطية في العمود الفقري من غير ما يعرفوا.", "at": "Height loss of more than 5 to 7 cm and a BMI below 20"}, {"n": 12, "t": "Common Geriatric Problems", "q": "Which is the first-line drug for osteoporosis?", "o": ["Denosumab", "An oral bisphosphonate", "Hormone replacement therapy", "Calcium alone"], "a": 1, "e": "البيسفوسفونات الفموية خط أول، وبتقلل كسور الفخذ والفقرة. والدنوسوماب لو فشل كلوي مزمن أو عدم تحمل، والهرموني بيمنع الفقد بعد انقطاع الطمث، والكالسيوم لوحده مش علاج.", "at": "An oral bisphosphonate"}, {"n": 21, "t": "Annex 2 — Caring for Patients with Dementia", "q": "How should lighting be in a dementia-friendly house?", "o": ["Only artificial light", "Bright, even and natural, with glare, shadows and reflections reduced", "Bright spotlights pointing at the floor", "Dim and warm"], "a": 1, "e": "إضاءة ساطعة ومتساوية وطبيعية، مع تقليل الوهج والظلال والانعكاسات، وزيادة النور الطبيعي بالنهار.", "at": "Bright, even and natural, with glare, shadows and reflections reduced"}, {"n": 8, "t": "Adolescent Health Maintenance", "q": "Which is NOT one of the three recommended complete physical examinations?", "o": ["18 to 21 years", "11 to 14 years", "15 to 17 years", "22 to 25 years"], "a": 3, "e": "التلاتة: مراهقة مبكرة ١١-١٤، ومتوسطة ١٥-١٧، ومتأخرة ١٨-٢١. مفيش فحص رابع في القائمة.", "at": "22 to 25 years"}, {"n": 2, "t": "Referral in Primary Care", "q": "A referral letter describes the patient, the history, the examination, the investigations, the medication and the follow-up you want. The consultant replies that he could not tell whether he was expected to see the patient this week. Which item was missing?", "o": ["Patient details", "Degree of urgency", "Drug sensitivities", "Expected outcome"], "a": 1, "e": "اللي ناقص هو درجة الاستعجال. العيان والتاريخ والفحص والتحاليل موجودين، والمتابعة المتوقعة موجودة، لكن مفيش حاجة بتقول الأخصائي يشوف العيان إمتى، فمش عارف يرتب المواعيد.", "at": "Degree of urgency"}, {"n": 19, "t": "Emergency Medical Care — Acute Abdominal Pain", "q": "A completely quiet abdomen on auscultation is consistent with:", "o": ["Irritable bowel syndrome", "Severe peritonitis", "Early appendicitis", "Normal findings"], "a": 1, "e": "الكتاب بيقول وجود أو نوع أصوات الأمعاء مش بيساعد كتير، لكن البطن الساكت تمامًا متوافق مع التهاب صفاق شديد.", "at": "Severe peritonitis"}, {"n": 7, "t": "Common Child Problems", "q": "A 3-month-old with fever and ear pain should be:", "o": ["Reviewed in a week", "Treated as otitis media at home", "Escalated urgently", "Given ear drops only"], "a": 2, "e": "حمى تحت ٣ شهور من علامات الخطر في وجع الودن، لأنها عدوى بكتيرية خطيرة لحد ما يثبت العكس. التصعيد العاجل مش المتابعة.", "at": "Escalated urgently"}, {"n": 4, "t": "Breaking Bad News", "q": "The six steps of SPIKES are, in order:", "o": ["Setting, Knowledge, Emotions, Perception, Invitation, Summary", "Perception, Setting, Emotions, Knowledge, Invitation, Strategy", "Setting, Perception, Invitation, Knowledge, Emotions, Strategy and Summary", "Summary, Invitation, Knowledge, Emotions, Perception, Setting"], "a": 2, "e": "الترتيب هو S P I K E S. أي ترتيب تاني بيحط المعلومة قبل الاستعداد أو قبل الاستئذان، وده اللي بيخلي الخبر صدمة مش حوار.", "at": "Setting, Perception, Invitation, Knowledge, Emotions, Strategy and Summary"}, {"n": 10, "t": "Adult Health Maintenance", "q": "A 70-year-old woman with an adequate screening history and no high-risk factors:", "o": ["Needs colposcopy", "Continues cytology every 3 years", "Needs annual HPV testing", "Needs no routine cervical screening after 65"], "a": 3, "e": "بعد ٦٥ سنة مفيش فحص روتيني لو التاريخ كافي ومفيش عوامل خطر عالية. الشرطين مهمين، فلو التاريخ مش كافي تكمل.", "at": "Needs no routine cervical screening after 65"}, {"n": 10, "t": "Adult Health Maintenance", "q": "Screening for intimate partner violence by USPSTF is recommended for:", "o": ["No one", "Only pregnant women", "Women of reproductive age, with referral of positives to ongoing support", "All adults"], "a": 2, "e": "التوصية للنساء في سن الإنجاب، والإيجابيات بتتحول لخدمات دعم مستمرة. مش كل البالغين ومش الحوامل بس.", "at": "Women of reproductive age, with referral of positives to ongoing support"}, {"n": 8, "t": "Adolescent Health Maintenance", "q": "Tetanus booster at 11 to 12 is given if:", "o": ["Only if the child never had tetanus vaccine", "5 years or more have elapsed since the last dose", "Every year", "Only after an injury"], "a": 1, "e": "الجرعة التنشيطية لو عدّى ٥ سنين على الأخيرة، ويفضل إنها تشمل السعال الديكي اللاخلوي. مش سنوية ومش مرتبطة بإصابة.", "at": "5 years or more have elapsed since the last dose"}, {"n": 13, "t": "Traveller Medicine", "q": "Prolonged immobilisation in flight is a risk mainly for:", "o": ["Jet lag", "Venous thrombosis in people with existing thrombotic or venous disease", "Dehydration only", "Hearing loss"], "a": 1, "e": "الجلوس الطويل خطر جلطات وريدية عند اللي عنده مرض وريدي أو جلطات سابقة، ولذلك الترطيب وتحريك الأطراف والجوارب الضاغطة. وفرق الضغط خطر تاني للودن والجيوب، والـ jet lag حاجة تالتة.", "at": "Venous thrombosis in people with existing thrombotic or venous disease"}, {"n": 7, "t": "Common Child Problems", "q": "Cerumen in an asymptomatic child should be:", "o": ["Treated with antibiotics", "Left alone, because cerumen is protective", "Removed only with suction", "Removed routinely"], "a": 1, "e": "لو مفيش أعراض سيبها، لأن الشمع مادة واقية. ولو احتاجت إزالة: محللات أو يدوي أو شفط.", "at": "Left alone, because cerumen is protective"}, {"n": 3, "t": "Consultation Skills", "q": "The main mistake in the opening of this consultation was:", "o": ["Not ordering blood tests", "Asking closed questions instead of letting her tell the story", "Booking too long an appointment", "Not examining her first"], "a": 1, "e": "المشكلة إنك بدأت مقفول، فالعيانة ما حكتش. الكتاب بيقول ابدأ مفتوح، وسيب اللحظة الذهبية، وبعدين ضيّق. الفحص والتحاليل جايين بعد التاريخ مش قبله.", "at": "Asking closed questions instead of letting her tell the story"}, {"n": 9, "t": "Common Adolescent Health Problems", "q": "The four complications of PCOS in the book are diabetes, cardiovascular disease, obstructive sleep apnoea and:", "o": ["Cervical cancer", "Ovarian cancer", "Breast cancer", "Endometrial cancer"], "a": 3, "e": "سرطان بطانة الرحم، بسبب الإستروجين غير المقابل في عدم التبويض، وده سبب النزيف الانسحابي بالبروجستوجين كل ٣ شهور.", "at": "Endometrial cancer"}, {"n": 13, "t": "Traveller Medicine", "q": "The classic malaria paroxysm is:", "o": ["Sudden coldness, then shivering, then fever and sweating", "Painful joints only", "A dry cough followed by rash", "Diarrhoea for a week"], "a": 0, "e": "الـ paroxysm: برودة مفاجئة، وبعدها رجفة، وبعدها حمى وعرق، وده العرض الكلاسيكي. والأعراض الأولية شبيهة بالإنفلونزا في كل الأنواع.", "at": "Sudden coldness, then shivering, then fever and sweating"}, {"n": 17, "t": "Health Education for Chronic Disease", "q": "In type 2 diabetes, the preferred initial drug is:", "o": ["Metformin", "A DPP-4 inhibitor", "A sulfonylurea", "Insulin"], "a": 0, "e": "الميتفورمين هو الدوا الأول المفضل، ويستمر طول ما بيتحمل ومفيش مانع، وغيره بيضاف عليه. والأنسولين بدري في حالات محددة زي الهدم المستمر.", "at": "Metformin"}, {"n": 17, "t": "Health Education for Chronic Disease", "q": "Unintentional poor adherence includes:", "o": ["Forgetfulness and cost", "Believing treatment is unnecessary", "Denial about asthma", "Concerns about side effects"], "a": 0, "e": "غير المقصود: سوء فهم التعليمات والنسيان والتكلفة. أما الإنكار والقلق من الأعراض الجانبية والاعتقاد إن العلاج مش لازم والوصمة فهي المجموعة المقصودة.", "at": "Forgetfulness and cost"}, {"n": 20, "t": "Annex 1 — Integrated Management of Childhood Illness", "q": "The four main symptoms asked about in IMCI are:", "o": ["Diarrhoea, vomiting, fever, rash", "Cough, rash, fever, vomiting", "Cough or difficult breathing, diarrhoea, fever, ear problem", "Cough, fever, sore throat, runny nose"], "a": 2, "e": "الأربع أعراض: كحة أو صعوبة تنفس، وإسهال، وحمى، ومشكلة أذن. وعلامات الخطر العامة حاجة تانية بتتفحص قبلهم.", "at": "Cough or difficult breathing, diarrhoea, fever, ear problem"}, {"n": 5, "t": "Care Across the Life Cycle", "q": "An adolescent, by this book's boundary, is:", "o": ["12 to 18 years", "13 to 19 years", "10 to 19 years", "10 to 18 years"], "a": 2, "e": "من ١٠ لـ ١٩ سنة. الفرق بين ١٨ و١٩ هو اللي بيتلعب عليه في الأسئلة، والكتاب بيقول ١٩.", "at": "10 to 19 years"}, {"n": 4, "t": "Breaking Bad News", "q": "\"Warning shot\" in step K means:", "o": ["Telling the patient the prognosis is poor", "A short sentence that signals bad news is coming, followed by a pause", "Warning the family before the patient", "Giving the diagnosis in stages over several visits"], "a": 1, "e": "التحذير جملة قصيرة بتفتح الباب للخبر، وبعدها سكوت يسمح للعيان يستعد. Prognosis ده محتوى الخبر مش التحذير نفسه.", "at": "A short sentence that signals bad news is coming, followed by a pause"}, {"n": 14, "t": "Women's Health", "q": "Postmenopausal bleeding with an endometrial stripe of 3 mm:", "o": ["Needs a hysterectomy", "Indicates a low likelihood of hyperplasia or endometrial cancer", "Needs no follow-up at all", "Needs immediate sampling"], "a": 1, "e": "٤ مم أو أقل احتمال فرط التنسج أو السرطان قليل، وأكتر من ٤ مم يبقى أخذ عينة. والـ ٣ مم تحت الحد، لكن المريضة لسه محتاجة تقييم للسبب.", "at": "Indicates a low likelihood of hyperplasia or endometrial cancer"}, {"n": 11, "t": "Geriatric Health Maintenance", "q": "Which screen is recommended to prevent falls in the elderly?", "o": ["Bed rest", "Sedatives at night", "Exercise and physical therapy including aerobic and strength training, plus vitamin D", "Routine walking aids for everyone"], "a": 2, "e": "USPSTF بتوصي بالتمرين والعلاج الطبيعي بما فيه الهوائي والتقوية، مع مكمل فيتامين د، لمنع السقوط. المهدئات نفسها من الأدوية اللي بتزود خطر السقوط.", "at": "Exercise and physical therapy including aerobic and strength training, plus vitamin D"}, {"n": 20, "t": "Annex 1 — Integrated Management of Childhood Illness", "q": "Assessing the young infant up to 2 months includes all EXCEPT:", "o": ["Possible bacterial infection", "Peak flow measurement", "Diarrhoea", "Feeding problem or low weight and breastfeeding assessment"], "a": 1, "e": "الرضيع تحت شهرين: عدوى بكتيرية محتملة، وإسهال، ومشكلة تغذية أو وزن منخفض مع تقييم الرضاعة. قياس ذروة التدفق مش من تقييم IMCI.", "at": "Peak flow measurement"}, {"n": 17, "t": "Health Education for Chronic Disease", "q": "Which supplement is NOT offered to lower blood pressure?", "o": ["Magnesium", "All three are not offered", "Calcium", "Potassium"], "a": 1, "e": "الكتاب بيقول بالحرف: متعرضش مكملات كالسيوم أو ماغنيسيوم أو بوتاسيوم كطريقة لخفض الضغط. التلاتة ممنوعين كطريقة علاج.", "at": "All three are not offered"}, {"n": 14, "t": "Women's Health", "q": "A term infant has lost 10% of birth weight by day 5. What do you do?", "o": ["Switch to formula permanently", "Give water between feeds", "Consider inadequate intake and directly observe a breastfeed", "Nothing: weight loss is normal"], "a": 2, "e": "الفقد المتوسط ٧٪ وبيترجع في ١-٢ أسبوع. و١٠٪ أو عدم استرجاع الوزن معناه تناول غير كافي ومشاهدة مباشرة للرضعة، وتدور على السبب: إنتاج أو استخراج أو تقنية.", "at": "Consider inadequate intake and directly observe a breastfeed"}, {"n": 13, "t": "Traveller Medicine", "q": "Traveller's diarrhoea develops in what proportion of travellers to developing countries?", "o": ["5% to 10%", "Under 1%", "40% to 60%", "80% to 90%"], "a": 2, "e": "٤٠-٦٠٪، والأعراض بتبدأ بعد ٤-١٤ يوم من الوصول وبتستمر ١-٥ أيام. الرقم ده بيتسأل زي ما هو.", "at": "40% to 60%"}, {"n": 20, "t": "Annex 1 — Integrated Management of Childhood Illness", "q": "Before referral, what do you give?", "o": ["Paracetamol only", "Iron and mebendazole", "A first dose of an antibiotic, vitamin A, and treatment to prevent low blood sugar", "A full antibiotic course"], "a": 2, "e": "علاجات ما قبل التحويل: جرعة أولى مضاد حيوي، وفيتامين أ، وعلاج لمنع نقص سكر الدم. واكتب خطاب تحويل واشرح للمرافق سبب التحويل.", "at": "A first dose of an antibiotic, vitamin A, and treatment to prevent low blood sugar"}, {"n": 9, "t": "Common Adolescent Health Problems", "q": "The 16-year-old with heavy bleeding since menarche most needs which test that is easy to forget?", "o": ["Von Willebrand studies as part of a coagulation profile", "Karyotype", "Bone age", "Laparoscopy"], "a": 0, "e": "النزيف الغزير من أول دورة بيفكّرنا في مرض نزيف زي von Willebrand، واللي بيصيب حوالي ١٪ من الناس. ملف التخثر جزء من الخمس فحوصات مع اختبار الحمل وصورة الدم و TSH والبرولاكتين.", "at": "Von Willebrand studies as part of a coagulation profile"}, {"n": 15, "t": "Acute Medical Problems in Primary Care", "q": "Which advice reduces UTI recurrence?", "o": ["Avoid all fluids at night", "Urinate frequently, drink more fluid, and void after intercourse", "Take antibiotics monthly", "Drink less to avoid frequency"], "a": 1, "e": "التبول المتكرر والسوائل الأكتر والتبول بعد الجماع. تقليل السوائل بيزود الركود والعدوى، والمضاد الحيوي الشهري مش نصيحة وقاية عامة.", "at": "Urinate frequently, drink more fluid, and void after intercourse"}, {"n": 9, "t": "Common Adolescent Health Problems", "q": "The upper age limit that defines precocious puberty in boys is:", "o": ["8 years", "11 years", "10 years", "9 years"], "a": 3, "e": "٨ سنين للبنت و٩ للولد. الحدود دي حوالي ٢-٢٫٥ انحراف معياري تحت الطبيعي، والولد اللي بيبدأ بدري هو اللي بيتحول بسرعة.", "at": "9 years"}, {"n": 3, "t": "Consultation Skills", "q": "You find no organic cause and think the fatigue is stress-related. The best closing is:", "o": ["Tell her there is nothing wrong and she should rest", "Explain what you found and did not find, discuss the options with her, agree a plan, and say exactly when to return", "Give her vitamins to satisfy her and review in six months", "Refer her to psychiatry without discussion"], "a": 1, "e": "ده شرح كامل مع قرار مشترك وخطة وسيفتي نت. «مفيش حاجة» بيطفي العيان، والفيتامينات مجاملة مش علاج، والتحويل من غير نقاش بيكسر الثقة.", "at": "Explain what you found and did not find, discuss the options with her, agree a plan, and say exactly when to return"}, {"n": 8, "t": "Adolescent Health Maintenance", "q": "Folic acid for a married adolescent planning pregnancy is:", "o": ["0.4 to 0.8 mg daily from one month before conception through the first 2 to 3 months", "5 mg only after conception", "Not needed under 18", "0.4 mg weekly"], "a": 0, "e": "٠٫٤-٠٫٨ مجم يوميًا من شهر قبل الحمل ولحد ٢-٣ شهور من الحمل. الجرعة العالية ٥ مجم لحالات خاصة مش لكل حد.", "at": "0.4 to 0.8 mg daily from one month before conception through the first 2 to 3 months"}, {"n": 16, "t": "Undifferentiated Problems — Fatigue", "q": "Chronic fatigue is defined as lasting:", "o": ["More than 1 month", "More than a year", "More than 6 months", "More than 3 months"], "a": 2, "e": "أكتر من ٦ شهور. والممتد من شهر لستة، والحاد في حدود شهر. الأرقام دي بتتسأل مباشرة.", "at": "More than 6 months"}, {"n": 11, "t": "Geriatric Health Maintenance", "q": "Functional incontinence means:", "o": ["Inability to reach toileting facilities", "Loss with increased intra-abdominal pressure", "Strong urge to pass urine", "Trickling of urine"], "a": 0, "e": "الوظيفي هو عدم القدرة على الوصول للحمام. الإجهادي مع زيادة الضغط داخل البطن، والفيض تنقيط، والإلحاحي رغبة قوية من مثانة مفرطة النشاط.", "at": "Inability to reach toileting facilities"}, {"n": 7, "t": "Common Child Problems", "q": "Tonsillectomy is indicated with:", "o": ["A positive rapid strep test", "Two episodes of tonsillitis in one year", "Any single episode with exudate", "More than 3 episodes a year over 3 consecutive years"], "a": 3, "e": "معايير التكرار: ٤-٧ في سنة، أو أكتر من ٥ سنويًا لسنتين، أو أكتر من ٣ سنويًا لثلاث سنين. مسحة إيجابية أو التهاب واحد مش سبب للاستئصال.", "at": "More than 3 episodes a year over 3 consecutive years"}, {"n": 15, "t": "Acute Medical Problems in Primary Care", "q": "The most common organism in UTI is:", "o": ["Pseudomonas", "Proteus", "E. coli, over 70%", "Staphylococcus"], "a": 2, "e": "E. coli أكتر من ٧٠٪، وبعده Proteus و Pseudomonas والمكورات السبحية والعنقودية.", "at": "E. coli, over 70%"}, {"n": 19, "t": "Emergency Medical Care — Acute Abdominal Pain", "q": "Pain starting within 1 hour of eating suggests:", "o": ["Peptic ulcer", "Mesenteric ischaemia", "Gallstones", "Appendicitis"], "a": 1, "e": "الكتاب بيقول ألم بيبدأ خلال ساعة من الأكل يوحي بنقص تروية مساريقي. واللي بيخف بالميل لقدام بنكرياس، والأكبر من الفحص نقص تروية كمان.", "at": "Mesenteric ischaemia"}], "topics": [{"n": 1, "title": "Introduction to Family Medicine", "file": "topic1.html"}, {"n": 2, "title": "Referral in Primary Care", "file": "topic2.html"}, {"n": 3, "title": "Consultation Skills", "file": "topic3.html"}, {"n": 4, "title": "Breaking Bad News", "file": "topic4.html"}, {"n": 5, "title": "Care Across the Life Cycle", "file": "topic5.html"}, {"n": 6, "title": "Child Health Maintenance", "file": "topic6.html"}, {"n": 7, "title": "Common Child Problems", "file": "topic7.html"}, {"n": 8, "title": "Adolescent Health Maintenance", "file": "topic8.html"}, {"n": 9, "title": "Common Adolescent Health Problems", "file": "topic9.html"}, {"n": 10, "title": "Adult Health Maintenance", "file": "topic10.html"}, {"n": 11, "title": "Geriatric Health Maintenance", "file": "topic11.html"}, {"n": 12, "title": "Common Geriatric Problems", "file": "topic12.html"}, {"n": 13, "title": "Traveller Medicine", "file": "topic13.html"}, {"n": 14, "title": "Women's Health", "file": "topic14.html"}, {"n": 15, "title": "Acute Medical Problems in Primary Care", "file": "topic15.html"}, {"n": 16, "title": "Undifferentiated Problems — Fatigue", "file": "topic16.html"}, {"n": 17, "title": "Health Education for Chronic Disease", "file": "topic17.html"}, {"n": 18, "title": "Behaviour Modification — Smoking Cessation", "file": "topic18.html"}, {"n": 19, "title": "Emergency Medical Care — Acute Abdominal Pain", "file": "topic19.html"}, {"n": 20, "title": "Annex 1 — Integrated Management of Childhood Illness", "file": "topic20.html"}, {"n": 21, "title": "Annex 2 — Caring for Patients with Dementia", "file": "topic21.html"}]};
+var KEY = 'fam551-mock-v1';
+var S = loadState();
+var tick = null;
+
+function loadState(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){
+      var s = JSON.parse(raw);
+      if(s && s.n === D.questions.length && s.screen) return s;
+    }
+  }catch(e){}
+  return {n: D.questions.length, screen:'intro', i:0, ans:{}, endsAt:0, startedAt:0, submitted:false};
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function nowMs(){ return (new Date()).getTime(); }
+function fmt(ms){
+  if(ms < 0) ms = 0;
+  var t = Math.round(ms/1000), m = Math.floor(t/60), s = t % 60;
+  return (m<10?'0':'') + m + ':' + (s<10?'0':'') + s;
+}
+function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function startPaper(){
+  S = {n: D.questions.length, screen:'paper', i:0, ans:{}, endsAt: nowMs() + D.minutes*60000,
+       startedAt: nowMs(), submitted:false};
+  save(); render();
+}
+function go(i){
+  if(i < 0) i = 0;
+  if(i > D.questions.length-1) i = D.questions.length-1;
+  S.i = i; save(); render();
+}
+function pick(k){ S.ans[S.i] = k; save(); render(); }
+function askSubmit(){
+  S.screen = 'confirm'; save(); render();
+}
+function backToPaper(){
+  S.screen = 'paper'; save(); render();
+}
+function submitPaper(){
+  S.submitted = true; S.submittedAt = nowMs(); S.screen = 'done'; save(); render();
+}
+function scoreOf(){
+  var c = 0;
+  for(var i=0;i<D.questions.length;i++){ if(S.ans[i] === D.questions[i].a) c++; }
+  return c;
+}
+
+function introHTML(){
+  var h = '';
+  h += '<div class="card">';
+  h += '<div class="kicker">Mock paper · the whole book</div>';
+  h += '<h1>Sixty questions, sixty minutes</h1>';
+  h += '<p>The paper is drawn from the questions already in the twenty-one topics, mixed together the way the exam will mix them: no topic labels, no answers until you hand it in, and the clock does not stop.</p>';
+  h += '<p class="ar">امتحان تجريبي من ٦٠ سؤال في ٦٠ دقيقة، مأخوذ من الأسئلة اللي في المواضيع كلها ومخلوط زي الامتحان. مش هتشوف الإجابة غير لما تسلّم، والساعة ما بتقفش.</p>';
+  h += '</div>';
+  h += '<div class="card">';
+  h += '<div class="kicker">How it runs</div>';
+  h += '<ul>';
+  h += '<li>Sixty questions, four options each, from all twenty-one topics, in mixed order.</li>';
+  h += '<li>You can go back and change any answer before you hand in.</li>';
+  h += '<li>At the end you get your score out of sixty, a line for every topic, and the explanation for every question.</li>';
+  h += '<li>If you close the page and come back, the clock keeps running where it was.</li>';
+  h += '</ul>';
+  h += '<p class="sub">It is a rehearsal, not new material: every question here is one you have already met in the topics.</p>';
+  h += '</div>';
+  return h;
+}
+
+function qHTML(){
+  var q = D.questions[S.i];
+  var h = '<div class="card">';
+  h += '<div class="kicker">Question ' + (S.i+1) + ' of ' + D.questions.length + '</div>';
+  h += '<div class="qtext">' + esc(q.q) + '</div>';
+  for(var k=0;k<q.o.length;k++){
+    var sel = (S.ans[S.i] === k) ? ' sel' : '';
+    h += '<button class="opt'+sel+'" data-k="'+k+'"><span class="k">'+'ABCD'.charAt(k)+'</span>'+esc(q.o[k])+'</button>';
+  }
+  h += '</div>';
+  return h;
+}
+
+function navHTML(){
+  if(S.screen === 'intro'){
+    return '<div class="nin"><button class="nav primary" data-act="start">ابدأ الامتحان</button></div>';
+  }
+  if(S.screen === 'paper'){
+    var last = (S.i === D.questions.length-1);
+    var h = '<div class="nin">';
+    h += '<button class="nav" data-act="prev"' + (S.i===0?' disabled':'') + '>السابق</button>';
+    if(last) h += '<button class="nav primary" data-act="ask">سلّم الورقة</button>';
+    else h += '<button class="nav primary" data-act="next">التالي</button>';
+    h += '</div>';
+    return h;
+  }
+  if(S.screen === 'confirm'){
+    return '<div class="nin"><button class="nav" data-act="back2paper">لسه، رجّعني</button>' +
+           '<button class="nav primary" data-act="submit">سلّم الورقة</button></div>';
+  }
+  return '<div class="nin"><button class="nav" data-act="top">فوق</button>' +
+         '<button class="nav primary" data-act="restart">ابدأ من جديد</button></div>';
+}
+
+function confirmHTML(){
+  var blanks = D.questions.length - Object.keys(S.ans).length;
+  var left = Math.max(0, S.endsAt - nowMs());
+  var h = '<div class="card">';
+  h += '<div class="kicker">Before you hand it in</div>';
+  h += '<h1>Hand the paper in?</h1>';
+  h += '<p>You answered ' + Object.keys(S.ans).length + ' of ' + D.questions.length + '.</p>';
+  if(blanks > 0) h += '<p>' + blanks + ' still blank. You can go back and do them; the clock is at ' + fmt(left) + '.</p>';
+  else h += '<p>All sixty answered, with ' + fmt(left) + ' left on the clock.</p>';
+  h += '<p class="sub">Once you hand it in you get the score, the topic table and the explanations.</p>';
+  h += '</div>';
+  return h;
+}
+
+function doneHTML(){
+  var c = scoreOf(), tot = D.questions.length;
+  var pct = Math.round(c*100/tot);
+  var blanks = tot - Object.keys(S.ans).length;
+  var endAt = S.submittedAt || nowMs();
+  var used = S.startedAt ? fmt(Math.min(endAt - S.startedAt, D.minutes*60000)) : '';
+  var h = '';
+  h += '<div class="card">';
+  h += '<div class="kicker">Your score</div>';
+  h += '<div class="big">' + c + ' / ' + tot + '</div>';
+  h += '<p class="sub">' + pct + ' per cent · ' + (tot-c-blanks) + ' wrong, ' + blanks + ' left blank' + (used? ' · ' + used + ' on the clock' : '') + '</p>';
+  h += '<p>Below is every topic with what you got in it, weakest first. Anything under sixty per cent is worth an hour before the tenth.</p>';
+  h += '</div>';
+
+  var rows = [];
+  for(var i=0;i<D.topics.length;i++){
+    var t = D.topics[i], ok=0, cnt=0;
+    for(var j=0;j<D.questions.length;j++){
+      if(D.questions[j].n === t.n){ cnt++; if(S.ans[j] === D.questions[j].a) ok++; }
+    }
+    rows.push({n:t.n, title:t.title, file:t.file, ok:ok, cnt:cnt, pct: cnt ? Math.round(ok*100/cnt) : 0});
+  }
+  rows.sort(function(a,b){ return (a.pct - b.pct) || (a.n - b.n); });
+
+  h += '<div class="card">';
+  h += '<div class="kicker">Topic by topic</div>';
+  h += '<table><thead><tr><th>Topic</th><th>Right</th><th></th></tr></thead><tbody>';
+  for(var r=0;r<rows.length;r++){
+    var row = rows[r];
+    var cls = row.pct >= 60 ? 'ok' : 'bad';
+    h += '<tr><td><a href="' + row.file + '">' + row.n + ' · ' + esc(row.title) + '</a></td>';
+    h += '<td class="n">' + row.ok + '/' + row.cnt + '</td>';
+    h += '<td><span class="pill ' + cls + '">' + row.pct + '%</span></td></tr>';
+  }
+  h += '</tbody></table>';
+  h += '<p class="sub" style="margin-top:12px">Tap a topic to open it again.</p>';
+  h += '</div>';
+
+  h += '<div class="card">';
+  h += '<div class="kicker">Every question, with the answer</div>';
+  for(var i2=0;i2<D.questions.length;i2++){
+    var q = D.questions[i2];
+    var yours = (typeof S.ans[i2] === 'number') ? S.ans[i2] : -1;
+    var okq = (yours === q.a);
+    h += '<div class="rev">';
+    var ttl = (D.topics[q.n-1] && D.topics[q.n-1].title) ? D.topics[q.n-1].title : '';
+    h += '<div class="sub">Question ' + (i2+1) + ' · topic ' + q.n + (ttl ? ' · ' + esc(ttl) : '') + '</div>';
+    h += '<div class="q">' + esc(q.q) + '</div>';
+    h += '<p class="ans">Correct: <b>' + esc(q.o[q.a]) + '</b></p>';
+    if(!okq){
+      h += '<p class="ans you-bad">Yours: <b>' + (yours<0 ? 'left blank' : esc(q.o[yours])) + '</b></p>';
+    } else {
+      h += '<p class="ans you-ok">You had it.</p>';
+    }
+    if(q.e) h += '<div class="ar">' + esc(q.e) + '</div>';
+    h += '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+function paintHead(){
+  var el = document.getElementById('clock');
+  var left = S.endsAt - nowMs();
+  el.textContent = fmt(left);
+  el.className = 'clock' + (left < 300000 ? ' low' : '');
+  document.getElementById('pos').textContent = (S.i+1) + ' / ' + D.questions.length;
+  document.getElementById('answered').textContent = Object.keys(S.ans).length + ' answered';
+  document.getElementById('bar').style.width = Math.round(Object.keys(S.ans).length*100/D.questions.length) + '%';
+}
+
+function render(){
+  if((S.screen === 'paper' || S.screen === 'confirm') && S.endsAt && nowMs() >= S.endsAt){
+    S.submitted = true; S.submittedAt = S.endsAt; S.screen = 'done'; save();
+  }
+  var hdr = document.getElementById('hdr');
+  var app = document.getElementById('app');
+  if(S.screen === 'intro'){
+    hdr.style.display = 'none';
+    app.innerHTML = introHTML();
+  } else if(S.screen === 'paper'){
+    hdr.style.display = '';
+    app.innerHTML = qHTML();
+    paintHead();
+  } else if(S.screen === 'confirm'){
+    hdr.style.display = 'none';
+    app.innerHTML = confirmHTML();
+  } else {
+    hdr.style.display = 'none';
+    app.innerHTML = doneHTML();
+  }
+  document.getElementById('nav').innerHTML = navHTML();
+  window.scrollTo(0,0);
+  startClock();
+}
+
+function startClock(){
+  if(tick){ clearInterval(tick); tick = null; }
+  if(S.screen !== 'paper') return;
+  tick = setInterval(function(){
+    var left = S.endsAt - nowMs();
+    if(left <= 0){
+      clearInterval(tick); tick = null;
+      S.submitted = true; S.screen = 'done'; save(); render(); return;
+    }
+    paintHead();
+  }, 1000);
+}
+
+document.getElementById('app').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-k]') : null;
+  if(b){ pick(parseInt(b.getAttribute('data-k'),10)); return; }
+});
+document.getElementById('nav').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-act]') : null;
+  if(!b) return;
+  var a = b.getAttribute('data-act');
+  if(a === 'start') startPaper();
+  else if(a === 'ask') askSubmit();
+  else if(a === 'back2paper') backToPaper();
+  else if(a === 'prev') go(S.i-1);
+  else if(a === 'next') go(S.i+1);
+  else if(a === 'submit') submitPaper();
+  else if(a === 'top') window.scrollTo({top:0,behavior:'smooth'});
+  else if(a === 'restart'){ if(window.confirm('تبدأ ورقة جديدة من الأول؟')){ try{localStorage.removeItem(KEY);}catch(e2){} S = loadState(); render(); } }
+});
+
+render();
+</script>
+</body>
+</html>
